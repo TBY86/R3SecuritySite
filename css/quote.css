@@ -1,0 +1,86 @@
+/* Get a quote: the form, one screen at a time (js/quote.js). Only quote.html loads this. The form is paper, as every form here. */
+.quote { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); scroll-margin-top: var(--s2); }
+.quote > * { min-width: 0; }
+.quote form { padding: var(--s3) var(--s2); }
+.quote h2 { font-size: calc(clamp(1.5rem, 1.2rem + 1.1vw, 2rem) * var(--head-size)); line-height: 1.15; margin-bottom: var(--s2); }
+.quote h2:focus { outline: 0; }   /* the keyboard starts here on each screen. It is no button */
+.said:empty { display: none; }
+.said { font-weight: 600; }
+
+.open-page:has(+ .band .quote) h1 { max-width: none; }
+
+/* Questions and choices */
+.question { margin: 0 0 var(--s4); padding: 0; border: 0; }
+.question :is(legend, label:not(.choice)) { font-weight: 600; font-size: var(--text); }
+.quote .hint { margin: 0 0 0.5rem; }
+.quote .field .hint { margin: 0.4rem 0 0; }
+.quote .choices { gap: var(--s1); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.quote .choices.short { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); }
+.quote .choice { gap: 0.75rem; min-height: 3rem; padding: 0.5rem 0.75rem; border: 1px solid var(--line); font-size: var(--small); line-height: 1.3; cursor: pointer; }
+.quote .choice:hover { background: var(--hover); }
+.quote .choice:has(input:checked) { border-color: var(--ink); background: var(--sand); box-shadow: inset 0 0 0 1px var(--ink); }
+.quote .choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.quote .choice input:focus-visible { outline: 0; }
+.quote .choice input { scroll-margin-block: 2.5rem; }   /* so the keyboard brings the whole choice into sight */
+.quote .choice small { display: block; margin-top: 0.1rem; font-size: 1rem; color: var(--muted); }
+.quote textarea { min-height: 5.5rem; }
+.quote .follow { margin: var(--s2) 0 0; padding-left: var(--s2); border-left: 4px solid var(--ink); }
+.note p { margin: var(--s2) 0 0; padding: 0.75rem var(--s2); background: var(--sand); }
+.keep-out { max-width: none; }
+.extra { margin: 0 0 var(--s3); border: 0; border-top: 1px solid var(--line); }
+.extra summary, details.extra[open] summary { padding: 0.8rem 0; border: 0; font-weight: 600; }
+.extra .inside { padding: var(--s1) 0 0; }
+.extra .inside > :last-child { margin-bottom: var(--s1); }
+
+/* Without JavaScript the screens stand under each other */
+.screen + .screen { padding-top: var(--s4); border-top: var(--rule); }
+.screen[hidden], .question[hidden], .note p[hidden] { display: none; }
+form:has([data-foot]:not([hidden])) .screen { padding: 0; border: 0; }
+
+/* Check and send */
+.quote [data-answers] .extra { margin-top: var(--s4); }
+.quote .extra .facts { margin-bottom: var(--s2); }
+.quote [data-answers] h3 { margin: var(--s4) 0 var(--s1); font-size: var(--large); }
+.quote .facts { border: 0; margin: 0; }
+.quote .facts div { padding: 0.75rem 0; border-top: 1px solid var(--line); border-bottom: 0; }
+.quote .facts dt { font-weight: 400; color: var(--muted); }
+.quote .facts dd { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s2); max-width: none; font-weight: 600; }
+.quote .facts dd > span { min-width: 0; overflow-wrap: anywhere; }
+.quote .facts dd .muted { font-weight: 400; }
+.quote .facts .link { flex: none; min-height: 2rem; padding: 0; font-size: var(--small); line-height: 2rem; }
+@media (min-width: 44rem) { .quote .facts div { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.yes-box { margin-top: var(--s4); }
+.quote .yes-box .choice { align-items: start; padding: var(--s2); font-size: var(--text); line-height: 1.45; border-color: var(--ink); }
+.quote .yes-box .choice input { margin-top: 0.15rem; scroll-margin-block: 2rem 14rem; }
+
+/* Back, Next, and the way to the end */
+.quote-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--line); }
+.quote-foot[hidden], .quote-foot [hidden] { display: none; }
+.quote-foot .btn { min-width: 7rem; }
+.quote-foot .link { margin-left: auto; }
+
+/* Where one is. On a phone only this part and the next. On a computer the whole way, on the line that runs through the site's drawings. */
+.where { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s2); }
+.where[hidden] { display: none; }
+.where li { margin: 0; }
+.where .here { font-weight: 600; color: var(--way); }
+@media (max-width: 59.99rem) {
+  .where li:not(.here, .soon) { display: none; }
+  .where .soon::before { content: "then "; }
+}
+@media (min-width: 60rem) {
+  .quote { grid-template-columns: minmax(0, 46rem) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: var(--s5) var(--s6); align-items: start; }
+  .quote form { grid-row: 1 / 3; padding: var(--s4); }
+  .where { grid-area: 1 / 2; display: block; }
+  .where li { position: relative; display: block; padding: 0 0 1.1rem 2.25rem; line-height: 1.4; color: var(--muted); }
+  .where li:last-child { padding-bottom: 0; }
+  .where li::before { content: ""; position: absolute; left: 0.5625rem; top: 0.75em; bottom: -0.75em; width: 3px; background: var(--wall); }
+  .where li:last-child::before { content: none; }
+  .where li::after { content: ""; position: absolute; left: 0; top: 0.12em; width: 1.3125rem; height: 1.3125rem; border: 2px solid var(--wall); background: var(--deep); }
+  .where .done::before { background: var(--way); }
+  .where :is(.done, .here)::after { border-color: var(--way); }
+  .where .done::after { background: var(--way); }
+  .where .here { color: var(--ink); }
+  .where .here::after { box-shadow: inset 0 0 0 4px var(--deep), inset 0 0 0 1rem var(--way); }
+  .keep { grid-area: 2 / 2; }
+}

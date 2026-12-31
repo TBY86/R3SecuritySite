@@ -1,0 +1,458 @@
+/* R3Security: colors, fonts and edges, then the pieces that only this site has. base.css sets space, sizes and layout. */
+
+/* THE FONTS. To change one: put the new files in fonts/, change these lines, and the two preload lines in parts/links.html. Nothing else names a font. */
+/* The ranges stop a false bold: every weight on the site is one that was drawn. */
+@font-face { font-family: "Head"; src: url("/fonts/plex-sans-semibold.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Read"; src: url("/fonts/barlow-400.woff2") format("woff2"); font-weight: 100 449; font-display: swap; }
+@font-face { font-family: "Read"; src: url("/fonts/barlow-500.woff2") format("woff2"); font-weight: 450 549; font-display: swap; }
+@font-face { font-family: "Read"; src: url("/fonts/barlow-600.woff2") format("woff2"); font-weight: 550 900; font-display: swap; }
+@font-face { font-family: "Terminal"; src: url("/fonts/plex-mono-regular.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --head: "Head", system-ui, -apple-system, "Segoe UI", sans-serif;     /* IBM Plex Sans: the logo, headings, names of steps and rows, numbers in squares */
+  --read: "Read", system-ui, -apple-system, "Segoe UI", sans-serif;     /* Barlow: everything that is read, the menu, buttons and forms */
+  --mono: "Terminal", ui-monospace, Menlo, Consolas, monospace;         /* IBM Plex Mono: only in the terminal and for commands */
+  --head-weight: 600;
+  --head-track: -0.02em;   /* space between the letters of a heading */
+  --head-size: 1;          /* a wider font takes less, a narrower one more */
+  --small: 1.0625rem;      /* Barlow is narrow and looks small, so its sizes are a step up */
+  --text: 1.1875rem;
+  --large: 1.4375rem;
+  --arrow: 0.2em;          /* from the foot of a line to the foot of the new-tab arrow */
+}
+/* No joined letters: Barlow's "ffi" makes Griffin hard to read on an ordinary screen. Forced, because every "font:" line would turn them on again. */
+*, ::before, ::after { font-variant-ligatures: no-common-ligatures !important; }
+
+/* :root holds the page. "On the second section" and "On paper" below set the same names again. */
+:root {
+  /* Colors, one job each */
+  --ink: #ffffff;          /* words */
+  --ink-soft: #ffffff;
+  --muted: #e6e8ea;        /* quieter words */
+  --muted-dark: #e6e8ea;
+  --white: #701420;        /* the page */
+  --sand: #701420;
+  --deep: #342c2b;         /* the second section and the foot */
+  --wall: #ac5154;         /* edges and thin lines */
+  --line: #ac5154;
+  --line-dark: #ac5154;
+  --way: #fdd990;          /* the way in: the line, the reports' lines, small words over a heading */
+  --action: #80ded7;       /* the fix: a gap that is closed, and "Ask about a test". Nothing else */
+  --action-hover: #a9ece7;
+  --focus: #ffffff;
+  --hover: rgb(255 255 255 / 0.12);
+  --shade: rgb(24 8 10 / 0.78);
+  --field-line: #6b747d;
+  --error: #a4200f;        /* on paper only, always with a word and a sign */
+  --error-wash: #fdece9;
+  --dark-ink: #23272c;     /* words on the light parts */
+
+  /* Sizes */
+  --title: 1.5rem;
+  --h2: calc(clamp(1.7rem, 1.05rem + 2vw, 2.75rem) * var(--head-size));
+  --h1: calc(clamp(1.9rem, 1.1rem + 2.7vw, 3.6rem) * var(--head-size));
+
+  /* Edges: none. Shapes meet at square corners. */
+  --radius: 0;
+  --rule: 1px solid var(--wall);   /* every thin line on the site */
+  --photo-line: 0;
+}
+/* On the second section */
+main > .band.deep, .site-footer { --white: #342c2b; --sand: #342c2b; --wall: #8b8280; --line: #8b8280; --line-dark: #8b8280; --rule: 1px solid var(--wall); }
+/* On paper: forms, windows and the report */
+main .panel, dialog.window, main .page, .paper, .steps .sign {
+  --ink: #23272c; --ink-soft: #3d444c; --muted: #545c65; --white: #ffffff; --sand: #f1f3f4; --line: #d5dade; --wall: #23272c; --focus: #23272c; --hover: rgb(35 39 44 / 0.08); --rule: 1px solid var(--wall); color: var(--ink);
+}
+
+
+/* Everything that is set in the heading font. Below this only sizes are set. */
+h1, h2, h3, h4, .logo, :is(.steps, .big-rows, .report-rows, .paper) strong, .after summary { font-family: var(--head); font-weight: var(--head-weight); letter-spacing: var(--head-track); }
+:is(.steps, .big-rows, .report-rows, .paper) strong { display: block; }
+
+/* What base.css sets for a light page */
+.logo { gap: 0.75rem; font-size: calc(1.375rem * var(--head-size)); }
+.logo svg { width: 2.125rem; height: 2.125rem; fill: none; }
+.logo-walls { stroke: var(--ink); stroke-width: 7; }
+.logo-way { stroke: var(--way); stroke-width: 6; }
+.site-header { border: 0; }
+.site-nav a.btn { font-weight: 600; }
+.btn-primary, .btn-primary:hover { color: var(--dark-ink); }
+.band.deep:not(.dark, .white), .site-footer { background: var(--deep); }
+.menu-btn { border-color: var(--ink) !important; }
+.site-footer { border-top: 1px solid var(--line); }
+.site-footer :is(li a, .logo) { color: var(--ink); }
+.site-footer h2 { font: 600 var(--small)/1.3 var(--read); text-transform: none; letter-spacing: 0; }
+.kicker { color: var(--way); }
+.kicker::before { content: none; }
+input:is([type="text"], [type="email"], [type="tel"], [type="url"], [type="file"]), select, textarea { border-width: 1px; font-size: var(--small); }
+.summary { border-width: 1px; }
+.error::before, .summary h2::before { content: "!"; content: "!" / ""; display: inline-block; width: 1.4em; margin-right: 0.5em; background: var(--error); color: #ffffff; font: 600 1em/1.4 var(--read); letter-spacing: 0; text-align: center; }
+.draft, .draft + .facts { border: 0; }
+.draft { max-width: none; margin-bottom: 0; padding: 0 0 var(--s3); border-bottom: var(--rule); }
+@media (max-width: 39.99rem) { .legal .dot { display: block; height: 0; overflow: hidden; } }   /* the two links take a line of their own */
+.ticket strong { font: 600 var(--text)/1.4 var(--read); }
+.data-box { margin: var(--s3) 0; }
+.data-box .choice { align-items: start; }
+.data-box .choice input { margin-top: 0.15rem; }
+.data-box .hint { margin: 0.25rem 0 0 2rem; }
+.entry h2 { font-size: var(--title); line-height: 1.2; }
+code { font-family: var(--mono); }
+.post pre { background: #171212; color: #ffffff; }
+.post h2 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); }
+
+/* Where a visitor lands after closing a window: the words are underlined for a moment, as under the mouse. No patch of color. */
+.lit { background: none; box-shadow: none; }
+.lit, .lit strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+:is(.report-rows, .big-rows) .lit { text-decoration: none; }
+.btn.lit { outline: 1px solid currentColor; outline-offset: 3px; text-decoration: none; }
+
+/* Home: seven bands, a little closer together */
+.open-home ~ .band { --band: 3.25rem; }
+@media (min-width: 56rem) { .open-home ~ .band { --band: 4.75rem; } }
+
+/* The opening of an inside page. The line comes in from the edge of the screen, turns, and drops through the gap in the floor to the shop below, as in the drawing on Home.
+   img/gap.svg holds the gap, the end of the line and the shop. --in: from the side of the page to the line. --up: how far above the floor the line comes in. */
+.open-page { --in: 2rem; --up: 2.25rem; --line-wide: 3px; --gap: 56px; --gap-high: 58px; --gap-floor: 11px; --foot: 5rem; position: relative; padding-block: var(--s5) var(--foot); background: var(--white); border-bottom: 1px solid var(--wall); }
+.open-page h1 { max-width: 20ch; }
+.open-page h1 + .lead { margin-top: var(--s3); }
+.open-page > .wrap { position: relative; }
+.open-page > .wrap > :last-child { margin-bottom: 0; }
+.open-page::before { content: ""; position: absolute; right: 0; bottom: 0; width: calc(max(var(--edge), (100% - var(--page)) / 2) + var(--in) + var(--line-wide) / 2); height: var(--up); border: solid var(--way); border-width: var(--line-wide) 0 0 var(--line-wide); border-top-left-radius: 1rem; }
+.open-page > .wrap::after { content: ""; position: absolute; right: calc(var(--edge) + var(--in) - var(--gap) / 2); top: calc(100% + var(--foot) - var(--gap-floor)); width: var(--gap); height: var(--gap-high); background: url("/img/gap-small.svg") center / 100% 100% no-repeat; }
+@media (min-width: 56rem) {
+  .open-page { --in: 5.5rem; --up: 60%; --line-wide: 4px; --gap: 88px; --gap-high: 80px; --gap-floor: 16px; }
+  .open-page > .wrap::after { background-image: url("/img/gap.svg"); }
+  .open-page:has(.me) { --in: 10.5rem; --up: 2.75rem; --foot: 6.5rem; }   /* About: under the photo */
+}
+/* The shop hangs from its gap: clearly more space under it than between the two, so it never sits on the card or heading below. */
+.open-page + .band { padding-top: 5.5rem; }
+@media (min-width: 56rem) { .open-page + .band { padding-top: 7.75rem; } }
+@media print { .open-page + .band { padding-top: 2rem; } .open-page::before, .open-page > .wrap::after { content: none; } }
+
+.open-home { overflow: hidden; }
+.open-home .wrap { display: grid; gap: var(--s3); padding-block: var(--s4) var(--s5); }
+.open-home .wrap > * { min-width: 0; }
+.open-home .wrap > div:first-child { position: relative; z-index: 1; }
+.open-home h1 { font-size: calc(clamp(2.2rem, 1.2rem + 3.3vw, 4.35rem) * var(--head-size)); line-height: 1.04; }
+.open-home h1 small { display: block; margin-bottom: var(--s3); font: 600 var(--text)/1.4 var(--read); letter-spacing: 0; color: var(--way); }
+.open-home .lead { margin-top: var(--s3); max-width: 32rem; }
+.honest { max-width: 34rem; margin: var(--s4) 0 0; padding-top: var(--s2); border-top: var(--rule); }
+@media (min-width: 56rem) { .open-home .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: min(48rem, calc(100vh - 4.5rem)); padding-block: var(--s3); } }
+
+/* The drawing: three floors, the gap in each, and the line that finds them. Four pictures, one for each floor the line reaches. */
+.floors { position: relative; isolation: isolate; width: 100%; max-width: 36rem; margin-inline: auto; }
+.floors img { width: 100%; }
+.floors > img { position: absolute; inset: 0; opacity: 0; }
+@media (min-width: 56rem) { .open-home .floors { width: 116%; max-width: 50rem; margin: 0 -8% 0 -8%; } }
+@media (prefers-reduced-motion: reduce) { .floors > img { display: none; } }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .floors :is(img, picture) { mix-blend-mode: plus-lighter; }   /* one picture turns into the next without going dim in between */
+  .floors:not(.seen) picture { opacity: 0; }
+  .floors:not(.seen) .to-0 { opacity: 1; }
+  .floors.seen .to-0 { animation: floor-out 0.4s 0.5s both; }
+  .floors.seen .to-1 { animation: floor-in 0.4s 0.5s both, floor-out 0.4s 1.2s forwards; }
+  .floors.seen .to-2 { animation: floor-in 0.4s 1.2s both, floor-out 0.4s 1.9s forwards; }
+  .floors.seen picture { animation: floor-in 0.4s 1.9s both; }
+  @keyframes floor-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes floor-out { from { opacity: 1; } to { opacity: 0; } }
+}
+
+/* The reports */
+.report-star { display: grid; gap: var(--s4); }
+.report-star > * { min-width: 0; }
+.star > p { margin: var(--s2) 0 0; font-weight: 600; }
+.report-rows { list-style: none; margin: 0; padding: 0; }
+.report-rows li { margin: 0; }
+.report-rows a { position: relative; display: block; padding: 0.9rem 3rem 0.9rem 0; border-top: var(--rule); text-decoration: none; }
+.report-rows strong { font-size: calc(1.25rem * var(--head-size)); line-height: 1.3; }
+.report-rows span { font-size: var(--small); }
+.report-rows a:hover strong { text-decoration: underline; text-underline-offset: 0.2em; }
+@media (min-width: 56rem) {
+  .report-star { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: var(--s5) var(--s6); }
+  .star { grid-area: 1 / 2 / 3; }
+  .report-rows { align-self: end; }
+}
+
+.page { max-width: 44rem; padding: clamp(1.25rem, 5vw, 3.25rem); background: var(--white); color: var(--ink); }
+.star .page { max-width: none; }
+.page p { max-width: none; }
+.page h3 { margin: var(--s3) 0 0; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); }
+.page h4 { margin: var(--s4) 0 var(--s1); font-size: calc(1.1875rem * var(--head-size)); line-height: 1.3; }
+.page-top, .page-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s2); font-size: var(--small); }
+.page-top { margin: 0; padding-bottom: var(--s1); border-bottom: var(--rule); }
+.page-foot { margin: 0; padding-top: var(--s1); border-top: 1px solid var(--line); color: var(--muted); }
+dialog .page { margin-inline: auto; border: 1px solid #aab1b8; }
+
+/* A covered word: a password, a key or a lab answer. The word is nowhere on the site, and every cover is as long as the next. */
+.cover { position: relative; }
+.cover i { display: inline-block; height: 0.98em; vertical-align: -0.21em; background: #23272c; }
+.cover .c4 { width: 4em; }
+
+/* The three parts of the owner's page on Home */
+.part { padding: 1rem 0 1.1rem; border-top: 1px solid var(--line); }
+.page .muted + .part { margin-top: var(--s2); }
+.part h4 { margin: 0 0 0.35rem; }
+.part p { margin: 0; color: var(--ink-soft); }
+/* A plus: there is more behind it */
+.big-rows li > a::after, .report-rows a::after, .after summary::after { content: ""; position: absolute; right: 0.75rem; top: 0.5rem; width: 1.625rem; height: 1.625rem; background: linear-gradient(currentColor 0 0) center / 0.875rem 2px no-repeat, linear-gradient(currentColor 0 0) center / 2px 0.875rem no-repeat; border: 1px solid currentColor; }
+.report-rows a::after { right: 0; top: 1rem; }
+.big-rows li > a::after { right: 0; top: 50%; translate: 0 -50%; }
+
+/* A WHOLE REPORT, on its own page and in its window. Its pieces have r- before their names. Long lines scroll in their own box, never the page. */
+section.whole-report, section.buy { display: none; }   /* js/site.js makes windows of them. Without it a link leads to the report's page */
+.one-report > * { max-width: 56rem; }
+.report-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin-block: var(--s3); }
+.report-text .page { max-width: none; margin-inline: 0; overflow-wrap: break-word; font-size: var(--small); line-height: 1.6; }
+.report-text .page > :last-child { margin-bottom: 0; }
+.report-text p, .report-text li { max-width: 46rem; }
+.report-text p { margin: 0 0 0.8em; }
+.report-text :is(.page-top, .page-foot) { max-width: none; }
+.report-text :is(ul, ol) { margin: 0 0 1em; }
+.report-text li { margin-bottom: 0.45em; }
+.report-text .r-h1 { margin: var(--s4) 0 var(--s1); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); }
+.report-text .r-h2 { margin: var(--s5) 0 var(--s2); padding-top: var(--s2); border-top: var(--rule); font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem); line-height: 1.2; }
+.report-text .r-h3 { margin: var(--s4) 0 var(--s1); font-size: 1.3rem; line-height: 1.25; }
+.report-text .r-h4 { margin: var(--s3) 0 0.35rem; font-size: 1.125rem; line-height: 1.3; }
+.report-text :is(.r-h5, .r-h6) { margin: var(--s2) 0 0.25rem; font: 600 var(--small)/1.4 var(--read); letter-spacing: 0; }
+.report-text .page-foot { margin-top: var(--s4); }
+.report-text .page-foot span { max-width: 100%; }
+.r-mark { display: inline-block; padding: 0 0.5em; border: 1px solid currentColor; color: var(--ink); font: 600 0.9375rem/1.6 var(--read); letter-spacing: 0; white-space: nowrap; }
+.r-mark.r-critical { border-color: var(--error); background: var(--error); color: #ffffff; }
+.report-text :is(.r-spots, .r-order) { list-style: none; padding: 0; }
+:is(.r-spots, .r-order) li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0 var(--s2); max-width: none; padding: 0.7rem 0; border-top: 1px solid var(--line); }
+.r-spots .r-mark { justify-self: start; align-self: start; }
+.r-lab, .r-aside, .r-sub, .r-by, .r-tablenote, .r-signoff, .r-small-print, .r-kicker { color: var(--muted); }
+.r-kicker, .r-by { margin-bottom: 0 !important; }
+.r-notice, .r-endnote { margin: var(--s4) 0; padding: var(--s2) var(--s3); background: var(--sand); }
+:is(.r-notice, .r-endnote) :is(h2, h3, h4):first-child { margin-top: 0; padding: 0; border: 0; font-size: 1.125rem; }
+.r-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0 var(--s3); margin: var(--s3) 0; }
+.r-meta > div { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.r-meta dt { color: var(--muted); }
+.r-meta dd { margin: 0; font-weight: 600; }
+.r-finding { margin-top: var(--s5); padding-top: var(--s2); border-top: 4px solid var(--ink); }
+.r-finding > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s1) var(--s3); }
+.report-text .r-finding > header > :first-child { flex: 1 1 18rem; margin: 0; }
+.r-num { margin-right: 0.5em; }
+.r-evidence { margin: var(--s2) 0; padding: var(--s2); border: 1px solid var(--line); }
+.r-evidence > :first-child, .r-three > div > :first-child { margin-top: 0 !important; }
+.report-text pre { position: relative; margin: 0.5rem 0 1rem; padding: 0.75rem 1rem; overflow-x: auto; white-space: pre; background: #23272c; color: #ffffff; font: 400 0.875rem/1.55 var(--mono); tab-size: 4; }
+.report-text pre .r-c { color: #cdd2d7; }
+.report-text pre .cover i { background: #8a939c; }
+.report-text :is(p, li, td, dd) code { overflow-wrap: anywhere; font-size: 0.92em; }
+.r-cutnote { font-style: italic; }
+.r-wide { overflow-x: auto; margin: 0 0 1rem; }
+.r-wide table { width: 100%; min-width: 34rem; border-collapse: collapse; }
+.r-wide :is(th, td) { padding: 0.6rem var(--s2) 0.6rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.r-wide .r-n { white-space: nowrap; }
+.r-wide th { border-color: var(--ink); font-weight: 600; }
+.r-chain { padding-left: 1.6em; }
+.r-chain li { padding-left: 0.4em; }
+.r-chain :is(h3, h4, h5, h6) { margin-top: 0 !important; }
+.r-three { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.r-three > div { padding-top: var(--s2); border-top: 1px solid var(--line); }
+dialog .report-text .page { margin-inline: 0; padding: clamp(1.25rem, 5vw, 2.25rem); }
+@media (max-width: 39.99rem) {   /* a phone: the window is the paper */
+  .report-text .page { padding: var(--s3) var(--s2); }
+  dialog .report-text .page { padding: 0; border: 0; }
+  dialog .report-text .page + .page { padding-top: var(--s3); border-top: 4px solid var(--ink); }
+  :is(.r-spots, .r-order) li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  .r-evidence { padding: 0; border: 0; }
+}
+
+/* Windows */
+dialog.slim { --window: 40rem; }
+.depth { flex: none; width: 2.75rem; height: 2.75rem; padding: 0.2rem; background: #701420; }
+.window-top .depth { margin-right: auto; }
+.depth .floor { fill: rgb(255 255 255 / 0.14); stroke: #ffffff; stroke-width: 1.4; stroke-linejoin: round; }
+.depth .shop { fill: #ffffff; }
+.depth .way { fill: none; stroke: #fdd990; stroke-width: 3; }
+[data-number="1"] .depth .way-3 { visibility: hidden; }
+.window :is(.report-rows, .big-rows) { --rule: 1px solid var(--line); }
+.window .report-rows { margin-bottom: var(--s3); }
+.window .big-rows { margin-top: 0; }
+@media (max-width: 39.99rem) { .depth { height: 2.5rem; } }
+@media (min-width: 40rem) { .window-close { white-space: nowrap; } }
+
+/* Ask about a test: two ways, equal in weight */
+.two-ways { list-style: none; margin: var(--s3) 0; padding: 0; display: grid; gap: var(--s2); }
+.two-ways li { display: grid; margin: 0; }
+.two-ways a { position: relative; display: block; padding: var(--s3); border: 1px solid #23272c; background: #ffffff; color: #23272c; text-decoration: none; }
+.two-ways strong { display: block; margin-bottom: var(--s1); padding-right: 1.5rem; font: var(--head-weight) calc(var(--title) * var(--head-size))/1.2 var(--head); letter-spacing: var(--head-track); }
+.two-ways a:hover { background: #f1f3f4; }
+.two-ways a:hover strong { text-decoration: underline; text-underline-offset: 0.2em; }
+.two-ways a[target="_blank"]:not(.btn)::after { position: absolute; right: var(--s3); top: var(--s3); }
+.split .two-ways { margin-top: 0; }
+@media (min-width: 40rem) { .two-ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Buying a report. js/pay.js fills .buy-place; the card form gets these same colors there. */
+.buy-go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); padding: var(--s2) 0; }
+.buy-go p { flex: 1 1 18rem; max-width: 40rem; margin: 0; }
+.buy-go .actions { flex: none; }
+.buy-go[hidden], .buy-go [hidden] { display: none; }
+.band .one-report .btn-ink { background: var(--action); color: var(--dark-ink); }
+.buy-place { padding-top: var(--s3); border-top: 1px solid var(--line); }
+.buy-place > :last-child, .buy-place form > :last-child, .buy-place > div > :last-child { margin-bottom: 0; }
+.buy-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); }
+.buy-price b { font: var(--head-weight) var(--h2)/1.1 var(--head); letter-spacing: var(--head-track); }
+.buy-card { min-height: 15rem; margin-bottom: var(--s2); }   /* so the button stays in its place while the card form comes */
+.buy-card[hidden] { display: none; }
+.buy-say { margin: 0; color: var(--error); font-weight: 600; }
+.buy-say:not(:empty) { margin-bottom: var(--s2); }
+.btn[aria-disabled="true"] { opacity: 0.6; cursor: default; }
+.buy-done h3:focus { outline: 0; }
+
+.why { display: grid; gap: var(--s2) var(--s4); margin-bottom: var(--s4); }
+.why p { margin: 0; }
+@media (min-width: 56rem) { .why { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.papers { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; gap: var(--s3); }
+.papers > li { margin: 0; min-width: 0; }
+@media (scripting: enabled) { .papers section.window { display: none; } }
+.paper { display: grid; align-content: start; gap: var(--s3); height: 100%; padding: var(--s3); background: var(--white); color: var(--ink); text-decoration: none; }
+.paper:hover .go { text-decoration-thickness: 2px; }
+.paper-words { display: grid; gap: var(--s1); align-content: start; line-height: 1.45; }
+.paper small { font-size: var(--small); color: var(--muted); }
+.paper strong { font-size: calc(var(--title) * var(--head-size)); line-height: 1.2; }
+.paper .go { font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.sheet-mini { display: block; padding-bottom: var(--s2); border-bottom: 1px solid var(--line); font-size: var(--small); line-height: 1.55; color: var(--ink-soft); }
+.sheet-mini > * { display: block; }
+.sheet-mini b { color: var(--ink); }
+@supports (grid-template-rows: subgrid) { @media (scripting: enabled) and (min-width: 40rem) { .papers > li { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--s3); } .paper { grid-row: span 2; grid-template-rows: subgrid; } } }   /* the names stand on one line */
+@media (min-width: 40rem) { .papers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .papers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* The steps: one line from the first square to the last, straight through the agreement. The agreement is a little wider than the steps, like a sheet laid on them. */
+.steps { --square: 2.25rem; --line-color: var(--way); --between: 1.75rem; --sheet: var(--s2); counter-reset: step; list-style: none; margin: var(--s4) 0; padding: 0; }
+.steps li { position: relative; counter-increment: step; margin: 0; padding: 0 0 var(--between) calc(var(--square) + var(--s2)); }
+.steps li::before { content: ""; position: absolute; left: calc(var(--square) / 2 - 2px); top: 0; bottom: 0; width: 4px; background: var(--line-color); }
+.steps li::after { content: counter(step); content: counter(step) / ""; position: absolute; left: 0; top: 0; display: grid; place-items: center; width: var(--square); height: var(--square); border: 2px solid var(--line-color); background: var(--white); color: var(--line-color); font: var(--head-weight) 1.125rem/1 var(--head); }
+.steps li:last-child { padding-bottom: 0; }
+.steps li:last-child::before { bottom: auto; height: 1rem; }
+.steps li:first-child::before { top: 1rem; }
+.steps strong { padding-top: calc((var(--square) - 1.25em) / 2); font-size: calc(clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem) * var(--head-size)); line-height: 1.25; }
+.steps span { display: block; max-width: 40rem; margin-top: 0.25rem; }
+.steps .sign { --line-color: #23272c; margin-inline: calc(-1 * var(--sheet)); padding: var(--s3) var(--sheet) var(--s4) calc(var(--sheet) + var(--square) + var(--s2)); background: var(--white); }
+.steps .sign::before { left: calc(var(--sheet) + var(--square) / 2 - 2px); }
+.steps .sign::after { left: var(--sheet); top: var(--s3); background: var(--line-color); color: #ffffff; }
+.steps .sign strong { padding-top: calc((var(--square) - 1.1em) / 2); font-size: calc(clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem) * var(--head-size)); line-height: 1.1; }
+.steps .sign + li { padding-top: var(--between); }
+.steps .sign + li::after { top: var(--between); }
+@media (min-width: 56rem) { .steps { --sheet: var(--s3); } }
+@media (min-width: 40rem) { .steps { --square: 2.75rem; } .steps li { padding-left: calc(var(--square) + var(--s4)); } .steps .sign { padding: var(--s4) var(--s4) var(--s4) calc(var(--sheet) + var(--square) + var(--s4)); } .steps .sign::after { top: var(--s4); } }
+
+/* Two names, then Start (js/home.js). Until then the steps after it are quieter and their line is empty. */
+.steps.waiting .sign ~ li { --line-color: #b0797c; color: #e3b3b5; }
+.steps.waiting .sign ~ li::after { color: inherit; }
+.steps .sign ~ li, .steps .sign ~ li::before, .steps .sign ~ li::after { transition: color 0.4s, background-color 0.4s, border-color 0.4s; }
+.sign-now { margin-top: var(--s3); }
+.sign-note { margin: 0 0 var(--s1); font-weight: 600; }
+.sign-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+.sign-names button { display: grid; gap: 0.25rem; min-width: 0; padding: 0.6rem 0.75rem; border: 1px solid var(--field-line); background: var(--white); color: inherit; font: 600 var(--small)/1.3 var(--read); text-align: left; cursor: pointer; }
+.sign-names button:hover { background: var(--sand); }
+.sign-names svg { width: 100%; height: auto; max-height: 4.5rem; border-bottom: 1px solid #23272c; }
+.sign-names svg { overflow: visible; }
+.sign-names .cross { stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; visibility: visible; }
+.sign-names path { fill: none; stroke: #23272c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; visibility: hidden; }
+.sign-names [aria-pressed="true"] path { stroke-dashoffset: 0; visibility: visible; }
+.sign-now.asked .sign-names [aria-pressed="false"] { border-color: var(--error); background: var(--error-wash); }
+.sign-go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); margin: var(--s2) 0 0; }
+.sign-go i { font-style: normal; font-weight: 600; }
+.sign-go .btn { min-width: 8rem; }
+.sign-go [aria-disabled="true"], .sign-go [aria-disabled="true"]:hover { background: #d5dade; color: #545c65; cursor: default; }
+@media (prefers-reduced-motion: no-preference) { .sign-names path { transition: stroke-dashoffset 0.7s ease-out; } }
+@media (min-width: 56rem) {
+  .steps .sign:has(.sign-now:not([hidden])) { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--s5); align-items: start; }
+  .sign-now { margin-top: 0; }
+}
+dialog .steps { --line-color: #23272c; }
+@media (min-width: 40rem) { dialog .steps { --sheet: var(--s4); } }   /* from edge to edge of the window */
+dialog .steps .sign { background: var(--sand); }
+dialog .steps .sign strong { font-size: calc(clamp(1.375rem, 1rem + 1.2vw, 1.75rem) * var(--head-size)); }
+
+/* Three gaps to close (js/home.js) */
+.gaps { max-width: 31rem; }
+.gaps > div { position: relative; }
+.gaps img { width: 100%; aspect-ratio: 980 / 782; }
+.gaps p { min-height: 1.6em; margin: 0; font-weight: 600; text-align: center; }
+.gap { position: absolute; width: 3.25rem; height: 3.25rem; margin: -1.625rem; padding: 0; border: 3px solid #ffffff; border-radius: 50%; background: none; color: #23272c; cursor: pointer; }
+.gap b { position: absolute; right: -0.9rem; top: -0.7rem; width: 1.6rem; background: #ffffff; font: var(--head-weight) 1rem/1.6rem var(--head); }
+.gap:hover { background: rgb(255 255 255 / 0.2); }
+.gap[aria-pressed="true"] { border-color: var(--action); }
+.gap[aria-pressed="true"] b { background: var(--action); }
+.gap-1 { left: 62.1%; top: 40.2%; }
+.gap-2 { left: 29.3%; top: 55.8%; }
+.gap-3 { left: 49.7%; top: 75.5%; }
+/* The terminal that closes a gap. It stands over the drawing and takes no room of its own. */
+.terminal { position: absolute; z-index: 3; left: 0; top: 50%; translate: 0 -50%; width: min(38rem, 100% + 3rem); background: #171212; color: #e6e8ea; font: 400 0.875rem/1.45 var(--mono); box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.55); outline: 1px solid var(--wall); cursor: pointer; }
+.gaps .terminal p { min-height: 0; margin: 0; font-weight: 400; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; text-wrap: wrap; }
+.gaps .terminal .terminal-bar { padding: 0.35rem 1rem; border-bottom: 1px solid #4a403f; color: #b9b3b2; text-align: center; }
+.terminal-text { padding: 0.75rem 1rem 1rem; }
+.terminal-text p > b { font-weight: 400; color: #b9b3b2; }
+.terminal-text p > span { display: inline; }
+.terminal .good > b { color: #8fd6a0; }
+.terminal .star > b { color: #8db8f0; }
+.terminal .way, .terminal .way > span { color: var(--way); }
+.terminal .fix, .terminal .fix > span { color: var(--action); }
+.terminal-done { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 1rem; background: rgb(23 18 18 / 0.92); color: #ffffff; }
+.terminal-done svg { width: 11rem; }
+.terminal-done path { fill: none; stroke: var(--action); stroke-width: 13; stroke-dasharray: 1; }
+.terminal-done strong { font: var(--head-weight) 1.25rem/1.3 var(--head); letter-spacing: var(--head-track); }
+.burp { margin: 0.4rem 0 0.6rem; border: 1px solid #4a403f; background: #241d1c; }
+.gaps .terminal .burp-tabs { display: flex; gap: 1rem; align-items: center; padding: 0 0.6rem; border-bottom: 1px solid #4a403f; }
+.burp-tabs span { padding: 0.25rem 0; border-bottom: 2px solid transparent; color: #b9b3b2; }
+.burp-tabs span:nth-child(3) { border-color: #ffffff; color: #ffffff; }
+.burp-tabs i { margin-left: auto; padding: 0 0.6rem; background: #ffffff; color: #171212; font-style: normal; }
+.burp-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.burp-answers { display: grid; border-left: 1px solid #4a403f; }
+.burp-answers > * { grid-area: 1 / 1; }
+.burp-pane { padding: 0.4rem 0.6rem 0.6rem; }
+.burp-pane b { display: block; font-weight: 400; color: #b9b3b2; }
+@media (min-width: 75rem) { .terminal { width: min(38rem, 100% + 5rem); } }
+@media (max-width: 55.99rem) { .terminal { width: 100%; } }
+@media (max-width: 39.99rem) { .terminal { top: 0; translate: none; display: flex; flex-direction: column; height: calc(100% + 2.1rem); font-size: 0.75rem; } .terminal-text { padding-inline: 0.75rem; } .terminal-done svg { width: 8.5rem; } }
+@media (max-width: 39.99rem) { .terminal-bar { flex: none; } .terminal-text { flex: 1; min-height: 0; overflow: hidden; clip-path: inset(0.75rem 0 0); } }   /* as high as the drawing: a long run moves up as it grows (js/home.js) */
+@media (min-width: 56rem) and (max-width: 79.99rem) { .terminal { top: auto; bottom: -2.1rem; translate: none; } }   /* it stands over the line under the drawing, never half on it */
+@media (max-width: 55.99rem) {   /* the heading comes before the drawing */
+  main .after { gap: 0; }
+  .after > div:last-child { display: contents; }
+  .after h2 { order: -1; }
+  .gaps { width: 100%; margin-bottom: var(--s3); }
+}
+
+.big-rows { list-style: none; margin: var(--s4) 0 0; padding: 0; }
+.big-rows li { display: grid; gap: var(--s1) var(--s5); margin: 0; padding: var(--s3) 0; border-top: var(--rule); }
+.big-rows strong { font-size: calc(clamp(1.25rem, 1rem + 0.9vw, 1.625rem) * var(--head-size)); line-height: 1.2; }
+.big-rows span { color: var(--muted); text-wrap: pretty; }
+.big-rows li:has(> a) { display: block; padding: 0; }
+.big-rows:has(li > a) > li:not(:has(> a)) { padding-right: 3.5rem; }   /* a row without a plus keeps the same columns */
+.big-rows li > a { position: relative; display: grid; gap: var(--s1) var(--s5); padding: var(--s3) 3.5rem var(--s3) 0; text-decoration: none; }
+.big-rows a:hover strong { text-decoration: underline; text-underline-offset: 0.2em; }
+@media (min-width: 56rem) { main :is(.big-rows li, .big-rows li > a) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; } }
+.window .big-rows strong { font-size: var(--large); }
+
+.me, .after { display: grid; gap: var(--s4) var(--s6); }
+.me > *, .after > * { min-width: 0; }
+.me img { width: 100%; max-width: 21rem; }
+.after details { margin: 0; border: 0; border-top: var(--rule); background: none; }
+.after summary { position: relative; list-style: none; padding: 0.9rem 3rem 0.9rem 0; font-size: calc(1.25rem * var(--head-size)); line-height: 1.3; }
+.after summary::-webkit-details-marker { display: none; }
+.after summary::after { right: 0; top: 0.85rem; }
+.after details[open] summary::after { background-size: 0.875rem 2px, 0 0; }
+.after details[open] summary { border: 0; }
+.after details p { margin-bottom: var(--s3); }
+@media (min-width: 56rem) {
+  .me { grid-template-columns: 21rem minmax(0, 1fr); align-items: center; }
+  .me-about { grid-template-columns: minmax(0, 1fr) 21rem; }
+  .after { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+}
+
+
+.after-test { display: grid; gap: var(--s5); }
+.after-test > div { padding-top: var(--s3); border-top: var(--rule); }
+.after-test h2 { font-size: var(--title); line-height: 1.2; }
+.after-test > div > :last-child { margin-bottom: 0; }
+.after-test + .actions { margin-top: var(--s5); }
+@media (min-width: 48rem) { .after-test { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.split h2 { font-size: var(--title); line-height: 1.2; }
+.right-now { margin: var(--s4) 0; padding: var(--s3) 0 var(--s1); border-block: 1px solid var(--line); }
+.facts ul { padding-left: 1.2rem; }
+@media print { body, .band, .open-page { background: none; } }

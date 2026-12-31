@@ -1,0 +1,28 @@
+<!-- The pay form. js/pay.js puts it in the window of the report that is bought. -->
+<template id="pay-form">
+  <div class="buy-form">
+    <p class="buy-price"><b data-price></b> <span>One payment. The file is yours to keep.</span></p>
+    <p>Sign up for a penetration test within 30 days of buying, and the <span data-price></span> comes off its price.</p>
+    <form novalidate>
+      <div class="field">
+        <label for="buy-email">Your email</label>
+        <span class="hint" id="buy-email-hint">Stripe sends the receipt here.</span>
+        <input type="email" id="buy-email" autocomplete="email" maxlength="254" aria-describedby="buy-email-hint">
+      </div>
+      <p class="buy-where"><b>United States only for now.</b> Your card&rsquo;s billing address must be there.</p>
+      <div class="buy-card"></div>
+      <p class="buy-say" role="alert"></p>
+      <p class="actions"><button class="btn btn-ink" type="submit"></button></p>
+      <p class="small muted">Stripe takes the payment. Your card number goes to Stripe and never to me. <a href="/privacy.html#buying" target="_blank" rel="noopener">What Stripe gets, and what I keep</a>. <a href="/terms.html#buying" target="_blank" rel="noopener">Buying a report</a>.</p>
+    </form>
+  </div>
+</template>
+<template id="pay-done">
+  <div class="buy-done">
+    <h3 tabindex="-1">Paid. Thank you.</h3>
+    <p data-offer>Sign up for a penetration test by <b data-until></b>, and the <span data-price></span> comes off its price. <a href="/request.html" target="_blank" rel="noopener">Ask about a test</a></p>
+    <p class="actions"><button class="btn btn-ink" type="button">Download the PDF</button></p>
+    <p class="buy-say" role="alert"></p>
+    <p class="small muted">Save the file now: this button is here until you close this tab. Lost it later? <a href="/contact.html" target="_blank" rel="noopener">Write to me</a> from the email address on the receipt, and I send it again.</p>
+  </div>
+</template>

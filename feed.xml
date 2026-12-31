@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Notes from the workbench, R3Security</title>
+    <link>https://securedbyr3.com/blog/</link>
+    <atom:link href="https://securedbyr3.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>What I learn while I test and protect systems, in plain words first.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 27 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>A backup is not real until you have read it back</title>
+      <link>https://securedbyr3.com/blog/backup-read-back.html</link>
+      <guid isPermaLink="true">https://securedbyr3.com/blog/backup-read-back.html</guid>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Servers</category>
+      <description>Three proofs a backup should pass, and the command that does the first one.</description>
+    </item>
+  </channel>
+</rss>

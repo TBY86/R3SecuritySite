@@ -1,489 +1,554 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="RevSec - Bridging the gap between vulnerability and security through community-focused penetration testing services">
-    <title>RevSec | Offensive Security & Penetration Testing</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penetration testing for small business, R3Security</title>
+  <meta name="description" content="I test your website or app the way a thief would, with your written yes, and tell you what to fix first. See how a test goes, and what a report looks like.">
+  <link rel="canonical" href="https://securedbyr3.com/">
+  <meta property="og:site_name" content="R3Security">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="I look for the way in before a thief does">
+  <meta property="og:description" content="I test your website or app the way a thief would, with your written yes, and tell you what to fix first. See how a test goes, and what a report looks like.">
+  <meta property="og:url" content="https://securedbyr3.com/">
+  <meta property="og:image" content="https://securedbyr3.com/img/share-the-way-in.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A drawing: one line finds the gap in each of three floors and reaches the shop at the bottom.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- part: links -->
+  <meta name="theme-color" content="#701420">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/plex-sans-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/brand.css">
+  <script src="/js/site.js" defer></script>
+  <!-- /part: links -->
+  <script src="/js/report.js" defer></script>
+  <script src="/js/pay.js" defer></script>
+  <script src="/js/home.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://securedbyr3.com/#company",
+      "name": "R3Security",
+      "url": "https://securedbyr3.com/",
+      "legalName": "R3Security LLC",
+      "logo": "https://securedbyr3.com/img/logo.png",
+      "description": "Penetration testing for small business.",
+      "founder": {
+        "@id": "https://securedbyr3.com/about.html#tom"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "MI",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.youtube.com/@R3Secur1ty"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://securedbyr3.com/about.html#tom",
+      "name": "Tom Griffin",
+      "url": "https://securedbyr3.com/about.html",
+      "image": "https://securedbyr3.com/img/tom.webp"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://securedbyr3.com/#website",
+      "name": "R3Security",
+      "alternateName": [
+        "securedbyr3.com"
+      ],
+      "url": "https://securedbyr3.com/",
+      "publisher": {
+        "@id": "https://securedbyr3.com/#company"
+      }
+    }
+  ]
+}
+  </script>
 </head>
-<body>
-    
-    <!-- Sticky Header Navigation -->
-    <header class="stickyHeader" id="mainHeader">
-        <div class="container">
-            <div class="logoContainer">
-                <a href="#hero" class="logoLink">
-                    <span class="logoText">R3Security</span>
-                </a>
-            </div>
-            <nav class="mainNav">
-                <ul class="navList">
-                    <li class="navItem"><a href="#hero" class="navLink">Home</a></li>
-                    <li class="navItem"><a href="#reports" class="navLink">Reports</a></li>
-                    <li class="navItem"><a href="#services" class="navLink">Services</a></li>
-                    <li class="navItem"><a href="#careers" class="navLink">Careers</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
- <!-- Hero Section -->
-<section class="heroSection" id="hero">
-    <div class="container">
-        <div class="heroContent">
-            
-            <!-- Top content: logo and tagline -->
-            <div class="heroTop">
-                <div class="heroLogo">
-                    <h1 class="logoDisplay">
-                        <span class="logoRev">R3</span><span class="logoSec">Security</span>
-                    </h1>
-                </div>
-                <p class="heroTagline">Bridging The Gap</p>
-            </div>
-
-            <!-- Horizontal line -->
-            <div class="heroLine"></div>
-
-            <!-- Bottom content: buttons -->
-            <div class="heroBottom">
-                <div class="heroActions">
-                    <button class="btnPrimary" id="heroCta">Request Penetration Test</button>
-                    <a href="#reports" class="btnSecondary">View Reports</a>
-                </div>
-            </div>
-
-        </div>
+<body data-name="R3Security">
+  <!-- part: top -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="/" aria-current="page"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="logo-walls" d="M14 5V36M14 52V59M32 5V10M32 26V59M50 5V34M50 50V59"/><path class="logo-way" d="M1 44H23V18H41V42H63"/></svg>R3Security</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/reports.html">Sample reports</a></li>
+          <li><a href="/test.html">How a test goes</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </nav>
     </div>
-</section>
-
-
-
-    <!-- Section 1: Executive Reports -->
-    <section class="reportsSection" id="reports">
-        <div class="container">
-            <div class="sectionHeader">
-                <h2 class="sectionTitle">Executive Security Reports</h2>
-                <p class="sectionSubtitle">
-                    Discovered that your environment is vulnerable through our YouTube demonstration? 
-                    Access comprehensive Executive Summaries and remediation guides for your lab environment.
-                </p>
-            </div>
-            <div class="reportsGrid" id="reportsGrid">
-                <!-- Report cards will be dynamically inserted here -->
-                <div class="reportCard">
-                    <div class="reportIcon">
-                        <svg class="iconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                        </svg>
-                    </div>
-                    <h3 class="reportTitle">pickleRick.thm Executive Summary</h3>
-                    <p class="reportDesc">Refelcts a Penetration Test Report for an environment that mirrors the lab environment</p>
-                    <a class="gumroad-button btnReport" href="https://r3security.gumroad.com/l/pickleRick">Add to Cart</a>
-                </div>
-                
-                <div class="reportCard">
-                    <div class="reportIcon">
-                        <svg class="iconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                        </svg>
-                    </div>
-                    <h3 class="reportTitle">NFS.thm Executive Summary</h3>
-                    <p class="reportDesc">Refelcts a Penetration Test Report for an environment that mirrors the lab environment</p>
-                    <a class="gumroad-button btnReport" href="https://r3security.gumroad.com/l/privEsc_NFS">Add to Cart</a>
-                </div>
-                
-                <div class="reportCard">
-                    <div class="reportIcon">
-                        <svg class="iconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                        </svg>
-                    </div>
-                    <h3 class="reportTitle">PATH.thm Executive Summary</h3>
-                    <p class="reportDesc">Refelcts a Penetration Test Report for an environment that mirrors the lab environment</p>
-                    <a class="gumroad-button btnReport" href="https://r3security.gumroad.com/l/PATH">Add to Cart</a>
-                 </div>
-                
-                 <div class="reportCard">
-                    <div class="reportIcon">
-                        <svg class="iconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                        </svg>
-                    </div>
-                    <h3 class="reportTitle">CronJobs.thm Executive Summary</h3>
-                    <p class="reportDesc">Refelcts a Penetration Test Report for an environment that mirrors the lab environment</p>
-                    <a class="gumroad-button btnReport" href="https://r3security.gumroad.com/l/CronJobs">Add to Cart</a>
-                 </div>
-
-                <div class="reportCard">
-                    <div class="reportIcon">
-                        <svg class="iconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                        </svg>
-                    </div>
-                    <h3 class="reportTitle">CapstoneChallenge.thm Executive Summary</h3>
-                    <p class="reportDesc">Refelcts a Penetration Test Report for an environment that mirrors the lab environment</p>
-                    <a class="gumroad-button btnReport" href="https://r3security.gumroad.com/l/CapstoneChallenge">Add to Cart</a>
-                </div>
-
-                <div class="reportCard">
-                    <div class="reportIcon">
-                        <svg class="iconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                        </svg>
-                    </div>
-                    <h3 class="reportTitle">dataSecrets.cg Executive Summary</h3>
-                    <p class="reportDesc">Refelcts a Penetration Test Report for an environment that mirrors the lab environment discussed in the data secrets video walkthrough</p>
-                    <a class="gumroad-button btnReport" href="https://griffinspire340.gumroad.com/l/dataSecrets_cg">Add to Cart</a>
-                </div>
-
-                <!-- Additional report cards go here -->
-<!--
-                <div class="reportCard">
-                    <div class="reportIcon">
-                        <svg class="iconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                        </svg>
-                    </div>
-                    <h3 class="reportTitle">CapstoneChallenge.thm Executive Summary</h3>
-                    <p class="reportDesc">Refelcts a Penetration Test Report for an environment that mirrors the lab environment</p>
-                    <a class="gumroad-button btnReport" href="https://r3security.gumroad.com/l/CapstoneChallenge">Add to Cart</a>
-                </div>
--->
-                
-            </div>
-            <div class="reportsNote">
-                <p>All reports include detailed vulnerability analysis, risk assessment, remediation guidance for an environment that reflects the vulnerabilities of the respective lab environment.</p>
-            </div>
+  </header>
+  <!-- /part: top -->
+  <main id="main">
+    <section class="open-home">
+      <div class="wrap">
+        <div>
+          <h1><small>Penetration testing for small business</small> I look for the way&nbsp;in before a thief does.</h1>
+          <p class="lead">I test your website or app the way a thief would, with your written yes, and tell you what to fix first.</p>
+          <p class="actions"><a class="btn btn-primary" href="/request.html" data-window="request">Ask about a test</a> <a class="link" href="#reports">See how a report is laid out</a></p>
+          <p class="honest">The first talk costs nothing.</p>
         </div>
+        <div class="floors" data-floors>
+          <img class="to-0" srcset="/img/floors-0-000-s.avif 600w, /img/floors-0-000.avif 980w" sizes="(min-width: 56rem) min(56vw, 44rem), min(92vw, 36rem)" width="980" height="782" alt="" loading="lazy">
+          <img class="to-1" srcset="/img/floors-1-000-s.avif 600w, /img/floors-1-000.avif 980w" sizes="(min-width: 56rem) min(56vw, 44rem), min(92vw, 36rem)" width="980" height="782" alt="" loading="lazy">
+          <img class="to-2" srcset="/img/floors-2-000-s.avif 600w, /img/floors-2-000.avif 980w" sizes="(min-width: 56rem) min(56vw, 44rem), min(92vw, 36rem)" width="980" height="782" alt="" loading="lazy">
+          <picture><source type="image/avif" srcset="/img/floors-3-000-s.avif 600w, /img/floors-3-000.avif 980w" sizes="(min-width: 56rem) min(56vw, 44rem), min(92vw, 36rem)"><img src="/img/floors-3-000.webp" width="980" height="782" alt="A drawing: one line finds the gap in each of three floors and reaches the shop at the bottom." fetchpriority="high"></picture>
+        </div>
+      </div>
     </section>
 
-    <!-- Section 2: Services -->
-    <section class="servicesSection" id="services">
-        <div class="container">
-            <div class="sectionHeader">
-                <h2 class="sectionTitle">Mission-Driven Security Services</h2>
-                <p class="sectionIntro">
-                    Threat actors exploit the widening security gap daily, escalating insurance premiums, 
-                    exfiltrating sensitive data, and compromising critical infrastructure. As a for-profit 
-                    cybersecurity organization with a community service mandate, we deliver offensive security 
-                    services across all sectors while strengthening the security workforce.
-                </p>
-            </div>
-
-            <div class="servicesGrid">
-                
-                <!-- Cybersecurity Industry Service -->
-                <div class="serviceCard">
-                    <div class="serviceHeader">
-                        <div class="serviceIcon">
-                            <svg class="iconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="9" cy="7" r="4"></circle>
-                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                            </svg>
-                        </div>
-                        <h3 class="serviceTitle">Cybersecurity Workforce Development</h3>
-                    </div>
-                    <div class="serviceContent">
-                        <p class="serviceDescription">
-                            The cybersecurity industry faces a critical skills shortage at intermediate and advanced levels, 
-                            while entry-level talent pools continue expanding. Our mentor-driven hierarchy bridges this gap 
-                            through structured knowledge transfer programs.
-                        </p>
-                        <ul class="serviceFeatures">
-                            <li class="featureItem">
-                                <strong>Hands-On Experience:</strong> Junior analysts gain real-world penetration testing 
-                                exposure under senior guidance
-                            </li>
-                            <li class="featureItem">
-                                <strong>Industry Network Building:</strong> Mentees develop trusted relationships with 
-                                seasoned security professionals
-                            </li>
-                            <li class="featureItem">
-                                <strong>Skill Acceleration:</strong> Structured progression from foundational to advanced 
-                                offensive security techniques
-                            </li>
-                            <li class="featureItem">
-                                <strong>Career Readiness:</strong> Graduates enter the workforce with demonstrable skills 
-                                and industry connections
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- All Industries Service -->
-                <div class="serviceCard">
-                    <div class="serviceHeader">
-                        <div class="serviceIcon">
-                            <svg class="iconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                            </svg>
-                        </div>
-                        <h3 class="serviceTitle">Enterprise Penetration Testing Services</h3>
-                    </div>
-                    <div class="serviceContent">
-                        <p class="serviceDescription">
-                            Our hybrid assessment model combines veteran expertise with emerging talent perspectives, 
-                            delivering comprehensive security validation from multiple threat actor profiles. 
-                            Services span web applications, cloud infrastructure, AI systems, and Windows/Linux environments.
-                        </p>
-                        <ul class="serviceFeatures">
-                            <li class="featureItem">
-                                <strong>Multi-Perspective Testing:</strong> Seasoned consultants paired with junior analysts 
-                                ensure both depth and novel attack vectors
-                            </li>
-                            <li class="featureItem">
-                                <strong>Emerging Technology Coverage:</strong> Junior team members maintain awareness of 
-                                cutting-edge exploits and modern frameworks
-                            </li>
-                            <li class="featureItem">
-                                <strong>Deep Technical Expertise:</strong> Senior engineers provide advanced knowledge across 
-                                web, cloud, AI/ML, Linux, and Windows attack surfaces
-                            </li>
-                            <li class="featureItem">
-                                <strong>Community Service Program:</strong> Qualifying organizations may receive pro-bono 
-                                assessments ($10,000-$15,000 value)
-                            </li>
-                            <li class="featureItem">
-                                <strong>Enterprise-Grade Deliverables:</strong> Comprehensive reports with executive summaries, 
-                                technical findings, and remediation roadmaps
-                            </li>
-                        </ul>
-                        <div class="serviceNote">
-                            <p>
-                                <strong>Pro-Bono Eligibility:</strong> If penetration testing services exceed current budget 
-                                constraints, submit an application for our volunteer assessment program. Selected organizations 
-                                receive full-scope security assessments with actionable remediation guidance.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+    <section class="band deep" id="reports">
+      <div class="wrap report-star">
+        <div>
+          <h2>You get a report in plain words.</h2>
+          <p class="lead">Each report starts with a summary for the owner: what I found, what it would mean for a business, and what to fix first.</p>
         </div>
+        <div class="star">
+          <div class="page">
+            <p class="page-top"><b>R3Security</b><span>Penetration test report</span></p>
+            <h3>Owner&rsquo;s summary</h3>
+            <p class="muted">Practice system: <b>Cloud secrets (AWS)</b></p>
+            <div class="part"><h4>What I found</h4><p>I started with one low-level access key. Step by step I reached the account&rsquo;s secrets store and read the secret kept there.</p></div>
+            <div class="part"><h4>What it would mean for a business</h4><p>In a real business set up this way, a person holding one low-level key could move from one cloud service to the next and read stored secrets, such as database passwords.</p></div>
+            <div class="part"><h4>What to fix first</h4><p>Take the password out of the server&rsquo;s start-up settings, and the keys out of the two programs&rsquo; settings. Keep secrets in the secrets store (AWS Secrets Manager), and give each program a role instead of a key.</p></div>
+            <p class="page-foot"><span>Tom Griffin</span><span>Then the technical report, for whoever does the fixing</span></p>
+          </div>
+          <p><a href="/reports/cloud-secrets.html" data-window="cloud-secrets">Read the whole report</a></p>
+        </div>
+        <!-- part: report-rows -->
+        <ul class="report-rows">
+          <li><a href="/reports/pickle-rick.html" data-window="pickle-rick"><strong>Pickle Rick</strong><span>A web server that lets a visitor in through the website and hands over full control.</span></a></li>
+          <li><a href="/reports/shared-folder.html" data-window="shared-folder"><strong>Shared folder</strong><span>A shared folder with one loose setting. An ordinary user can become the administrator.</span></a></li>
+          <li><a href="/reports/program-lookup.html" data-window="program-lookup"><strong>Program lookup</strong><span>A trusted program looks for its tools in a place where anyone can leave a fake one.</span></a></li>
+          <li><a href="/reports/timed-jobs.html" data-window="timed-jobs"><strong>Timed jobs</strong><span>A job runs on a timer with full rights, from a file an ordinary user can change.</span></a></li>
+          <li><a href="/reports/linux-capstone.html" data-window="linux-capstone"><strong>Linux capstone</strong><span>The final challenge in a set of Linux labs.</span></a></li>
+        </ul>
+        <!-- /part: report-rows -->
+      </div>
     </section>
 
-    <!-- Section 3: Careers -->
-    <section class="careersSection" id="careers">
-        <div class="container">
-            <div class="sectionHeader">
-                <h2 class="sectionTitle">Join Our Team</h2>
-                <p class="sectionSubtitle">
-                    Build your career in offensive security through paid positions or volunteer opportunities
-                </p>
+    <section class="band" id="how">
+      <div class="wrap">
+        <h2>I touch nothing until you and I sign.</h2>
+        <ol class="steps" data-steps>
+          <li><strong>You send the form.</strong></li>
+          <li><strong>I write back with questions.</strong></li>
+          <li class="sign">
+            <div><strong>You and I sign an agreement.</strong><span>It says what I may test, when, what it costs and who to call.</span></div>
+            <div class="sign-now" data-sign hidden>
+              <p class="sign-note">An example, not a real agreement.</p>
+              <div class="sign-names">
+                <button type="button" aria-pressed="false" aria-label="Sign here: you"><svg viewBox="0 0 200 60" aria-hidden="true" focusable="false"><path class="cross" d="M3 46l7 9M10 46l-7 9"/><path pathLength="1" d="M12 40C24 8 40 6 36 26S20 52 30 46 52 20 58 24 50 44 60 42 74 22 80 26 74 44 84 42 96 14 104 10 92 44 102 44 118 26 126 26 118 44 130 42 160 30 188 28"/></svg><b>You</b></button>
+                <button type="button" aria-pressed="false" aria-label="Sign here: Tom Griffin"><svg viewBox="0 0 200 60" aria-hidden="true" focusable="false"><path class="cross" d="M3 46l7 9M10 46l-7 9"/><path pathLength="1" d="M14 14C40 8 62 8 84 10M48 12C46 26 40 40 34 48M62 32C52 34 52 46 62 44S72 32 64 32 78 46 84 34 92 32 90 44 100 28 106 34 106 44 110 44 122 28 128 34 124 46 136 44 164 36 186 38"/></svg><b>Tom Griffin</b></button>
+              </div>
+              <p class="sign-go"><button type="button" class="btn btn-ink" aria-disabled="true" data-start>Start</button> <i role="status"></i></p>
             </div>
-
-            <div class="careersGrid">
-                
-                <!-- Employment Opportunities -->
-                <div class="careerCard">
-                    <div class="careerIcon">
-                        <svg class="iconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                        </svg>
-                    </div>
-                    <h3 class="careerTitle">Employment Opportunities</h3>
-                    <p class="careerDescription">
-                        We're seeking passionate security professionals at all experience levels. Our competitive 
-                        compensation packages include mentorship programs, professional development, and hands-on 
-                        experience with diverse client environments.
-                    </p>
-                    <ul class="careerBenefits">
-                        <li>Competitive salary and benefits</li>
-                        <li>Structured mentorship programs</li>
-                        <li>Professional certification support</li>
-                        <li>Diverse project exposure</li>
-                        <li>Remote-friendly culture</li>
-                    </ul>
-                    <button class="btnCareer" data-career-type="employment">Submit Resume</button>
-                </div>
-
-                <!-- Volunteer Opportunities -->
-                <div class="careerCard">
-                    <div class="careerIcon">
-                        <svg class="iconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="careerTitle">Volunteer Program</h3>
-                    <p class="careerDescription">
-                        Gain real-world penetration testing experience while contributing to community security. 
-                        Our volunteer program provides mentorship, portfolio-building opportunities, and direct 
-                        exposure to enterprise security assessments.
-                    </p>
-                    <ul class="careerBenefits">
-                        <li>Mentorship from senior consultants</li>
-                        <li>Real-world pentest experience</li>
-                        <li>Portfolio development</li>
-                        <li>Industry networking</li>
-                        <li>Flexible time commitment</li>
-                    </ul>
-                    <button class="btnCareer" data-career-type="volunteer">Apply as Volunteer</button>
-                </div>
-
-            </div>
-        </div>
+          </li>
+          <li><strong>I test only what is on that list.</strong></li>
+          <li><strong>You get a report in plain words.</strong></li>
+        </ol>
+        <p class="actions"><a class="btn btn-line" href="/test.html" data-window="how-a-test-goes">How a test goes, step by step</a></p>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footerContent">
-                <div class="footerBrand">
-                    <h3 class="footerLogo">R3Security</h3>
-                    <p class="footerTagline">Bridging the gap between vulnerability and security</p>
-                </div>
-                <div class="footerLinks">
-                    <h4 class="footerHeading">Quick Links</h4>
-                    <ul class="footerList">
-                        <li><a href="#hero" class="footerLink">Home</a></li>
-                        <li><a href="#reports" class="footerLink">Reports</a></li>
-                        <li><a href="#services" class="footerLink">Services</a></li>
-                        <li><a href="#careers" class="footerLink">Careers</a></li>
-                    </ul>
-                </div>
-                <div class="footerSocial">
-                    <h4 class="footerHeading">Connect With Us</h4>
-                    <div class="socialLinks">
-                        <a href="https://www.youtube.com/@R3Secur1ty" target="_blank" rel="noopener noreferrer" class="socialLink" aria-label="YouTube">
-                            <svg class="socialIcon" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                            </svg>
-                        </a>
-                        <a href="#" class="socialLink socialLinkDisabled" aria-label="Blog (Coming Soon)">
-                            <svg class="socialIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-                            </svg>
-                        </a>
-                        <a href="#" class="socialLink socialLinkDisabled" aria-label="GitHub (Coming Soon)">
-                            <svg class="socialIcon" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="footerBottom">
-                <p class="copyright">&copy; 2024 RevSec. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <section class="band deep" id="services">
+      <div class="wrap">
+        <h2>Environments and Tools I Use</h2>
+        <ul class="big-rows">
+          <li><a href="#lab-web"><strong>Websites and web apps</strong><span>Burp Suite, SQL injection, getting past a sign-in</span></a></li>
+          <li><a href="#lab-cloud"><strong>Amazon cloud accounts</strong><span>Access keys, permissions and stored secrets, with Pacu</span></a></li>
+          <li><a href="#lab-linux"><strong>Linux servers</strong><span>Nmap, Metasploit, and going from an ordinary account to full control</span></a></li>
+          <li><strong>Windows networks</strong><span>Active Directory attacks, and Windows fundamentals</span></li>
+          <li><strong>Networks</strong><span>Switch and router setup, VLANs, IPv6, subnetting and reading traffic, with Cisco Packet Tracer and Wireshark</span></li>
+          <li><a href="#lab-si"><strong>Super Intelligence (Si) chatbots</strong><span>Top 8% on Gandalf, a game about tricking an Si into telling a secret</span></a></li>
+        </ul>
+      </div>
+    </section>
 
-    <!-- Contact Button (Sticky Bottom Left) -->
-    <button class="contactButton" id="contactBtn">
-        <svg class="contactIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-        </svg>
-        <span class="contactText">Request A Pentetration Test</span>
-    </button>
-
-    <!-- Modal: Career Application -->
-    <div class="modal" id="careerModal">
-        <div class="modalOverlay" id="careerModalOverlay"></div>
-        <div class="modalContent">
-            <div class="modalHeader">
-                <h3 class="modalTitle" id="careerModalTitle">Submit Your Application</h3>
-                <button class="modalClose" id="careerModalClose">&times;</button>
-            </div>
-            <form class="form" id="careerForm" name="career-application" netlify>
-                <div class="formGroup">
-                    <label for="careerName" class="formLabel">Full Name *</label>
-                    <input type="text" id="careerName" name="name" class="formInput" required>
-                </div>
-                <div class="formGroup">
-                    <label for="careerEmail" class="formLabel">Email Address *</label>
-                    <input type="email" id="careerEmail" name="email" class="formInput" required>
-                </div>
-                <div class="formGroup">
-                    <label for="careerPhone" class="formLabel">Phone Number</label>
-                    <input type="tel" id="careerPhone" name="phone" class="formInput">
-                </div>
-                <div class="formGroup">
-                    <label for="careerResume" class="formLabel">Resume / CV *</label>
-                    <input type="file" id="careerResume" name="resume" class="formInput" accept=".pdf,.doc,.docx" required>
-                </div>
-                <div class="formGroup">
-                    <label for="careerMessage" class="formLabel">Cover Letter / Additional Information</label>
-                    <textarea id="careerMessage" name="message" class="formTextarea" rows="5"></textarea>
-                </div>
-                <button type="submit" class="btnSubmit">Submit Application</button>
-            </form>
+    <section class="band">
+      <div class="wrap me">
+        <img src="/img/tom.webp" width="800" height="1000" alt="Tom Griffin, smiling, in a green sweater" loading="lazy">
+        <div>
+          <h2>I train with Google and Tyler&nbsp;Ramsbey.</h2>
+          <p class="lead">I&rsquo;m Tom Griffin. I do the test, I write the report, and I answer your questions.</p>
+          <p class="actions"><a class="btn btn-line" href="/about.html" data-window="how-i-train">How I train</a></p>
         </div>
+      </div>
+    </section>
+
+    <section class="band deep">
+      <div class="wrap after">
+        <div class="gaps" data-gaps>
+          <div>
+            <picture><source type="image/avif" srcset="/img/floors-1-111-s.avif 600w, /img/floors-1-111.avif 980w" sizes="(min-width: 56rem) 34rem, min(92vw, 30rem)"><img src="/img/floors-1-111.webp" width="980" height="782" alt="The same three floors with every gap closed: the line stops at the first one." loading="lazy"></picture>
+            <button type="button" class="gap gap-1" aria-pressed="false" aria-label="Close gap 1, in the top floor" hidden><b>1</b></button>
+            <button type="button" class="gap gap-2" aria-pressed="false" aria-label="Close gap 2, in the middle floor" hidden><b>2</b></button>
+            <button type="button" class="gap gap-3" aria-pressed="false" aria-label="Close gap 3, the shop&rsquo;s door" hidden><b>3</b></button>
+          </div>
+          <p role="status"></p>
+        </div>
+        <div>
+          <h2>Close the gaps, then test again.</h2>
+          <details name="after"><summary>No one on hand to make the fixes?</summary>
+          <p>I can do that too. Patching is its own job, with its own written quote. After the fixes, I can test again to check they hold.</p></details>
+          <details name="after"><summary>Is someone in your system right now?</summary>
+          <p>Do not wait for me. Call whoever looks after your computers, and call your bank if money could be involved.</p></details>
+          <p class="actions"><a class="btn btn-primary" href="/request.html" data-window="request">Ask about a test</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-tight" id="careers">
+      <div class="wrap">
+        <p>Looking for work? There is no open job right now, but applications are welcome. <a href="/careers.html" target="_blank" rel="noopener">Leave your details</a>.</p>
+      </div>
+    </section>
+    <div class="band more">
+      <div class="wrap">
+        <!-- part: report-cloud-secrets -->
+        <section class="window whole-report" id="cloud-secrets">
+          <h2>Cloud secrets</h2>
+          <p>A CloudGoat lab, February 2026. 4 weak spots, 2 of them critical.</p>
+          <div class="buy-go">
+            <p class="actions"><a class="btn btn-ink" href="/contact.html?about=Cloud%20secrets%20report" data-window="buy-cloud-secrets">Ask me for the PDF</a></p>
+            <p>Reading it here is free. <span data-offer hidden>Sign up for a penetration test within 30 days of buying, and the <span data-price></span> comes off its price.</span><span data-later hidden>The PDF is not for sale yet.</span></p>
+          </div>
+          <div class="report-text" data-from="/reports/cloud-secrets.html"><p role="status">You can read this report on <a href="/reports/cloud-secrets.html" target="_blank" rel="noopener">its own page</a>.</p></div>
+          <div class="buy-go" data-end hidden>
+            <p class="actions"><a class="btn btn-ink" href="/contact.html?about=Cloud%20secrets%20report" data-window="buy-cloud-secrets">Ask me for the PDF</a></p>
+            <p>Reading it here is free. <span data-offer hidden>Sign up for a penetration test within 30 days of buying, and the <span data-price></span> comes off its price.</span><span data-later hidden>The PDF is not for sale yet.</span></p>
+          </div>
+        </section>
+        <section class="window slim buy" id="buy-cloud-secrets" data-report="Cloud secrets">
+          <h2>The PDF: Cloud secrets</h2>
+          <p>It says what the weak spots are, what they could mean for a business, and what to fix first. A report about your own systems would look like this.</p>
+          <p>A PDF, 9 pages. It is the report you can read here for free, as a file to keep and print. Passwords, keys and lab answers are covered in it too.</p>
+          <div class="buy-place"><p>To get it, <a href="/contact.html?about=Cloud%20secrets%20report" target="_blank" rel="noopener">write to me</a>.</p></div>
+        </section>
+        <!-- /part: report-cloud-secrets -->
+        <!-- part: report-pickle-rick -->
+        <section class="window whole-report" id="pickle-rick">
+          <h2>Pickle Rick</h2>
+          <p>A TryHackMe lab, December 2024. 5 weak spots, 3 of them critical.</p>
+          <div class="buy-go">
+            <p class="actions"><a class="btn btn-ink" href="/contact.html?about=Pickle%20Rick%20report" data-window="buy-pickle-rick">Ask me for the PDF</a></p>
+            <p>Reading it here is free. <span data-offer hidden>Sign up for a penetration test within 30 days of buying, and the <span data-price></span> comes off its price.</span><span data-later hidden>The PDF is not for sale yet.</span></p>
+          </div>
+          <div class="report-text" data-from="/reports/pickle-rick.html"><p role="status">You can read this report on <a href="/reports/pickle-rick.html" target="_blank" rel="noopener">its own page</a>.</p></div>
+          <div class="buy-go" data-end hidden>
+            <p class="actions"><a class="btn btn-ink" href="/contact.html?about=Pickle%20Rick%20report" data-window="buy-pickle-rick">Ask me for the PDF</a></p>
+            <p>Reading it here is free. <span data-offer hidden>Sign up for a penetration test within 30 days of buying, and the <span data-price></span> comes off its price.</span><span data-later hidden>The PDF is not for sale yet.</span></p>
+          </div>
+        </section>
+        <section class="window slim buy" id="buy-pickle-rick" data-report="Pickle Rick">
+          <h2>The PDF: Pickle Rick</h2>
+          <p>It says what the weak spots are, what they could mean for a business, and what to fix first. A report about your own systems would look like this.</p>
+          <p>A PDF, 7 pages. It is the report you can read here for free, as a file to keep and print. Passwords, keys and lab answers are covered in it too.</p>
+          <div class="buy-place"><p>To get it, <a href="/contact.html?about=Pickle%20Rick%20report" target="_blank" rel="noopener">write to me</a>.</p></div>
+        </section>
+        <!-- /part: report-pickle-rick -->
+        <!-- part: report-shared-folder -->
+        <section class="window whole-report" id="shared-folder">
+          <h2>Shared folder</h2>
+          <p>A TryHackMe lab, January 2026. 3 weak spots, 2 of them critical.</p>
+          <div class="buy-go">
+            <p class="actions"><a class="btn btn-ink" href="/contact.html?about=Shared%20folder%20report" data-window="buy-shared-folder">Ask me for the PDF</a></p>
+            <p>Reading it here is free. <span data-offer hidden>Sign up for a penetration test within 30 days of buying, and the <span data-price></span> comes off its price.</span><span data-later hidden>The PDF is not for sale yet.</span></p>
+          </div>
+          <div class="report-text" data-from="/reports/shared-folder.html"><p role="status">You can read this report on <a href="/reports/shared-folder.html" target="_blank" rel="noopener">its own page</a>.</p></div>
+          <div class="buy-go" data-end hidden>
+            <p class="actions"><a class="btn btn-ink" href="/contact.html?about=Shared%20folder%20report" data-window="buy-shared-folder">Ask me for the PDF</a></p>
+            <p>Reading it here is free. <span data-offer hidden>Sign up for a penetration test within 30 days of buying, and the <span data-price></span> comes off its price.</span><span data-later hidden>The PDF is not for sale yet.</span></p>
+          </div>
+        </section>
+        <section class="window slim buy" id="buy-shared-folder" data-report="Shared folder">
+          <h2>The PDF: Shared folder</h2>
+          <p>It says what the weak spots are, what they could mean for a business, and what to fix first. A report about your own systems would look like this.</p>
+          <p>A PDF, 13 pages. It is the report you can read here for free, as a file to keep and print. Passwords, keys and lab answers are covered in it too.</p>
+          <div class="buy-place"><p>To get it, <a href="/contact.html?about=Shared%20folder%20report" target="_blank" rel="noopener">write to me</a>.</p></div>
+        </section>
+        <!-- /part: report-shared-folder -->
+        <!-- part: report-program-lookup -->
+        <section class="window whole-report" id="program-lookup">
+          <h2>Program lookup</h2>
+          <p>A TryHackMe lab, January 2026. 3 weak spots, all marked high.</p>
+          <div class="buy-go">
+            <p class="actions"><a class="btn btn-ink" href="/contact.html?about=Program%20lookup%20report" data-window="buy-program-lookup">Ask me for the PDF</a></p>
+            <p>Reading it here is free. <span data-offer hidden>Sign up for a penetration test within 30 days of buying, and the <span data-price></span> comes off its price.</span><span data-later hidden>The PDF is not for sale yet.</span></p>
+          </div>
+          <div class="report-text" data-from="/reports/program-lookup.html"><p role="status">You can read this report on <a href="/reports/program-lookup.html" target="_blank" rel="noopener">its own page</a>.</p></div>
+          <div class="buy-go" data-end hidden>
+            <p class="actions"><a class="btn btn-ink" href="/contact.html?about=Program%20lookup%20report" data-window="buy-program-lookup">Ask me for the PDF</a></p>
+            <p>Reading it here is free. <span data-offer hidden>Sign up for a penetration test within 30 days of buying, and the <span data-price></span> comes off its price.</span><span data-later hidden>The PDF is not for sale yet.</span></p>
+          </div>
+        </section>
+        <section class="window slim buy" id="buy-program-lookup" data-report="Program lookup">
+          <h2>The PDF: Program lookup</h2>
+          <p>It says what the weak spots are, what they could mean for a business, and what to fix first. A report about your own systems would look like this.</p>
+          <p>A PDF, 12 pages. It is the report you can read here for free, as a file to keep and print. Passwords, keys and lab answers are covered in it too.</p>
+          <div class="buy-place"><p>To get it, <a href="/contact.html?about=Program%20lookup%20report" target="_blank" rel="noopener">write to me</a>.</p></div>
+        </section>
+        <!-- /part: report-program-lookup -->
+        <!-- part: report-timed-jobs -->
+        <section class="window whole-report" id="timed-jobs">
+          <h2>Timed jobs</h2>
+          <p>A TryHackMe lab, January 2026. 3 weak spots, all marked high.</p>
+          <div class="buy-go">
+            <p class="actions"><a class="btn btn-ink" href="/contact.html?about=Timed%20jobs%20report" data-window="buy-timed-jobs">Ask me for the PDF</a></p>
+            <p>Reading it here is free. <span data-offer hidden>Sign up for a penetration test within 30 days of buying, and the <span data-price></span> comes off its price.</span><span data-later hidden>The PDF is not for sale yet.</span></p>
+          </div>
+          <div class="report-text" data-from="/reports/timed-jobs.html"><p role="status">You can read this report on <a href="/reports/timed-jobs.html" target="_blank" rel="noopener">its own page</a>.</p></div>
+          <div class="buy-go" data-end hidden>
+            <p class="actions"><a class="btn btn-ink" href="/contact.html?about=Timed%20jobs%20report" data-window="buy-timed-jobs">Ask me for the PDF</a></p>
+            <p>Reading it here is free. <span data-offer hidden>Sign up for a penetration test within 30 days of buying, and the <span data-price></span> comes off its price.</span><span data-later hidden>The PDF is not for sale yet.</span></p>
+          </div>
+        </section>
+        <section class="window slim buy" id="buy-timed-jobs" data-report="Timed jobs">
+          <h2>The PDF: Timed jobs</h2>
+          <p>It says what the weak spots are, what they could mean for a business, and what to fix first. A report about your own systems would look like this.</p>
+          <p>A PDF, 10 pages. It is the report you can read here for free, as a file to keep and print. Passwords, keys and lab answers are covered in it too.</p>
+          <div class="buy-place"><p>To get it, <a href="/contact.html?about=Timed%20jobs%20report" target="_blank" rel="noopener">write to me</a>.</p></div>
+        </section>
+        <!-- /part: report-timed-jobs -->
+        <!-- part: report-linux-capstone -->
+        <section class="window whole-report" id="linux-capstone">
+          <h2>Linux capstone</h2>
+          <p>A TryHackMe lab, January 2026. 3 weak spots, all marked high.</p>
+          <div class="buy-go">
+            <p class="actions"><a class="btn btn-ink" href="/contact.html?about=Linux%20capstone%20report" data-window="buy-linux-capstone">Ask me for the PDF</a></p>
+            <p>Reading it here is free. <span data-offer hidden>Sign up for a penetration test within 30 days of buying, and the <span data-price></span> comes off its price.</span><span data-later hidden>The PDF is not for sale yet.</span></p>
+          </div>
+          <div class="report-text" data-from="/reports/linux-capstone.html"><p role="status">You can read this report on <a href="/reports/linux-capstone.html" target="_blank" rel="noopener">its own page</a>.</p></div>
+          <div class="buy-go" data-end hidden>
+            <p class="actions"><a class="btn btn-ink" href="/contact.html?about=Linux%20capstone%20report" data-window="buy-linux-capstone">Ask me for the PDF</a></p>
+            <p>Reading it here is free. <span data-offer hidden>Sign up for a penetration test within 30 days of buying, and the <span data-price></span> comes off its price.</span><span data-later hidden>The PDF is not for sale yet.</span></p>
+          </div>
+        </section>
+        <section class="window slim buy" id="buy-linux-capstone" data-report="Linux capstone">
+          <h2>The PDF: Linux capstone</h2>
+          <p>It says what the weak spots are, what they could mean for a business, and what to fix first. A report about your own systems would look like this.</p>
+          <p>A PDF, 12 pages. It is the report you can read here for free, as a file to keep and print. Passwords, keys and lab answers are covered in it too.</p>
+          <div class="buy-place"><p>To get it, <a href="/contact.html?about=Linux%20capstone%20report" target="_blank" rel="noopener">write to me</a>.</p></div>
+        </section>
+        <!-- /part: report-linux-capstone -->
+        <section class="window" id="how-a-test-goes">
+          <h2>How a test goes</h2>
+          <!-- part: steps -->
+          <ol class="steps">
+            <li><strong>You ask.</strong><span>Send me a short message, or answer a few questions for a quote.</span></li>
+            <li><strong>I write back with questions.</strong><span>So I know what you have and what worries you.</span></li>
+            <li class="sign"><strong>You and I sign an agreement.</strong><span>It says what I may test, when, what it costs and who to call.</span></li>
+            <li><strong>I test only what is on that list.</strong></li>
+            <li><strong>You get a report in plain words, with the fixes in order of importance.</strong></li>
+          </ol>
+          <!-- /part: steps -->
+          <!-- part: cost -->
+          <p>The first talk costs nothing. The price depends on what is tested, and you see it in writing before you sign.</p>
+          <!-- /part: cost -->
+          <p class="actions"><a class="btn btn-primary" href="/request.html" data-window="request">Ask about a test</a></p>
+        </section>
+        <section class="window slim" id="lab-web">
+          <h2>Websites and web apps</h2>
+          <dl class="facts">
+            <div><dt>What I practice</dt><dd>Attacks on a website and on the people who use it: SQL injection, XSS, CSRF, password attacks and getting past a sign-in</dd></div>
+            <div><dt>With</dt><dd>Burp Suite</dd></div>
+          </dl>
+          <h3>The report</h3>
+          <ul class="report-rows">
+            <li><a href="/reports/pickle-rick.html" data-window="pickle-rick"><strong>Pickle Rick</strong><span>A web server that lets a visitor in through the website and hands over full control.</span></a></li>
+          </ul>
+        </section>
+        <section class="window slim" id="lab-cloud">
+          <h2>Amazon cloud accounts</h2>
+          <dl class="facts">
+            <div><dt>What I practice</dt><dd>The parts a business rents from Amazon, such as sign-ins and permissions, stored files, servers and messages: IAM, Lambda, S3, EC2, SNS and Elastic Beanstalk</dd></div>
+            <div><dt>With</dt><dd>Pacu, in CloudGoat labs</dd></div>
+          </dl>
+          <h3>The report</h3>
+          <ul class="report-rows">
+            <li><a href="/reports/cloud-secrets.html" data-window="cloud-secrets"><strong>Cloud secrets</strong><span>An Amazon cloud account with passwords and keys left in its settings.</span></a></li>
+          </ul>
+        </section>
+        <section class="window slim" id="lab-linux">
+          <h2>Linux servers</h2>
+          <dl class="facts">
+            <div><dt>What I practice</dt><dd>Finding what a server leaves open, and going from an ordinary account to full control</dd></div>
+            <div><dt>With</dt><dd>A tool that shows what a server leaves open, and a tool that tries known weak spots: Nmap and Metasploit</dd></div>
+          </dl>
+          <h3>The reports</h3>
+          <ul class="report-rows">
+            <li><a href="/reports/shared-folder.html" data-window="shared-folder"><strong>Shared folder</strong><span>A shared folder with one loose setting. An ordinary user can become the administrator.</span></a></li>
+            <li><a href="/reports/program-lookup.html" data-window="program-lookup"><strong>Program lookup</strong><span>A trusted program looks for its tools in a place where anyone can leave a fake one.</span></a></li>
+            <li><a href="/reports/timed-jobs.html" data-window="timed-jobs"><strong>Timed jobs</strong><span>A job runs on a timer with full rights, from a file an ordinary user can change.</span></a></li>
+            <li><a href="/reports/linux-capstone.html" data-window="linux-capstone"><strong>Linux capstone</strong><span>The final challenge in a set of Linux labs.</span></a></li>
+          </ul>
+        </section>
+        <section class="window slim" id="lab-si">
+          <h2>Super Intelligence (Si) chatbots</h2>
+          <dl class="facts">
+            <div><dt>What I practice</dt><dd>Prompt injection: tricking an Si into telling a secret. Top 8% on Gandalf</dd></div>
+          </dl>
+          <h3>The video</h3>
+          <p><a href="https://youtu.be/g2yrET05jCE" target="_blank" rel="noopener">Beating Gandalf, on YouTube</a></p>
+        </section>
+        <section class="window" id="how-i-train">
+          <h2>How I train</h2>
+          <!-- part: training -->
+          <ul class="big-rows">
+            <li><strong>With Google</strong><span>Cybersecurity Professional Certificate, 2025</span></li>
+            <li><strong>With Tyler Ramsbey</strong><span>Introduction to AWS Pentesting and Introduction to Hacking Methodology, at SimplyCyber Academy, 2025</span></li>
+            <li><strong>In practice labs</strong><span>Systems made to be broken into. I write some of them up as <a href="/reports.html" data-window="reports">reports</a>, and I work through some on <a href="https://www.youtube.com/@R3Secur1ty" target="_blank" rel="noopener">YouTube</a></span></li>
+          </ul>
+          <!-- /part: training -->
+          <p><a href="/about.html">More about me</a></p>
+        </section>
+        <section class="window" id="request" data-name="the two ways">
+          <h2>Ask about a security test</h2>
+          <p>Nothing is tested without a signed agreement.</p>
+          <!-- part: two-ways -->
+          <ul class="two-ways">
+            <li><a href="/request.html#contact-me" data-window="contact-me"><strong>Contact me</strong><span>Leave your name and email, and I write back.</span></a></li>
+            <li><a href="/quote.html" target="_blank" rel="noopener"><strong>Get a quote now</strong><span>Answer a few questions about your systems. Skip anything you don&rsquo;t know.</span></a></li>
+          </ul>
+          <!-- /part: two-ways -->
+          <p class="small"><a href="/test.html" data-window="how-a-test-goes">How a test goes</a> &middot; <a href="/privacy.html" data-window="privacy-request">Privacy</a></p>
+        </section>
+        <section class="window slim" id="contact-me" data-name="your message">
+          <h2>Contact me</h2>
+          <p>I answer by email, Monday to Friday.</p>
+          <!-- part: request-form -->
+          <form class="panel" name="r3-test-request" method="POST" action="/thanks/test-request.html" data-netlify="true" netlify-honeypot="leave-empty" data-check>
+            <input type="hidden" name="form-name" value="r3-test-request">
+            <input type="hidden" name="subject" value="R3Security: Security test, a new request (%{submissionId})">
+            <input type="hidden" name="site" value="R3Security">
+            <p class="trap"><label for="test-leave-empty">Leave this box empty</label><input type="text" id="test-leave-empty" name="leave-empty" tabindex="-1" autocomplete="off"></p>
+            <div class="summary" tabindex="-1" role="alert" hidden><h2>Please check these</h2><ul></ul></div>
+            <p class="small muted">A star<span class="req" aria-hidden="true"> *</span> means I need it to answer you.</p>
+            <div class="field">
+              <label for="test-name">Your name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="test-name" name="name" autocomplete="name" required data-empty="Write your name.">
+            </div>
+            <div class="field">
+              <label for="test-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="test-email" name="email" autocomplete="email" required data-empty="Write your email address.">
+            </div>
+            <div class="field">
+              <label for="test-phone">Phone</label>
+              <span class="hint" id="test-phone-hint">Only if you would like a call.</span>
+              <input type="tel" id="test-phone" name="phone" aria-describedby="test-phone-hint" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="test-business">Business or organization</label>
+              <input type="text" id="test-business" name="business" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="test-message">Your message</label>
+              <span class="hint" id="test-message-hint">Please leave out passwords, keys and the details of any weak spot.</span>
+              <textarea id="test-message" name="message" rows="5" aria-describedby="test-message-hint"></textarea>
+            </div>
+            <p class="actions"><button class="btn btn-ink" type="submit">Send message</button></p>
+          </form>
+          <!-- /part: request-form -->
+          <p class="small"><a href="/privacy.html" data-window="privacy-request">Privacy</a></p>
+        </section>
+        <section class="window slim" id="privacy-request" data-name="privacy">
+          <h2>Privacy</h2>
+          <!-- part: privacy-forms -->
+          <p>I get what you type into a form and send. Netlify may add the time, your internet address and your browser.</p>
+          <p>I keep it for the use named beside each form. Ask me and I delete it.</p>
+          <!-- /part: privacy-forms -->
+          <p>
+            <!-- part: privacy-request -->
+            Your name and email. Your phone number, business name and message, if you give them. I use it to answer you. If you and I sign an agreement for a test, that agreement covers it. If not, ask me and I delete it.
+            <!-- /part: privacy-request -->
+          </p>
+          <p><a href="/privacy.html">The whole privacy page</a></p>
+        </section>
+      </div>
     </div>
-
-    <!-- Modal: Contact / Pentest Request -->
-    <div class="modal" id="contactModal">
-        <div class="modalOverlay" id="contactModalOverlay"></div>
-        <div class="modalContent">
-            <div class="modalHeader">
-                <h3 class="modalTitle">Request Penetration Test</h3>
-                <button class="modalClose" id="contactModalClose">&times;</button>
-            </div>
-            <form class="form" id="contactForm" name="pentest-request" netlify>
-                <input type="hidden" name="form-name" value="pentest-request" />
-                <div class="formGroup">
-                    <label for="contactName" class="formLabel">Full Name *</label>
-                    <input type="text" id="contactName" name="name" class="formInput" required>
-                </div>
-                <div class="formGroup">
-                    <label for="contactEmail" class="formLabel">Email Address *</label>
-                    <input type="email" id="contactEmail" name="email" class="formInput" required>
-                </div>
-                <div class="formGroup">
-                    <label for="contactCompany" class="formLabel">Company / Organization *</label>
-                    <input type="text" id="contactCompany" name="company" class="formInput" required>
-                </div>
-                <div class="formGroup">
-                    <label for="contactPhone" class="formLabel">Phone Number</label>
-                    <input type="tel" id="contactPhone" name="phone" class="formInput">
-                </div>
-                <div class="formGroup">
-                    <label for="contactService" class="formLabel">Service Type *</label>
-                    <select id="contactService" name="service" class="formSelect" required>
-                        <option value="">Select a service</option>
-                        <option value="web">Web Application Testing</option>
-                        <option value="cloud">Cloud Infrastructure Testing</option>
-                        <option value="network">Network Penetration Testing</option>
-                        <option value="ai">AI/ML Security Assessment</option>
-                        <option value="windows">Windows Environment Testing</option>
-                        <option value="linux">Linux Environment Testing</option>
-                        <option value="probono">Pro-Bono Program Application</option>
-                    </select>
-                </div>
-                <div class="formGroup">
-                    <label for="contactMessage" class="formLabel">Project Details *</label>
-                    <textarea id="contactMessage" name="message" class="formTextarea" rows="5" required></textarea>
-                </div>
-                <button type="submit" class="btnSubmit">Submit Request</button>
-            </form>
+  </main>
+  <!-- part: buy -->
+  <!-- The pay form. js/pay.js puts it in the window of the report that is bought. -->
+  <template id="pay-form">
+    <div class="buy-form">
+      <p class="buy-price"><b data-price></b> <span>One payment. The file is yours to keep.</span></p>
+      <p>Sign up for a penetration test within 30 days of buying, and the <span data-price></span> comes off its price.</p>
+      <form novalidate>
+        <div class="field">
+          <label for="buy-email">Your email</label>
+          <span class="hint" id="buy-email-hint">Stripe sends the receipt here.</span>
+          <input type="email" id="buy-email" autocomplete="email" maxlength="254" aria-describedby="buy-email-hint">
         </div>
+        <p class="buy-where"><b>United States only for now.</b> Your card&rsquo;s billing address must be there.</p>
+        <div class="buy-card"></div>
+        <p class="buy-say" role="alert"></p>
+        <p class="actions"><button class="btn btn-ink" type="submit"></button></p>
+        <p class="small muted">Stripe takes the payment. Your card number goes to Stripe and never to me. <a href="/privacy.html#buying" target="_blank" rel="noopener">What Stripe gets, and what I keep</a>. <a href="/terms.html#buying" target="_blank" rel="noopener">Buying a report</a>.</p>
+      </form>
     </div>
-
-    <script src="script.js"></script>
-    <script src="https://gumroad.com/js/gumroad.js"></script>
-<script src="script.js"></script>
+  </template>
+  <template id="pay-done">
+    <div class="buy-done">
+      <h3 tabindex="-1">Paid. Thank you.</h3>
+      <p data-offer>Sign up for a penetration test by <b data-until></b>, and the <span data-price></span> comes off its price. <a href="/request.html" target="_blank" rel="noopener">Ask about a test</a></p>
+      <p class="actions"><button class="btn btn-ink" type="button">Download the PDF</button></p>
+      <p class="buy-say" role="alert"></p>
+      <p class="small muted">Save the file now: this button is here until you close this tab. Lost it later? <a href="/contact.html" target="_blank" rel="noopener">Write to me</a> from the email address on the receipt, and I send it again.</p>
+    </div>
+  </template>
+  <!-- /part: buy -->
+  <!-- part: mark -->
+  <template data-window-mark><svg class="depth" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path class="floor" d="M22 27l15 5-15 5-15-5z"/><path class="way way-3" d="M13 19v13l6 1"/><path class="shop" d="M19 27h8v6h-8z"/><path class="floor" d="M22 16l16 5-16 5-16-5z"/><path class="way way-2" d="M30 10v11l-17-1"/><path class="floor" d="M22 4l18 6-18 6-18-6z"/><path class="way" d="M44 8l-14 2"/></svg></template>
+  <!-- /part: mark -->
+  <!-- part: foot -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <p><a class="logo" href="/"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="logo-walls" d="M14 5V36M14 52V59M32 5V10M32 26V59M50 5V34M50 50V59"/><path class="logo-way" d="M1 44H23V18H41V42H63"/></svg>R3Security</a></p>
+          <p class="muted">Penetration testing for small business. R3Security LLC is a Michigan company, run by me, Tom Griffin.</p>
+        </div>
+        <nav aria-label="Pages">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="/reports.html">Sample reports</a></li>
+            <li><a href="/test.html">How a test goes</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/careers.html">Careers</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Get in touch">
+          <h2>Get in touch</h2>
+          <ul>
+            <li><a href="/request.html">Ask about a test</a></li>
+            <li><a href="/updates.html">Get updates by email</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="https://tomgriffin.netlify.app" target="_blank" rel="noopener">Tom&rsquo;s portfolio</a></li>
+            <li><a href="https://www.youtube.com/@R3Secur1ty" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="legal small muted">&copy; 2026 R3Security LLC. All rights reserved.<span class="dot"> &middot; </span><a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
+    </div>
+  </footer>
+  <!-- /part: foot -->
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-

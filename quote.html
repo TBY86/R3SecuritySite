@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get a penetration test quote, R3Security</title>
+  <meta name="description" content="Answer a few questions about your website, app or network to get a quote for a penetration test. Skip anything you don&rsquo;t know.">
+  <link rel="canonical" href="https://securedbyr3.com/quote.html">
+  <meta property="og:site_name" content="R3Security">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Get a penetration test quote">
+  <meta property="og:description" content="Answer a few questions about your website, app or network to get a quote for a penetration test. Skip anything you don&rsquo;t know.">
+  <meta property="og:url" content="https://securedbyr3.com/quote.html">
+  <meta property="og:image" content="https://securedbyr3.com/img/share-the-way-in.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A drawing: one line finds the gap in each of three floors and reaches the shop at the bottom.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- part: links -->
+  <meta name="theme-color" content="#701420">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/plex-sans-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/brand.css">
+  <script src="/js/site.js" defer></script>
+  <!-- /part: links -->
+  <link rel="stylesheet" href="/css/quote.css">
+  <script src="/js/quote.js" defer></script>
+</head>
+<body data-name="Your quote">
+  <!-- part: top -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="/"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="logo-walls" d="M14 5V36M14 52V59M32 5V10M32 26V59M50 5V34M50 50V59"/><path class="logo-way" d="M1 44H23V18H41V42H63"/></svg>R3Security</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/reports.html">Sample reports</a></li>
+          <li><a href="/test.html">How a test goes</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- /part: top -->
+  <main id="main">
+    <section class="open-page">
+      <div class="wrap">
+        <p class="kicker">Quote</p>
+        <h1>Get a penetration test quote</h1>
+        <p class="lead">Answer a few questions about your systems, and I write back. Skip anything you don&rsquo;t know.</p>
+      </div>
+    </section>
+
+    <!-- The questions are written by makeQuote.py (phase7/quote/tools). js/quote.js shows one screen at a time. Without it the whole form is on the page and still sends. -->
+    <section class="band deep">
+      <div class="wrap quote">
+        <ol class="where" aria-label="The parts of this form" hidden></ol>
+        <form class="panel" name="r3-quote" method="POST" action="/thanks/quote.html" data-netlify="true" netlify-honeypot="leave-empty" data-check data-quote>
+          <input type="hidden" name="form-name" value="r3-quote">
+          <input type="hidden" name="subject" value="R3Security: Quote, new answers (%{submissionId})">
+          <input type="hidden" name="site" value="R3Security">
+          <p class="trap"><label for="quote-leave-empty">Leave this box empty</label><input type="text" id="quote-leave-empty" name="leave-empty" tabindex="-1" autocomplete="off"></p>
+          <p class="said" role="status" data-said></p>
+          <div class="summary" tabindex="-1" role="alert" hidden><h2>Please check these</h2><ul></ul></div>
+          <noscript><p>Your browser has JavaScript turned off, so all the questions are on this one page. Answer only the parts that fit what you tick. Your answers are not kept here if you leave.</p></noscript>
+          <section class="screen" id="start" data-section="What to test">
+            <h2 tabindex="-1">What would you like tested?</h2>
+            <fieldset class="question" id="a-what-to-test" aria-describedby="a-what-to-test-hint">
+              <legend class="hidden-text">What would you like tested?</legend>
+              <span class="hint" id="a-what-to-test-hint">Tick all that fit.</span>
+              <div class="choices">
+                <label class="choice" for="a-what-to-test-1"><input type="checkbox" id="a-what-to-test-1" name="a-what-to-test[]" value="My website" data-topic="website"><span>My website</span></label>
+                <label class="choice" for="a-what-to-test-2"><input type="checkbox" id="a-what-to-test-2" name="a-what-to-test[]" value="An online store, web app or customer sign-in" data-topic="app"><span>An online store, web app or customer sign-in<small>People sign in or pay</small></span></label>
+                <label class="choice" for="a-what-to-test-3"><input type="checkbox" id="a-what-to-test-3" name="a-what-to-test[]" value="A phone app" data-topic="phone"><span>A phone app</span></label>
+                <label class="choice" for="a-what-to-test-4"><input type="checkbox" id="a-what-to-test-4" name="a-what-to-test[]" value="What can be reached from the internet" data-topic="internet"><span>What can be reached from the internet<small>Remote access, servers</small></span></label>
+                <label class="choice" for="a-what-to-test-5"><input type="checkbox" id="a-what-to-test-5" name="a-what-to-test[]" value="The computers and network in my building" data-topic="building"><span>The computers and network in my building</span></label>
+                <label class="choice" for="a-what-to-test-6"><input type="checkbox" id="a-what-to-test-6" name="a-what-to-test[]" value="Wi-Fi" data-topic="wifi"><span>Wi-Fi</span></label>
+                <label class="choice" for="a-what-to-test-7"><input type="checkbox" id="a-what-to-test-7" name="a-what-to-test[]" value="Cloud servers or storage" data-topic="cloud"><span>Cloud servers or storage<small>AWS, Azure, Google Cloud</small></span></label>
+                <label class="choice" for="a-what-to-test-8"><input type="checkbox" id="a-what-to-test-8" name="a-what-to-test[]" value="Email and office accounts" data-topic="office"><span>Email and office accounts<small>Microsoft 365, Google Workspace</small></span></label>
+                <label class="choice" for="a-what-to-test-9"><input type="checkbox" id="a-what-to-test-9" name="a-what-to-test[]" value="My staff" data-topic="staff"><span>My staff<small>Scam emails, texts and calls</small></span></label>
+                <label class="choice" for="a-what-to-test-10"><input type="checkbox" id="a-what-to-test-10" name="a-what-to-test[]" value="A chatbot or Super Intelligence (Si) assistant" data-topic="chatbot"><span>A chatbot or Super Intelligence (Si) assistant</span></label>
+                <label class="choice" for="a-what-to-test-11"><input type="checkbox" id="a-what-to-test-11" name="a-what-to-test[]" value="I&rsquo;m not sure, help me choose" data-topic="help"><span>I&rsquo;m not sure, help me choose</span></label>
+              </div>
+            </fieldset>
+            <p class="keep-out">Please leave out passwords, usernames, IP addresses, keys, the names of your staff, and the details of any weak spot or break-in.</p>
+          </section>
+          <section class="screen" id="where" data-section="Where it is" data-fits="website app">
+            <h2 tabindex="-1">Where is it?</h2>
+            <div class="field question">
+              <label for="b1-web-address">What is the web address?</label>
+              <input type="text" id="b1-web-address" name="b1-web-address" autocomplete="off" aria-describedby="b1-web-address-hint">
+              <span class="hint" id="b1-web-address-hint">More than one is fine. Leave it empty if you don&rsquo;t know. No passwords here.</span>
+            </div>
+            <fieldset class="question" id="b2-built-on-or-hosted-by">
+              <legend>What is it built on, or who hosts it?</legend>
+              <div class="choices">
+                <label class="choice" for="b2-built-on-or-hosted-by-1"><input type="radio" id="b2-built-on-or-hosted-by-1" name="b2-built-on-or-hosted-by" value="WordPress, on a web host"><span>WordPress, on a web host</span></label>
+                <label class="choice" for="b2-built-on-or-hosted-by-2"><input type="radio" id="b2-built-on-or-hosted-by-2" name="b2-built-on-or-hosted-by" value="WordPress.com" data-note="own-rules"><span>WordPress.com</span></label>
+                <label class="choice" for="b2-built-on-or-hosted-by-3"><input type="radio" id="b2-built-on-or-hosted-by-3" name="b2-built-on-or-hosted-by" value="Wix" data-note="own-rules"><span>Wix</span></label>
+                <label class="choice" for="b2-built-on-or-hosted-by-4"><input type="radio" id="b2-built-on-or-hosted-by-4" name="b2-built-on-or-hosted-by" value="Squarespace" data-note="own-rules"><span>Squarespace</span></label>
+                <label class="choice" for="b2-built-on-or-hosted-by-5"><input type="radio" id="b2-built-on-or-hosted-by-5" name="b2-built-on-or-hosted-by" value="Shopify" data-note="own-rules"><span>Shopify</span></label>
+                <label class="choice" for="b2-built-on-or-hosted-by-6"><input type="radio" id="b2-built-on-or-hosted-by-6" name="b2-built-on-or-hosted-by" value="Netlify"><span>Netlify</span></label>
+                <label class="choice" for="b2-built-on-or-hosted-by-7"><input type="radio" id="b2-built-on-or-hosted-by-7" name="b2-built-on-or-hosted-by" value="Built from scratch"><span>Built from scratch</span></label>
+                <label class="choice" for="b2-built-on-or-hosted-by-8"><input type="radio" id="b2-built-on-or-hosted-by-8" name="b2-built-on-or-hosted-by" value="Something else" data-opens="b2-other"><span>Something else</span></label>
+                <label class="choice" for="b2-built-on-or-hosted-by-9"><input type="radio" id="b2-built-on-or-hosted-by-9" name="b2-built-on-or-hosted-by" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+              <div class="note" role="status"><p id="own-rules">This part follows that company&rsquo;s own rules. I&rsquo;ll tell you what can be tested.</p></div>
+              <div class="field follow" data-opened-by="b2-other">
+                <label for="b2-other">What is it?</label>
+                <input type="text" id="b2-other" name="b2-other" autocomplete="off" aria-describedby="b2-other-hint">
+                <span class="hint" id="b2-other-hint">No passwords here.</span>
+              </div>
+            </fieldset>
+          </section>
+          <section class="screen" id="website" data-section="Your website" data-fits="website">
+            <h2 tabindex="-1">Your website</h2>
+            <fieldset class="question" id="b3-what-visitors-can-do" aria-describedby="b3-what-visitors-can-do-hint">
+              <legend>What can visitors do there?</legend>
+              <span class="hint" id="b3-what-visitors-can-do-hint">Tick all that fit.</span>
+              <div class="choices short">
+                <label class="choice" for="b3-what-visitors-can-do-1"><input type="checkbox" id="b3-what-visitors-can-do-1" name="b3-what-visitors-can-do[]" value="Only read" data-alone><span>Only read</span></label>
+                <label class="choice" for="b3-what-visitors-can-do-2"><input type="checkbox" id="b3-what-visitors-can-do-2" name="b3-what-visitors-can-do[]" value="Send a form"><span>Send a form</span></label>
+                <label class="choice" for="b3-what-visitors-can-do-3"><input type="checkbox" id="b3-what-visitors-can-do-3" name="b3-what-visitors-can-do[]" value="Sign in" data-adds="app"><span>Sign in</span></label>
+                <label class="choice" for="b3-what-visitors-can-do-4"><input type="checkbox" id="b3-what-visitors-can-do-4" name="b3-what-visitors-can-do[]" value="Buy or pay" data-adds="app"><span>Buy or pay</span></label>
+                <label class="choice" for="b3-what-visitors-can-do-5"><input type="checkbox" id="b3-what-visitors-can-do-5" name="b3-what-visitors-can-do[]" value="Upload a file"><span>Upload a file</span></label>
+                <label class="choice" for="b3-what-visitors-can-do-6"><input type="checkbox" id="b3-what-visitors-can-do-6" name="b3-what-visitors-can-do[]" value="I don&rsquo;t know" data-alone><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <details class="extra">
+              <summary>Add more if you like</summary>
+              <div class="inside">
+                <fieldset class="question" id="b4-how-many-pages">
+                  <legend>About how many pages does it have?</legend>
+                  <div class="choices short">
+                    <label class="choice" for="b4-how-many-pages-1"><input type="radio" id="b4-how-many-pages-1" name="b4-how-many-pages" value="1 to 5"><span>1 to 5</span></label>
+                    <label class="choice" for="b4-how-many-pages-2"><input type="radio" id="b4-how-many-pages-2" name="b4-how-many-pages" value="6 to 25"><span>6 to 25</span></label>
+                    <label class="choice" for="b4-how-many-pages-3"><input type="radio" id="b4-how-many-pages-3" name="b4-how-many-pages" value="26 to 100"><span>26 to 100</span></label>
+                    <label class="choice" for="b4-how-many-pages-4"><input type="radio" id="b4-how-many-pages-4" name="b4-how-many-pages" value="Over 100"><span>Over 100</span></label>
+                    <label class="choice" for="b4-how-many-pages-5"><input type="radio" id="b4-how-many-pages-5" name="b4-how-many-pages" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+                  </div>
+                </fieldset>
+              </div>
+            </details>
+          </section>
+          <section class="screen" id="app" data-section="Your store or app" data-fits="app">
+            <h2 tabindex="-1">Where people sign in or pay</h2>
+            <fieldset class="question" id="c1-how-many-apps">
+              <legend>How many separate stores or apps are there?</legend>
+              <div class="choices short">
+                <label class="choice" for="c1-how-many-apps-1"><input type="radio" id="c1-how-many-apps-1" name="c1-how-many-apps" value="1"><span>1</span></label>
+                <label class="choice" for="c1-how-many-apps-2"><input type="radio" id="c1-how-many-apps-2" name="c1-how-many-apps" value="2 or 3"><span>2 or 3</span></label>
+                <label class="choice" for="c1-how-many-apps-3"><input type="radio" id="c1-how-many-apps-3" name="c1-how-many-apps" value="4 or more"><span>4 or more</span></label>
+                <label class="choice" for="c1-how-many-apps-4"><input type="radio" id="c1-how-many-apps-4" name="c1-how-many-apps" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <div class="field question">
+              <label for="c2-what-people-do-in-it">What do people do in it?</label>
+              <textarea id="c2-what-people-do-in-it" name="c2-what-people-do-in-it" rows="3" autocomplete="off" aria-describedby="c2-what-people-do-in-it-hint"></textarea>
+              <span class="hint" id="c2-what-people-do-in-it-hint">A sentence or two. No passwords here.</span>
+            </div>
+          </section>
+          <section class="screen" id="app-size" data-section="Your store or app" data-fits="app">
+            <h2 tabindex="-1">How big is it?</h2>
+            <fieldset class="question" id="c3-kinds-of-people" aria-describedby="c3-kinds-of-people-hint">
+              <legend>How many kinds of people sign in?</legend>
+              <span class="hint" id="c3-kinds-of-people-hint">For example: customer, staff, manager, owner.</span>
+              <div class="choices short">
+                <label class="choice" for="c3-kinds-of-people-1"><input type="radio" id="c3-kinds-of-people-1" name="c3-kinds-of-people" value="Nobody"><span>Nobody</span></label>
+                <label class="choice" for="c3-kinds-of-people-2"><input type="radio" id="c3-kinds-of-people-2" name="c3-kinds-of-people" value="1"><span>1</span></label>
+                <label class="choice" for="c3-kinds-of-people-3"><input type="radio" id="c3-kinds-of-people-3" name="c3-kinds-of-people" value="2"><span>2</span></label>
+                <label class="choice" for="c3-kinds-of-people-4"><input type="radio" id="c3-kinds-of-people-4" name="c3-kinds-of-people" value="3 or 4"><span>3 or 4</span></label>
+                <label class="choice" for="c3-kinds-of-people-5"><input type="radio" id="c3-kinds-of-people-5" name="c3-kinds-of-people" value="5 or more"><span>5 or more</span></label>
+                <label class="choice" for="c3-kinds-of-people-6"><input type="radio" id="c3-kinds-of-people-6" name="c3-kinds-of-people" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="question" id="c4-how-many-screens">
+              <legend>About how many different screens does it have?</legend>
+              <div class="choices short">
+                <label class="choice" for="c4-how-many-screens-1"><input type="radio" id="c4-how-many-screens-1" name="c4-how-many-screens" value="Up to 25"><span>Up to 25</span></label>
+                <label class="choice" for="c4-how-many-screens-2"><input type="radio" id="c4-how-many-screens-2" name="c4-how-many-screens" value="26 to 50"><span>26 to 50</span></label>
+                <label class="choice" for="c4-how-many-screens-3"><input type="radio" id="c4-how-many-screens-3" name="c4-how-many-screens" value="51 to 100"><span>51 to 100</span></label>
+                <label class="choice" for="c4-how-many-screens-4"><input type="radio" id="c4-how-many-screens-4" name="c4-how-many-screens" value="101 to 250"><span>101 to 250</span></label>
+                <label class="choice" for="c4-how-many-screens-5"><input type="radio" id="c4-how-many-screens-5" name="c4-how-many-screens" value="Over 250"><span>Over 250</span></label>
+                <label class="choice" for="c4-how-many-screens-6"><input type="radio" id="c4-how-many-screens-6" name="c4-how-many-screens" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <details class="extra">
+              <summary>Add more if you like</summary>
+              <div class="inside">
+                <fieldset class="question" id="c5-what-is-in-it" aria-describedby="c5-what-is-in-it-hint">
+                  <legend>What is in it?</legend>
+                  <span class="hint" id="c5-what-is-in-it-hint">Tick all that fit.</span>
+                  <div class="choices">
+                    <label class="choice" for="c5-what-is-in-it-1"><input type="checkbox" id="c5-what-is-in-it-1" name="c5-what-is-in-it[]" value="Payments"><span>Payments</span></label>
+                    <label class="choice" for="c5-what-is-in-it-2"><input type="checkbox" id="c5-what-is-in-it-2" name="c5-what-is-in-it[]" value="File uploads"><span>File uploads</span></label>
+                    <label class="choice" for="c5-what-is-in-it-3"><input type="checkbox" id="c5-what-is-in-it-3" name="c5-what-is-in-it[]" value="Personal records"><span>Personal records</span></label>
+                    <label class="choice" for="c5-what-is-in-it-4"><input type="checkbox" id="c5-what-is-in-it-4" name="c5-what-is-in-it[]" value="Several companies share it"><span>Several companies share it</span></label>
+                    <label class="choice" for="c5-what-is-in-it-5"><input type="checkbox" id="c5-what-is-in-it-5" name="c5-what-is-in-it[]" value="Links to other services"><span>Links to other services</span></label>
+                    <label class="choice" for="c5-what-is-in-it-6"><input type="checkbox" id="c5-what-is-in-it-6" name="c5-what-is-in-it[]" value="I don&rsquo;t know" data-alone><span>I don&rsquo;t know</span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="question" id="c6-another-system-connects" aria-describedby="c6-another-system-connects-hint">
+                  <legend>Does a phone app or another system connect to it directly?</legend>
+                  <span class="hint" id="c6-another-system-connects-hint">Developers call that an API.</span>
+                  <div class="choices short">
+                    <label class="choice" for="c6-another-system-connects-1"><input type="radio" id="c6-another-system-connects-1" name="c6-another-system-connects" value="Yes" data-opens="c7-how-many-actions"><span>Yes</span></label>
+                    <label class="choice" for="c6-another-system-connects-2"><input type="radio" id="c6-another-system-connects-2" name="c6-another-system-connects" value="No"><span>No</span></label>
+                    <label class="choice" for="c6-another-system-connects-3"><input type="radio" id="c6-another-system-connects-3" name="c6-another-system-connects" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+                  </div>
+                  <fieldset class="follow" data-opened-by="c7-how-many-actions" id="c7-how-many-actions" aria-describedby="c7-how-many-actions-hint">
+                    <legend>About how many actions does it offer?</legend>
+                    <span class="hint" id="c7-how-many-actions-hint">Developers call them endpoints.</span>
+                    <div class="choices short">
+                      <label class="choice" for="c7-how-many-actions-1"><input type="radio" id="c7-how-many-actions-1" name="c7-how-many-actions" value="1 to 10"><span>1 to 10</span></label>
+                      <label class="choice" for="c7-how-many-actions-2"><input type="radio" id="c7-how-many-actions-2" name="c7-how-many-actions" value="11 to 50"><span>11 to 50</span></label>
+                      <label class="choice" for="c7-how-many-actions-3"><input type="radio" id="c7-how-many-actions-3" name="c7-how-many-actions" value="51 to 100"><span>51 to 100</span></label>
+                      <label class="choice" for="c7-how-many-actions-4"><input type="radio" id="c7-how-many-actions-4" name="c7-how-many-actions" value="Over 100"><span>Over 100</span></label>
+                      <label class="choice" for="c7-how-many-actions-5"><input type="radio" id="c7-how-many-actions-5" name="c7-how-many-actions" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+                    </div>
+                  </fieldset>
+                </fieldset>
+              </div>
+            </details>
+          </section>
+          <section class="screen" id="phone-app" data-section="Your phone app" data-fits="phone">
+            <h2 tabindex="-1">Your phone app</h2>
+            <fieldset class="question" id="d1-which-phones">
+              <legend>Which phones is it for?</legend>
+              <div class="choices short">
+                <label class="choice" for="d1-which-phones-1"><input type="radio" id="d1-which-phones-1" name="d1-which-phones" value="iPhone"><span>iPhone</span></label>
+                <label class="choice" for="d1-which-phones-2"><input type="radio" id="d1-which-phones-2" name="d1-which-phones" value="Android"><span>Android</span></label>
+                <label class="choice" for="d1-which-phones-3"><input type="radio" id="d1-which-phones-3" name="d1-which-phones" value="Both"><span>Both</span></label>
+                <label class="choice" for="d1-which-phones-4"><input type="radio" id="d1-which-phones-4" name="d1-which-phones" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <div class="field question">
+              <label for="d2-name-in-the-store">What is it called in the app store?</label>
+              <input type="text" id="d2-name-in-the-store" name="d2-name-in-the-store" autocomplete="off" aria-describedby="d2-name-in-the-store-hint">
+              <span class="hint" id="d2-name-in-the-store-hint">Or write: not released yet. No passwords here.</span>
+            </div>
+            <fieldset class="question" id="d3-kinds-of-people">
+              <legend>How many kinds of people sign in to the phone app?</legend>
+              <div class="choices short">
+                <label class="choice" for="d3-kinds-of-people-1"><input type="radio" id="d3-kinds-of-people-1" name="d3-kinds-of-people" value="None"><span>None</span></label>
+                <label class="choice" for="d3-kinds-of-people-2"><input type="radio" id="d3-kinds-of-people-2" name="d3-kinds-of-people" value="1"><span>1</span></label>
+                <label class="choice" for="d3-kinds-of-people-3"><input type="radio" id="d3-kinds-of-people-3" name="d3-kinds-of-people" value="2"><span>2</span></label>
+                <label class="choice" for="d3-kinds-of-people-4"><input type="radio" id="d3-kinds-of-people-4" name="d3-kinds-of-people" value="3 or more"><span>3 or more</span></label>
+                <label class="choice" for="d3-kinds-of-people-5"><input type="radio" id="d3-kinds-of-people-5" name="d3-kinds-of-people" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <details class="extra">
+              <summary>Add more if you like</summary>
+              <div class="inside">
+                <fieldset class="question" id="d4-what-it-uses" aria-describedby="d4-what-it-uses-hint">
+                  <legend>What does it use?</legend>
+                  <span class="hint" id="d4-what-it-uses-hint">Tick all that fit.</span>
+                  <div class="choices">
+                    <label class="choice" for="d4-what-it-uses-1"><input type="checkbox" id="d4-what-it-uses-1" name="d4-what-it-uses[]" value="Sign-in"><span>Sign-in</span></label>
+                    <label class="choice" for="d4-what-it-uses-2"><input type="checkbox" id="d4-what-it-uses-2" name="d4-what-it-uses[]" value="Payments"><span>Payments</span></label>
+                    <label class="choice" for="d4-what-it-uses-3"><input type="checkbox" id="d4-what-it-uses-3" name="d4-what-it-uses[]" value="Location"><span>Location</span></label>
+                    <label class="choice" for="d4-what-it-uses-4"><input type="checkbox" id="d4-what-it-uses-4" name="d4-what-it-uses[]" value="Camera or file uploads"><span>Camera or file uploads</span></label>
+                    <label class="choice" for="d4-what-it-uses-5"><input type="checkbox" id="d4-what-it-uses-5" name="d4-what-it-uses[]" value="Fingerprint or face unlock"><span>Fingerprint or face unlock</span></label>
+                    <label class="choice" for="d4-what-it-uses-6"><input type="checkbox" id="d4-what-it-uses-6" name="d4-what-it-uses[]" value="It works offline"><span>It works offline</span></label>
+                    <label class="choice" for="d4-what-it-uses-7"><input type="checkbox" id="d4-what-it-uses-7" name="d4-what-it-uses[]" value="It talks to a server" data-opens="d5-how-many-actions"><span>It talks to a server</span></label>
+                    <label class="choice" for="d4-what-it-uses-8"><input type="checkbox" id="d4-what-it-uses-8" name="d4-what-it-uses[]" value="I don&rsquo;t know" data-alone><span>I don&rsquo;t know</span></label>
+                  </div>
+                  <fieldset class="follow" data-opened-by="d5-how-many-actions" id="d5-how-many-actions" aria-describedby="d5-how-many-actions-hint" data-unless="app">
+                    <legend>About how many actions does that server offer?</legend>
+                    <span class="hint" id="d5-how-many-actions-hint">Developers call them endpoints.</span>
+                    <div class="choices short">
+                      <label class="choice" for="d5-how-many-actions-1"><input type="radio" id="d5-how-many-actions-1" name="d5-how-many-actions" value="1 to 10"><span>1 to 10</span></label>
+                      <label class="choice" for="d5-how-many-actions-2"><input type="radio" id="d5-how-many-actions-2" name="d5-how-many-actions" value="11 to 50"><span>11 to 50</span></label>
+                      <label class="choice" for="d5-how-many-actions-3"><input type="radio" id="d5-how-many-actions-3" name="d5-how-many-actions" value="51 to 100"><span>51 to 100</span></label>
+                      <label class="choice" for="d5-how-many-actions-4"><input type="radio" id="d5-how-many-actions-4" name="d5-how-many-actions" value="Over 100"><span>Over 100</span></label>
+                      <label class="choice" for="d5-how-many-actions-5"><input type="radio" id="d5-how-many-actions-5" name="d5-how-many-actions" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+                    </div>
+                  </fieldset>
+                </fieldset>
+                <fieldset class="question" id="d6-who-built-it">
+                  <legend>Who built the phone app?</legend>
+                  <div class="choices">
+                    <label class="choice" for="d6-who-built-it-1"><input type="radio" id="d6-who-built-it-1" name="d6-who-built-it" value="Someone on staff"><span>Someone on staff</span></label>
+                    <label class="choice" for="d6-who-built-it-2"><input type="radio" id="d6-who-built-it-2" name="d6-who-built-it" value="An outside developer"><span>An outside developer</span></label>
+                    <label class="choice" for="d6-who-built-it-3"><input type="radio" id="d6-who-built-it-3" name="d6-who-built-it" value="An app-builder tool"><span>An app-builder tool</span></label>
+                    <label class="choice" for="d6-who-built-it-4"><input type="radio" id="d6-who-built-it-4" name="d6-who-built-it" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+                  </div>
+                </fieldset>
+              </div>
+            </details>
+          </section>
+          <section class="screen" id="internet" data-section="From the internet" data-fits="internet">
+            <h2 tabindex="-1">What the internet can reach</h2>
+            <fieldset class="question" id="e1-reached-from-outside" aria-describedby="e1-reached-from-outside-hint">
+              <legend>What can be reached from outside the building?</legend>
+              <span class="hint" id="e1-reached-from-outside-hint">Tick all that fit.</span>
+              <div class="choices">
+                <label class="choice" for="e1-reached-from-outside-1"><input type="checkbox" id="e1-reached-from-outside-1" name="e1-reached-from-outside[]" value="Remote desktop or VPN"><span>Remote desktop or VPN</span></label>
+                <label class="choice" for="e1-reached-from-outside-2"><input type="checkbox" id="e1-reached-from-outside-2" name="e1-reached-from-outside[]" value="A company email server"><span>A company email server</span></label>
+                <label class="choice" for="e1-reached-from-outside-3"><input type="checkbox" id="e1-reached-from-outside-3" name="e1-reached-from-outside[]" value="Other company servers"><span>Other company servers</span></label>
+                <label class="choice" for="e1-reached-from-outside-4"><input type="checkbox" id="e1-reached-from-outside-4" name="e1-reached-from-outside[]" value="Cameras or a door system"><span>Cameras or a door system</span></label>
+                <label class="choice" for="e1-reached-from-outside-5"><input type="checkbox" id="e1-reached-from-outside-5" name="e1-reached-from-outside[]" value="Nothing that I know of" data-alone><span>Nothing that I know of</span></label>
+                <label class="choice" for="e1-reached-from-outside-6"><input type="checkbox" id="e1-reached-from-outside-6" name="e1-reached-from-outside[]" value="I don&rsquo;t know" data-alone><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="question" id="e2-how-many-internet-addresses" aria-describedby="e2-how-many-internet-addresses-hint">
+              <legend>About how many internet addresses do you have?</legend>
+              <span class="hint" id="e2-how-many-internet-addresses-hint">Only the number. Please leave the addresses out.</span>
+              <div class="choices short">
+                <label class="choice" for="e2-how-many-internet-addresses-1"><input type="radio" id="e2-how-many-internet-addresses-1" name="e2-how-many-internet-addresses" value="1 to 4"><span>1 to 4</span></label>
+                <label class="choice" for="e2-how-many-internet-addresses-2"><input type="radio" id="e2-how-many-internet-addresses-2" name="e2-how-many-internet-addresses" value="5 to 16"><span>5 to 16</span></label>
+                <label class="choice" for="e2-how-many-internet-addresses-3"><input type="radio" id="e2-how-many-internet-addresses-3" name="e2-how-many-internet-addresses" value="17 to 64"><span>17 to 64</span></label>
+                <label class="choice" for="e2-how-many-internet-addresses-4"><input type="radio" id="e2-how-many-internet-addresses-4" name="e2-how-many-internet-addresses" value="65 or more"><span>65 or more</span></label>
+                <label class="choice" for="e2-how-many-internet-addresses-5"><input type="radio" id="e2-how-many-internet-addresses-5" name="e2-how-many-internet-addresses" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <details class="extra">
+              <summary>Add more if you like</summary>
+              <div class="inside">
+                <fieldset class="question" id="e3-internet-connections">
+                  <legend>How many places have their own internet connection?</legend>
+                  <div class="choices short">
+                    <label class="choice" for="e3-internet-connections-1"><input type="radio" id="e3-internet-connections-1" name="e3-internet-connections" value="1"><span>1</span></label>
+                    <label class="choice" for="e3-internet-connections-2"><input type="radio" id="e3-internet-connections-2" name="e3-internet-connections" value="2 or 3"><span>2 or 3</span></label>
+                    <label class="choice" for="e3-internet-connections-3"><input type="radio" id="e3-internet-connections-3" name="e3-internet-connections" value="4 or more"><span>4 or more</span></label>
+                    <label class="choice" for="e3-internet-connections-4"><input type="radio" id="e3-internet-connections-4" name="e3-internet-connections" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+                  </div>
+                </fieldset>
+              </div>
+            </details>
+          </section>
+          <section class="screen" id="building" data-section="Your building" data-fits="building">
+            <h2 tabindex="-1">Computers and network</h2>
+            <fieldset class="question" id="f1-how-many-computers">
+              <legend>About how many computers are there?</legend>
+              <div class="choices short">
+                <label class="choice" for="f1-how-many-computers-1"><input type="radio" id="f1-how-many-computers-1" name="f1-how-many-computers" value="1 to 10"><span>1 to 10</span></label>
+                <label class="choice" for="f1-how-many-computers-2"><input type="radio" id="f1-how-many-computers-2" name="f1-how-many-computers" value="11 to 50"><span>11 to 50</span></label>
+                <label class="choice" for="f1-how-many-computers-3"><input type="radio" id="f1-how-many-computers-3" name="f1-how-many-computers" value="51 to 250"><span>51 to 250</span></label>
+                <label class="choice" for="f1-how-many-computers-4"><input type="radio" id="f1-how-many-computers-4" name="f1-how-many-computers" value="Over 250"><span>Over 250</span></label>
+                <label class="choice" for="f1-how-many-computers-5"><input type="radio" id="f1-how-many-computers-5" name="f1-how-many-computers" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="question" id="f2-how-many-servers" aria-describedby="f2-how-many-servers-hint">
+              <legend>How many servers?</legend>
+              <span class="hint" id="f2-how-many-servers-hint">A server is a computer that others connect to.</span>
+              <div class="choices short">
+                <label class="choice" for="f2-how-many-servers-1"><input type="radio" id="f2-how-many-servers-1" name="f2-how-many-servers" value="None"><span>None</span></label>
+                <label class="choice" for="f2-how-many-servers-2"><input type="radio" id="f2-how-many-servers-2" name="f2-how-many-servers" value="1 to 3"><span>1 to 3</span></label>
+                <label class="choice" for="f2-how-many-servers-3"><input type="radio" id="f2-how-many-servers-3" name="f2-how-many-servers" value="4 to 10"><span>4 to 10</span></label>
+                <label class="choice" for="f2-how-many-servers-4"><input type="radio" id="f2-how-many-servers-4" name="f2-how-many-servers" value="Over 10"><span>Over 10</span></label>
+                <label class="choice" for="f2-how-many-servers-5"><input type="radio" id="f2-how-many-servers-5" name="f2-how-many-servers" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="question" id="f3-how-staff-sign-in">
+              <legend>How do staff sign in to the computers?</legend>
+              <div class="choices">
+                <label class="choice" for="f3-how-staff-sign-in-1"><input type="radio" id="f3-how-staff-sign-in-1" name="f3-how-staff-sign-in" value="Each computer has its own sign-in"><span>Each computer has its own sign-in</span></label>
+                <label class="choice" for="f3-how-staff-sign-in-2"><input type="radio" id="f3-how-staff-sign-in-2" name="f3-how-staff-sign-in" value="One work account, managed in one place"><span>One work account, managed in one place</span></label>
+                <label class="choice" for="f3-how-staff-sign-in-3"><input type="radio" id="f3-how-staff-sign-in-3" name="f3-how-staff-sign-in" value="Some of both"><span>Some of both</span></label>
+                <label class="choice" for="f3-how-staff-sign-in-4"><input type="radio" id="f3-how-staff-sign-in-4" name="f3-how-staff-sign-in" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <details class="extra">
+              <summary>Add more if you like</summary>
+              <div class="inside">
+                <fieldset class="question" id="f4-also-on-the-network" aria-describedby="f4-also-on-the-network-hint">
+                  <legend>What else is on the network?</legend>
+                  <span class="hint" id="f4-also-on-the-network-hint">Tick all that fit.</span>
+                  <div class="choices short">
+                    <label class="choice" for="f4-also-on-the-network-1"><input type="checkbox" id="f4-also-on-the-network-1" name="f4-also-on-the-network[]" value="Printers"><span>Printers</span></label>
+                    <label class="choice" for="f4-also-on-the-network-2"><input type="checkbox" id="f4-also-on-the-network-2" name="f4-also-on-the-network[]" value="Card machines"><span>Card machines</span></label>
+                    <label class="choice" for="f4-also-on-the-network-3"><input type="checkbox" id="f4-also-on-the-network-3" name="f4-also-on-the-network[]" value="Cameras"><span>Cameras</span></label>
+                    <label class="choice" for="f4-also-on-the-network-4"><input type="checkbox" id="f4-also-on-the-network-4" name="f4-also-on-the-network[]" value="Phones"><span>Phones</span></label>
+                    <label class="choice" for="f4-also-on-the-network-5"><input type="checkbox" id="f4-also-on-the-network-5" name="f4-also-on-the-network[]" value="Shop equipment"><span>Shop equipment</span></label>
+                    <label class="choice" for="f4-also-on-the-network-6"><input type="checkbox" id="f4-also-on-the-network-6" name="f4-also-on-the-network[]" value="I don&rsquo;t know" data-alone><span>I don&rsquo;t know</span></label>
+                  </div>
+                </fieldset>
+                <div class="field question">
+                  <label for="f5-old-and-fragile">Is anything old, and stops when it is disturbed?</label>
+                  <input type="text" id="f5-old-and-fragile" name="f5-old-and-fragile" autocomplete="off" aria-describedby="f5-old-and-fragile-hint">
+                  <span class="hint" id="f5-old-and-fragile-hint">No passwords here.</span>
+                </div>
+                <fieldset class="question" id="f6-guests-or-cards-separate">
+                  <legend>Are guests and card machines kept on a separate network?</legend>
+                  <div class="choices short">
+                    <label class="choice" for="f6-guests-or-cards-separate-1"><input type="radio" id="f6-guests-or-cards-separate-1" name="f6-guests-or-cards-separate" value="Yes"><span>Yes</span></label>
+                    <label class="choice" for="f6-guests-or-cards-separate-2"><input type="radio" id="f6-guests-or-cards-separate-2" name="f6-guests-or-cards-separate" value="Some of them"><span>Some of them</span></label>
+                    <label class="choice" for="f6-guests-or-cards-separate-3"><input type="radio" id="f6-guests-or-cards-separate-3" name="f6-guests-or-cards-separate" value="No"><span>No</span></label>
+                    <label class="choice" for="f6-guests-or-cards-separate-4"><input type="radio" id="f6-guests-or-cards-separate-4" name="f6-guests-or-cards-separate" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="question" id="f7-from-a-distance">
+                  <legend>Could I work from a distance, through something you plug in or allow?</legend>
+                  <div class="choices">
+                    <label class="choice" for="f7-from-a-distance-1"><input type="radio" id="f7-from-a-distance-1" name="f7-from-a-distance" value="Yes"><span>Yes</span></label>
+                    <label class="choice" for="f7-from-a-distance-2"><input type="radio" id="f7-from-a-distance-2" name="f7-from-a-distance" value="I&rsquo;d rather you visit"><span>I&rsquo;d rather you visit</span></label>
+                    <label class="choice" for="f7-from-a-distance-3"><input type="radio" id="f7-from-a-distance-3" name="f7-from-a-distance" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+                  </div>
+                </fieldset>
+              </div>
+            </details>
+          </section>
+          <section class="screen" id="places" data-section="Places" data-fits="building wifi">
+            <h2 tabindex="-1">How many places, and where?</h2>
+            <fieldset class="question" id="g1-how-many-places">
+              <legend>How many places should I test?</legend>
+              <div class="choices short">
+                <label class="choice" for="g1-how-many-places-1"><input type="radio" id="g1-how-many-places-1" name="g1-how-many-places" value="1"><span>1</span></label>
+                <label class="choice" for="g1-how-many-places-2"><input type="radio" id="g1-how-many-places-2" name="g1-how-many-places" value="2 or 3"><span>2 or 3</span></label>
+                <label class="choice" for="g1-how-many-places-3"><input type="radio" id="g1-how-many-places-3" name="g1-how-many-places" value="4 or more"><span>4 or more</span></label>
+                <label class="choice" for="g1-how-many-places-4"><input type="radio" id="g1-how-many-places-4" name="g1-how-many-places" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <div class="field question">
+              <label for="g2-which-towns">Which towns are they in?</label>
+              <input type="text" id="g2-which-towns" name="g2-which-towns" autocomplete="off" aria-describedby="g2-which-towns-hint">
+              <span class="hint" id="g2-which-towns-hint">Town names are enough. No passwords here.</span>
+            </div>
+          </section>
+          <section class="screen" id="wifi" data-section="Your Wi-Fi" data-fits="wifi">
+            <h2 tabindex="-1">Your Wi-Fi</h2>
+            <fieldset class="question" id="g3-wifi-names">
+              <legend>How many Wi-Fi names does each place have?</legend>
+              <div class="choices short">
+                <label class="choice" for="g3-wifi-names-1"><input type="radio" id="g3-wifi-names-1" name="g3-wifi-names" value="1"><span>1</span></label>
+                <label class="choice" for="g3-wifi-names-2"><input type="radio" id="g3-wifi-names-2" name="g3-wifi-names" value="2 or 3"><span>2 or 3</span></label>
+                <label class="choice" for="g3-wifi-names-3"><input type="radio" id="g3-wifi-names-3" name="g3-wifi-names" value="4 or more"><span>4 or more</span></label>
+                <label class="choice" for="g3-wifi-names-4"><input type="radio" id="g3-wifi-names-4" name="g3-wifi-names" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="question" id="g4-how-people-get-on" aria-describedby="g4-how-people-get-on-hint">
+              <legend>How do people get on?</legend>
+              <span class="hint" id="g4-how-people-get-on-hint">Tick all that fit. No passwords here.</span>
+              <div class="choices">
+                <label class="choice" for="g4-how-people-get-on-1"><input type="checkbox" id="g4-how-people-get-on-1" name="g4-how-people-get-on[]" value="One shared password"><span>One shared password</span></label>
+                <label class="choice" for="g4-how-people-get-on-2"><input type="checkbox" id="g4-how-people-get-on-2" name="g4-how-people-get-on[]" value="Each person has a sign-in"><span>Each person has a sign-in</span></label>
+                <label class="choice" for="g4-how-people-get-on-3"><input type="checkbox" id="g4-how-people-get-on-3" name="g4-how-people-get-on[]" value="Open, or a sign-up page"><span>Open, or a sign-up page</span></label>
+                <label class="choice" for="g4-how-people-get-on-4"><input type="checkbox" id="g4-how-people-get-on-4" name="g4-how-people-get-on[]" value="I don&rsquo;t know" data-alone><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <details class="extra">
+              <summary>Add more if you like</summary>
+              <div class="inside">
+                <fieldset class="question" id="g5-how-big" aria-describedby="g5-how-big-hint">
+                  <legend>How big is the space?</legend>
+                  <span class="hint" id="g5-how-big-hint">Tick all that fit.</span>
+                  <div class="choices">
+                    <label class="choice" for="g5-how-big-1"><input type="checkbox" id="g5-how-big-1" name="g5-how-big[]" value="A small office or shop"><span>A small office or shop</span></label>
+                    <label class="choice" for="g5-how-big-2"><input type="checkbox" id="g5-how-big-2" name="g5-how-big[]" value="One large floor"><span>One large floor</span></label>
+                    <label class="choice" for="g5-how-big-3"><input type="checkbox" id="g5-how-big-3" name="g5-how-big[]" value="Several floors or buildings"><span>Several floors or buildings</span></label>
+                    <label class="choice" for="g5-how-big-4"><input type="checkbox" id="g5-how-big-4" name="g5-how-big[]" value="Part of it is outdoors"><span>Part of it is outdoors</span></label>
+                    <label class="choice" for="g5-how-big-5"><input type="checkbox" id="g5-how-big-5" name="g5-how-big[]" value="I don&rsquo;t know" data-alone><span>I don&rsquo;t know</span></label>
+                  </div>
+                </fieldset>
+              </div>
+            </details>
+          </section>
+          <section class="screen" id="cloud" data-section="Your cloud" data-fits="cloud">
+            <h2 tabindex="-1">Your cloud</h2>
+            <fieldset class="question" id="h1-which-cloud" aria-describedby="h1-which-cloud-hint">
+              <legend>Which cloud do you use?</legend>
+              <span class="hint" id="h1-which-cloud-hint">Tick all that fit.</span>
+              <div class="choices short">
+                <label class="choice" for="h1-which-cloud-1"><input type="checkbox" id="h1-which-cloud-1" name="h1-which-cloud[]" value="Amazon (AWS)"><span>Amazon (AWS)</span></label>
+                <label class="choice" for="h1-which-cloud-2"><input type="checkbox" id="h1-which-cloud-2" name="h1-which-cloud[]" value="Microsoft Azure"><span>Microsoft Azure</span></label>
+                <label class="choice" for="h1-which-cloud-3"><input type="checkbox" id="h1-which-cloud-3" name="h1-which-cloud[]" value="Google Cloud"><span>Google Cloud</span></label>
+                <label class="choice" for="h1-which-cloud-4"><input type="checkbox" id="h1-which-cloud-4" name="h1-which-cloud[]" value="Something else" data-opens="h1-other"><span>Something else</span></label>
+                <label class="choice" for="h1-which-cloud-5"><input type="checkbox" id="h1-which-cloud-5" name="h1-which-cloud[]" value="I don&rsquo;t know" data-alone><span>I don&rsquo;t know</span></label>
+              </div>
+              <div class="field follow" data-opened-by="h1-other">
+                <label for="h1-other">Which one?</label>
+                <input type="text" id="h1-other" name="h1-other" autocomplete="off" aria-describedby="h1-other-hint">
+                <span class="hint" id="h1-other-hint">No passwords here.</span>
+              </div>
+            </fieldset>
+            <fieldset class="question" id="h2-how-many-accounts">
+              <legend>How many separate accounts or projects are there?</legend>
+              <div class="choices short">
+                <label class="choice" for="h2-how-many-accounts-1"><input type="radio" id="h2-how-many-accounts-1" name="h2-how-many-accounts" value="1"><span>1</span></label>
+                <label class="choice" for="h2-how-many-accounts-2"><input type="radio" id="h2-how-many-accounts-2" name="h2-how-many-accounts" value="2 or 3"><span>2 or 3</span></label>
+                <label class="choice" for="h2-how-many-accounts-3"><input type="radio" id="h2-how-many-accounts-3" name="h2-how-many-accounts" value="4 or more"><span>4 or more</span></label>
+                <label class="choice" for="h2-how-many-accounts-4"><input type="radio" id="h2-how-many-accounts-4" name="h2-how-many-accounts" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="question" id="h3-what-to-do">
+              <legend>What should I do in the cloud?</legend>
+              <div class="choices">
+                <label class="choice" for="h3-what-to-do-1"><input type="radio" id="h3-what-to-do-1" name="h3-what-to-do" value="Check the settings"><span>Check the settings</span></label>
+                <label class="choice" for="h3-what-to-do-2"><input type="radio" id="h3-what-to-do-2" name="h3-what-to-do" value="Try to break in"><span>Try to break in</span></label>
+                <label class="choice" for="h3-what-to-do-3"><input type="radio" id="h3-what-to-do-3" name="h3-what-to-do" value="Both"><span>Both</span></label>
+                <label class="choice" for="h3-what-to-do-4"><input type="radio" id="h3-what-to-do-4" name="h3-what-to-do" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <details class="extra">
+              <summary>Add more if you like</summary>
+              <div class="inside">
+                <fieldset class="question" id="h4-what-runs-there" aria-describedby="h4-what-runs-there-hint">
+                  <legend>What runs there?</legend>
+                  <span class="hint" id="h4-what-runs-there-hint">Tick all that fit.</span>
+                  <div class="choices">
+                    <label class="choice" for="h4-what-runs-there-1"><input type="checkbox" id="h4-what-runs-there-1" name="h4-what-runs-there[]" value="Servers"><span>Servers</span></label>
+                    <label class="choice" for="h4-what-runs-there-2"><input type="checkbox" id="h4-what-runs-there-2" name="h4-what-runs-there[]" value="Databases"><span>Databases</span></label>
+                    <label class="choice" for="h4-what-runs-there-3"><input type="checkbox" id="h4-what-runs-there-3" name="h4-what-runs-there[]" value="File storage"><span>File storage</span></label>
+                    <label class="choice" for="h4-what-runs-there-4"><input type="checkbox" id="h4-what-runs-there-4" name="h4-what-runs-there[]" value="Small functions"><span>Small functions</span></label>
+                    <label class="choice" for="h4-what-runs-there-5"><input type="checkbox" id="h4-what-runs-there-5" name="h4-what-runs-there[]" value="Containers"><span>Containers</span></label>
+                    <label class="choice" for="h4-what-runs-there-6"><input type="checkbox" id="h4-what-runs-there-6" name="h4-what-runs-there[]" value="A website or app"><span>A website or app</span></label>
+                    <label class="choice" for="h4-what-runs-there-7"><input type="checkbox" id="h4-what-runs-there-7" name="h4-what-runs-there[]" value="I don&rsquo;t know" data-alone><span>I don&rsquo;t know</span></label>
+                  </div>
+                </fieldset>
+              </div>
+            </details>
+          </section>
+          <section class="screen" id="office" data-section="Office accounts" data-fits="office">
+            <h2 tabindex="-1">Office accounts</h2>
+            <fieldset class="question" id="i1-which-office-accounts">
+              <legend>Which do you use?</legend>
+              <div class="choices">
+                <label class="choice" for="i1-which-office-accounts-1"><input type="radio" id="i1-which-office-accounts-1" name="i1-which-office-accounts" value="Microsoft 365" data-note="office-rules"><span>Microsoft 365</span></label>
+                <label class="choice" for="i1-which-office-accounts-2"><input type="radio" id="i1-which-office-accounts-2" name="i1-which-office-accounts" value="Google Workspace" data-note="office-rules"><span>Google Workspace</span></label>
+                <label class="choice" for="i1-which-office-accounts-3"><input type="radio" id="i1-which-office-accounts-3" name="i1-which-office-accounts" value="Both" data-note="office-rules"><span>Both</span></label>
+                <label class="choice" for="i1-which-office-accounts-4"><input type="radio" id="i1-which-office-accounts-4" name="i1-which-office-accounts" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+              <div class="note" role="status"><p id="office-rules">This part follows that company&rsquo;s own rules. I&rsquo;ll tell you what can be tested.</p></div>
+            </fieldset>
+            <fieldset class="question" id="i2-how-many-people">
+              <legend>How many people have an account?</legend>
+              <div class="choices short">
+                <label class="choice" for="i2-how-many-people-1"><input type="radio" id="i2-how-many-people-1" name="i2-how-many-people" value="1 to 10"><span>1 to 10</span></label>
+                <label class="choice" for="i2-how-many-people-2"><input type="radio" id="i2-how-many-people-2" name="i2-how-many-people" value="11 to 50"><span>11 to 50</span></label>
+                <label class="choice" for="i2-how-many-people-3"><input type="radio" id="i2-how-many-people-3" name="i2-how-many-people" value="51 to 250"><span>51 to 250</span></label>
+                <label class="choice" for="i2-how-many-people-4"><input type="radio" id="i2-how-many-people-4" name="i2-how-many-people" value="251 to 1,000"><span>251 to 1,000</span></label>
+                <label class="choice" for="i2-how-many-people-5"><input type="radio" id="i2-how-many-people-5" name="i2-how-many-people" value="Over 1,000"><span>Over 1,000</span></label>
+                <label class="choice" for="i2-how-many-people-6"><input type="radio" id="i2-how-many-people-6" name="i2-how-many-people" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="question" id="i3-what-to-do">
+              <legend>What should I do with the office accounts?</legend>
+              <div class="choices">
+                <label class="choice" for="i3-what-to-do-1"><input type="radio" id="i3-what-to-do-1" name="i3-what-to-do" value="Check the settings"><span>Check the settings</span></label>
+                <label class="choice" for="i3-what-to-do-2"><input type="radio" id="i3-what-to-do-2" name="i3-what-to-do" value="Also see how far one stolen staff sign-in could go"><span>Also see how far one stolen staff sign-in could go</span></label>
+                <label class="choice" for="i3-what-to-do-3"><input type="radio" id="i3-what-to-do-3" name="i3-what-to-do" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+          </section>
+          <section class="screen" id="staff" data-section="Your staff" data-fits="staff">
+            <h2 tabindex="-1">Your staff</h2>
+            <fieldset class="question" id="j1-what-to-try" aria-describedby="j1-what-to-try-hint">
+              <legend>What should I try?</legend>
+              <span class="hint" id="j1-what-to-try-hint">Tick all that fit.</span>
+              <div class="choices">
+                <label class="choice" for="j1-what-to-try-1"><input type="checkbox" id="j1-what-to-try-1" name="j1-what-to-try[]" value="Emails"><span>Emails</span></label>
+                <label class="choice" for="j1-what-to-try-2"><input type="checkbox" id="j1-what-to-try-2" name="j1-what-to-try[]" value="Texts"><span>Texts</span></label>
+                <label class="choice" for="j1-what-to-try-3"><input type="checkbox" id="j1-what-to-try-3" name="j1-what-to-try[]" value="Phone calls"><span>Phone calls</span></label>
+                <label class="choice" for="j1-what-to-try-4"><input type="checkbox" id="j1-what-to-try-4" name="j1-what-to-try[]" value="A visit in person"><span>A visit in person</span></label>
+                <label class="choice" for="j1-what-to-try-5"><input type="checkbox" id="j1-what-to-try-5" name="j1-what-to-try[]" value="I don&rsquo;t know" data-alone><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="question" id="j2-how-many-people" aria-describedby="j2-how-many-people-hint">
+              <legend>About how many people should I try?</legend>
+              <span class="hint" id="j2-how-many-people-hint">Only the number. Please leave the names out.</span>
+              <div class="choices short">
+                <label class="choice" for="j2-how-many-people-1"><input type="radio" id="j2-how-many-people-1" name="j2-how-many-people" value="1 to 10"><span>1 to 10</span></label>
+                <label class="choice" for="j2-how-many-people-2"><input type="radio" id="j2-how-many-people-2" name="j2-how-many-people" value="11 to 50"><span>11 to 50</span></label>
+                <label class="choice" for="j2-how-many-people-3"><input type="radio" id="j2-how-many-people-3" name="j2-how-many-people" value="51 to 250"><span>51 to 250</span></label>
+                <label class="choice" for="j2-how-many-people-4"><input type="radio" id="j2-how-many-people-4" name="j2-how-many-people" value="Over 250"><span>Over 250</span></label>
+                <label class="choice" for="j2-how-many-people-5"><input type="radio" id="j2-how-many-people-5" name="j2-how-many-people" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <details class="extra">
+              <summary>Add more if you like</summary>
+              <div class="inside">
+                <div class="field question">
+                  <label for="j3-never-use">Is there a subject I must never use?</label>
+                  <input type="text" id="j3-never-use" name="j3-never-use" autocomplete="off" aria-describedby="j3-never-use-hint">
+                  <span class="hint" id="j3-never-use-hint">For example: pay, health, family. No passwords here.</span>
+                </div>
+                <fieldset class="question" id="j4-trained-before">
+                  <legend>Have they had scam training, or a test like this, before?</legend>
+                  <div class="choices short">
+                    <label class="choice" for="j4-trained-before-1"><input type="radio" id="j4-trained-before-1" name="j4-trained-before" value="Yes"><span>Yes</span></label>
+                    <label class="choice" for="j4-trained-before-2"><input type="radio" id="j4-trained-before-2" name="j4-trained-before" value="No"><span>No</span></label>
+                    <label class="choice" for="j4-trained-before-3"><input type="radio" id="j4-trained-before-3" name="j4-trained-before" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+                  </div>
+                </fieldset>
+              </div>
+            </details>
+          </section>
+          <section class="screen" id="chatbot" data-section="Your chatbot" data-fits="chatbot">
+            <h2 tabindex="-1">Your chatbot or assistant</h2>
+            <fieldset class="question" id="k1-who-can-use-it">
+              <legend>Who can use it?</legend>
+              <div class="choices">
+                <label class="choice" for="k1-who-can-use-it-1"><input type="radio" id="k1-who-can-use-it-1" name="k1-who-can-use-it" value="Anyone, on the website or app"><span>Anyone, on the website or app</span></label>
+                <label class="choice" for="k1-who-can-use-it-2"><input type="radio" id="k1-who-can-use-it-2" name="k1-who-can-use-it" value="Customers who sign in"><span>Customers who sign in</span></label>
+                <label class="choice" for="k1-who-can-use-it-3"><input type="radio" id="k1-who-can-use-it-3" name="k1-who-can-use-it" value="Only staff"><span>Only staff</span></label>
+                <label class="choice" for="k1-who-can-use-it-4"><input type="radio" id="k1-who-can-use-it-4" name="k1-who-can-use-it" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="question" id="k2-what-it-can-see" aria-describedby="k2-what-it-can-see-hint">
+              <legend>What can it see?</legend>
+              <span class="hint" id="k2-what-it-can-see-hint">Tick all that fit.</span>
+              <div class="choices">
+                <label class="choice" for="k2-what-it-can-see-1"><input type="checkbox" id="k2-what-it-can-see-1" name="k2-what-it-can-see[]" value="Only public information" data-alone><span>Only public information</span></label>
+                <label class="choice" for="k2-what-it-can-see-2"><input type="checkbox" id="k2-what-it-can-see-2" name="k2-what-it-can-see[]" value="Company documents"><span>Company documents</span></label>
+                <label class="choice" for="k2-what-it-can-see-3"><input type="checkbox" id="k2-what-it-can-see-3" name="k2-what-it-can-see[]" value="Customer records"><span>Customer records</span></label>
+                <label class="choice" for="k2-what-it-can-see-4"><input type="checkbox" id="k2-what-it-can-see-4" name="k2-what-it-can-see[]" value="I don&rsquo;t know" data-alone><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="question" id="k3-what-it-can-do">
+              <legend>What can it do by itself?</legend>
+              <div class="choices">
+                <label class="choice" for="k3-what-it-can-do-1"><input type="radio" id="k3-what-it-can-do-1" name="k3-what-it-can-do" value="Only answer"><span>Only answer</span></label>
+                <label class="choice" for="k3-what-it-can-do-2"><input type="radio" id="k3-what-it-can-do-2" name="k3-what-it-can-do" value="Look things up"><span>Look things up</span></label>
+                <label class="choice" for="k3-what-it-can-do-3"><input type="radio" id="k3-what-it-can-do-3" name="k3-what-it-can-do" value="Change things, such as book, refund or send"><span>Change things, such as book, refund or send</span></label>
+                <label class="choice" for="k3-what-it-can-do-4"><input type="radio" id="k3-what-it-can-do-4" name="k3-what-it-can-do" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <details class="extra">
+              <summary>Add more if you like</summary>
+              <div class="inside">
+                <fieldset class="question" id="k4-who-made-it">
+                  <legend>Who made it?</legend>
+                  <div class="choices">
+                    <label class="choice" for="k4-who-made-it-1"><input type="radio" id="k4-who-made-it-1" name="k4-who-made-it" value="It is a product that was switched on" data-opens="k4-product"><span>It is a product that was switched on</span></label>
+                    <label class="choice" for="k4-who-made-it-2"><input type="radio" id="k4-who-made-it-2" name="k4-who-made-it" value="It was built for this business"><span>It was built for this business</span></label>
+                    <label class="choice" for="k4-who-made-it-3"><input type="radio" id="k4-who-made-it-3" name="k4-who-made-it" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+                  </div>
+                  <div class="field follow" data-opened-by="k4-product">
+                    <label for="k4-product">Which product?</label>
+                    <input type="text" id="k4-product" name="k4-product" autocomplete="off" aria-describedby="k4-product-hint">
+                    <span class="hint" id="k4-product-hint">No passwords here.</span>
+                  </div>
+                </fieldset>
+              </div>
+            </details>
+          </section>
+          <section class="screen" id="help" data-section="Your business" data-fits="help">
+            <h2 tabindex="-1">Let me help you choose</h2>
+            <fieldset class="question" id="l1-the-business-uses" aria-describedby="l1-the-business-uses-hint">
+              <legend>Which of these does the business use?</legend>
+              <span class="hint" id="l1-the-business-uses-hint">Tick all that fit.</span>
+              <div class="choices">
+                <label class="choice" for="l1-the-business-uses-1"><input type="checkbox" id="l1-the-business-uses-1" name="l1-the-business-uses[]" value="A website"><span>A website</span></label>
+                <label class="choice" for="l1-the-business-uses-2"><input type="checkbox" id="l1-the-business-uses-2" name="l1-the-business-uses[]" value="Online booking or sales"><span>Online booking or sales</span></label>
+                <label class="choice" for="l1-the-business-uses-3"><input type="checkbox" id="l1-the-business-uses-3" name="l1-the-business-uses[]" value="Customers sign in"><span>Customers sign in</span></label>
+                <label class="choice" for="l1-the-business-uses-4"><input type="checkbox" id="l1-the-business-uses-4" name="l1-the-business-uses[]" value="Its own phone app"><span>Its own phone app</span></label>
+                <label class="choice" for="l1-the-business-uses-5"><input type="checkbox" id="l1-the-business-uses-5" name="l1-the-business-uses[]" value="Office computers"><span>Office computers</span></label>
+                <label class="choice" for="l1-the-business-uses-6"><input type="checkbox" id="l1-the-business-uses-6" name="l1-the-business-uses[]" value="Wi-Fi"><span>Wi-Fi</span></label>
+                <label class="choice" for="l1-the-business-uses-7"><input type="checkbox" id="l1-the-business-uses-7" name="l1-the-business-uses[]" value="Microsoft 365"><span>Microsoft 365</span></label>
+                <label class="choice" for="l1-the-business-uses-8"><input type="checkbox" id="l1-the-business-uses-8" name="l1-the-business-uses[]" value="Google Workspace"><span>Google Workspace</span></label>
+                <label class="choice" for="l1-the-business-uses-9"><input type="checkbox" id="l1-the-business-uses-9" name="l1-the-business-uses[]" value="Cloud storage"><span>Cloud storage</span></label>
+                <label class="choice" for="l1-the-business-uses-10"><input type="checkbox" id="l1-the-business-uses-10" name="l1-the-business-uses[]" value="A chatbot"><span>A chatbot</span></label>
+                <label class="choice" for="l1-the-business-uses-11"><input type="checkbox" id="l1-the-business-uses-11" name="l1-the-business-uses[]" value="I don&rsquo;t know" data-alone><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="question" id="l2-people-who-work-there">
+              <legend>About how many people work there?</legend>
+              <div class="choices short">
+                <label class="choice" for="l2-people-who-work-there-1"><input type="radio" id="l2-people-who-work-there-1" name="l2-people-who-work-there" value="1 to 5"><span>1 to 5</span></label>
+                <label class="choice" for="l2-people-who-work-there-2"><input type="radio" id="l2-people-who-work-there-2" name="l2-people-who-work-there" value="6 to 25"><span>6 to 25</span></label>
+                <label class="choice" for="l2-people-who-work-there-3"><input type="radio" id="l2-people-who-work-there-3" name="l2-people-who-work-there" value="26 to 100"><span>26 to 100</span></label>
+                <label class="choice" for="l2-people-who-work-there-4"><input type="radio" id="l2-people-who-work-there-4" name="l2-people-who-work-there" value="Over 100"><span>Over 100</span></label>
+                <label class="choice" for="l2-people-who-work-there-5"><input type="radio" id="l2-people-who-work-there-5" name="l2-people-who-work-there" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+          </section>
+          <section class="screen" id="why" data-section="A few last things">
+            <h2 tabindex="-1">Why now, and by when?</h2>
+            <fieldset class="question" id="m1-why-now" aria-describedby="m1-why-now-hint">
+              <legend>Why now?</legend>
+              <span class="hint" id="m1-why-now-hint">Tick all that fit.</span>
+              <div class="choices">
+                <label class="choice" for="m1-why-now-1"><input type="checkbox" id="m1-why-now-1" name="m1-why-now[]" value="I want to know where things stand"><span>I want to know where things stand</span></label>
+                <label class="choice" for="m1-why-now-2"><input type="checkbox" id="m1-why-now-2" name="m1-why-now[]" value="A customer asks for it"><span>A customer asks for it</span></label>
+                <label class="choice" for="m1-why-now-3"><input type="checkbox" id="m1-why-now-3" name="m1-why-now[]" value="Cyber insurance"><span>Cyber insurance</span></label>
+                <label class="choice" for="m1-why-now-4"><input type="checkbox" id="m1-why-now-4" name="m1-why-now[]" value="A rule or an audit"><span>A rule or an audit</span></label>
+                <label class="choice" for="m1-why-now-5"><input type="checkbox" id="m1-why-now-5" name="m1-why-now[]" value="Something happened" data-note="happened"><span>Something happened</span></label>
+                <label class="choice" for="m1-why-now-6"><input type="checkbox" id="m1-why-now-6" name="m1-why-now[]" value="A launch is coming"><span>A launch is coming</span></label>
+                <label class="choice" for="m1-why-now-7"><input type="checkbox" id="m1-why-now-7" name="m1-why-now[]" value="I don&rsquo;t know" data-alone><span>I don&rsquo;t know</span></label>
+              </div>
+              <div class="note" role="status"><p id="happened">Please leave the details out for now. If someone is in your system right now, do not wait for me. Call whoever looks after your computers, and call your bank if money could be involved.</p></div>
+            </fieldset>
+            <fieldset class="question" id="m2-by-when">
+              <legend>By when?</legend>
+              <div class="choices">
+                <label class="choice" for="m2-by-when-1"><input type="radio" id="m2-by-when-1" name="m2-by-when" value="No rush"><span>No rush</span></label>
+                <label class="choice" for="m2-by-when-2"><input type="radio" id="m2-by-when-2" name="m2-by-when" value="Within a month"><span>Within a month</span></label>
+                <label class="choice" for="m2-by-when-3"><input type="radio" id="m2-by-when-3" name="m2-by-when" value="In one to three months"><span>In one to three months</span></label>
+                <label class="choice" for="m2-by-when-4"><input type="radio" id="m2-by-when-4" name="m2-by-when" value="By a date" data-opens="m2-date"><span>By a date</span></label>
+                <label class="choice" for="m2-by-when-5"><input type="radio" id="m2-by-when-5" name="m2-by-when" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+              <div class="field follow" data-opened-by="m2-date">
+                <label for="m2-date">Which date?</label>
+                <input type="text" id="m2-date" name="m2-date" autocomplete="off" aria-describedby="m2-date-hint">
+                <span class="hint" id="m2-date-hint">No passwords here.</span>
+              </div>
+            </fieldset>
+          </section>
+          <section class="screen" id="matters" data-section="A few last things">
+            <h2 tabindex="-1">What matters most</h2>
+            <fieldset class="question" id="m3-what-would-hurt-most" aria-describedby="m3-what-would-hurt-most-hint">
+              <legend>What would hurt most?</legend>
+              <span class="hint" id="m3-what-would-hurt-most-hint">Tick all that fit.</span>
+              <div class="choices">
+                <label class="choice" for="m3-what-would-hurt-most-1"><input type="checkbox" id="m3-what-would-hurt-most-1" name="m3-what-would-hurt-most[]" value="Customer details getting out"><span>Customer details getting out</span></label>
+                <label class="choice" for="m3-what-would-hurt-most-2"><input type="checkbox" id="m3-what-would-hurt-most-2" name="m3-what-would-hurt-most[]" value="Card or bank details getting out"><span>Card or bank details getting out</span></label>
+                <label class="choice" for="m3-what-would-hurt-most-3"><input type="checkbox" id="m3-what-would-hurt-most-3" name="m3-what-would-hurt-most[]" value="Health records getting out"><span>Health records getting out</span></label>
+                <label class="choice" for="m3-what-would-hurt-most-4"><input type="checkbox" id="m3-what-would-hurt-most-4" name="m3-what-would-hurt-most[]" value="Money sent to a thief"><span>Money sent to a thief</span></label>
+                <label class="choice" for="m3-what-would-hurt-most-5"><input type="checkbox" id="m3-what-would-hurt-most-5" name="m3-what-would-hurt-most[]" value="The website or orders being down"><span>The website or orders being down</span></label>
+                <label class="choice" for="m3-what-would-hurt-most-6"><input type="checkbox" id="m3-what-would-hurt-most-6" name="m3-what-would-hurt-most[]" value="Business secrets getting out"><span>Business secrets getting out</span></label>
+                <label class="choice" for="m3-what-would-hurt-most-7"><input type="checkbox" id="m3-what-would-hurt-most-7" name="m3-what-would-hurt-most[]" value="I don&rsquo;t know" data-alone><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="question" id="m4-another-company-runs" aria-describedby="m4-another-company-runs-hint">
+              <legend>Does another company run any of this?</legend>
+              <span class="hint" id="m4-another-company-runs-hint">Tick all that fit. They may have to agree too.</span>
+              <div class="choices">
+                <label class="choice" for="m4-another-company-runs-1"><input type="checkbox" id="m4-another-company-runs-1" name="m4-another-company-runs[]" value="No" data-alone><span>No</span></label>
+                <label class="choice" for="m4-another-company-runs-2"><input type="checkbox" id="m4-another-company-runs-2" name="m4-another-company-runs[]" value="An IT company" data-opens="m5-which-companies"><span>An IT company</span></label>
+                <label class="choice" for="m4-another-company-runs-3"><input type="checkbox" id="m4-another-company-runs-3" name="m4-another-company-runs[]" value="A web host" data-opens="m5-which-companies"><span>A web host</span></label>
+                <label class="choice" for="m4-another-company-runs-4"><input type="checkbox" id="m4-another-company-runs-4" name="m4-another-company-runs[]" value="A payment service" data-opens="m5-which-companies"><span>A payment service</span></label>
+                <label class="choice" for="m4-another-company-runs-5"><input type="checkbox" id="m4-another-company-runs-5" name="m4-another-company-runs[]" value="Rented software" data-opens="m5-which-companies"><span>Rented software</span></label>
+                <label class="choice" for="m4-another-company-runs-6"><input type="checkbox" id="m4-another-company-runs-6" name="m4-another-company-runs[]" value="A landlord, or someone who shares it" data-opens="m5-which-companies"><span>A landlord, or someone who shares it</span></label>
+                <label class="choice" for="m4-another-company-runs-7"><input type="checkbox" id="m4-another-company-runs-7" name="m4-another-company-runs[]" value="I don&rsquo;t know" data-alone><span>I don&rsquo;t know</span></label>
+              </div>
+              <div class="field follow" data-opened-by="m5-which-companies">
+                <label for="m5-which-companies">Which companies?</label>
+                <input type="text" id="m5-which-companies" name="m5-which-companies" autocomplete="off" aria-describedby="m5-which-companies-hint">
+                <span class="hint" id="m5-which-companies-hint">Company names are enough. No passwords here.</span>
+              </div>
+            </fieldset>
+          </section>
+          <section class="screen" id="before" data-section="A few last things">
+            <h2 tabindex="-1">Before a test</h2>
+            <div class="field question">
+              <label for="m6-leave-alone">Is there anything I should leave alone?</label>
+              <input type="text" id="m6-leave-alone" name="m6-leave-alone" autocomplete="off" aria-describedby="m6-leave-alone-hint">
+              <span class="hint" id="m6-leave-alone-hint">Leave it empty if you don&rsquo;t know. No passwords here.</span>
+            </div>
+            <fieldset class="question" id="m7-when-may-i-test">
+              <legend>When may I test?</legend>
+              <div class="choices">
+                <label class="choice" for="m7-when-may-i-test-1"><input type="radio" id="m7-when-may-i-test-1" name="m7-when-may-i-test" value="Work hours are fine"><span>Work hours are fine</span></label>
+                <label class="choice" for="m7-when-may-i-test-2"><input type="radio" id="m7-when-may-i-test-2" name="m7-when-may-i-test" value="Evenings or weekends only"><span>Evenings or weekends only</span></label>
+                <label class="choice" for="m7-when-may-i-test-3"><input type="radio" id="m7-when-may-i-test-3" name="m7-when-may-i-test" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="question" id="m8-can-you-say-yes" aria-describedby="m8-can-you-say-yes-hint">
+              <legend>Can you say yes to a test?</legend>
+              <span class="hint" id="m8-can-you-say-yes-hint">Only the owner can give the yes, or someone the owner put in charge.</span>
+              <div class="choices">
+                <label class="choice" for="m8-can-you-say-yes-1"><input type="radio" id="m8-can-you-say-yes-1" name="m8-can-you-say-yes" value="Yes, I own the business"><span>Yes, I own the business</span></label>
+                <label class="choice" for="m8-can-you-say-yes-2"><input type="radio" id="m8-can-you-say-yes-2" name="m8-can-you-say-yes" value="Yes, the owner put me in charge of it"><span>Yes, the owner put me in charge of it</span></label>
+                <label class="choice" for="m8-can-you-say-yes-3"><input type="radio" id="m8-can-you-say-yes-3" name="m8-can-you-say-yes" value="I have to ask someone"><span>I have to ask someone</span></label>
+                <label class="choice" for="m8-can-you-say-yes-4"><input type="radio" id="m8-can-you-say-yes-4" name="m8-can-you-say-yes" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+              </div>
+            </fieldset>
+            <details class="extra">
+              <summary>Add more if you like</summary>
+              <div class="inside">
+                <fieldset class="question" id="m9-live-or-a-copy" data-fits="website app phone cloud chatbot">
+                  <legend>Is it live, or is there a practice copy?</legend>
+                  <div class="choices">
+                    <label class="choice" for="m9-live-or-a-copy-1"><input type="radio" id="m9-live-or-a-copy-1" name="m9-live-or-a-copy" value="It is live"><span>It is live</span></label>
+                    <label class="choice" for="m9-live-or-a-copy-2"><input type="radio" id="m9-live-or-a-copy-2" name="m9-live-or-a-copy" value="There is a practice copy"><span>There is a practice copy</span></label>
+                    <label class="choice" for="m9-live-or-a-copy-3"><input type="radio" id="m9-live-or-a-copy-3" name="m9-live-or-a-copy" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="question" id="n1-tested-before">
+                  <legend>Has any of it been tested before?</legend>
+                  <div class="choices">
+                    <label class="choice" for="n1-tested-before-1"><input type="radio" id="n1-tested-before-1" name="n1-tested-before" value="Never"><span>Never</span></label>
+                    <label class="choice" for="n1-tested-before-2"><input type="radio" id="n1-tested-before-2" name="n1-tested-before" value="Within the last year"><span>Within the last year</span></label>
+                    <label class="choice" for="n1-tested-before-3"><input type="radio" id="n1-tested-before-3" name="n1-tested-before" value="Longer ago"><span>Longer ago</span></label>
+                    <label class="choice" for="n1-tested-before-4"><input type="radio" id="n1-tested-before-4" name="n1-tested-before" value="I don&rsquo;t know"><span>I don&rsquo;t know</span></label>
+                  </div>
+                </fieldset>
+                <div class="field question">
+                  <label for="n2-anything-else">Is there anything else I should know?</label>
+                  <textarea id="n2-anything-else" name="n2-anything-else" rows="3" autocomplete="off" aria-describedby="n2-anything-else-hint"></textarea>
+                  <span class="hint" id="n2-anything-else-hint">No passwords here.</span>
+                </div>
+              </div>
+            </details>
+          </section>
+          <section class="screen" id="you" data-section="About you">
+            <h2 tabindex="-1">How do I reach you?</h2>
+            <p class="small muted">A star<span class="req" aria-hidden="true"> *</span> means I need it to answer you.</p>
+            <div class="field">
+              <label for="quote-name">Your name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="quote-name" name="name" autocomplete="name" required data-empty="Write your name.">
+            </div>
+            <div class="field">
+              <label for="quote-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="quote-email" name="email" autocomplete="email" required data-empty="Write your email address.">
+            </div>
+            <div class="field">
+              <label for="quote-business">Business or organization</label>
+              <input type="text" id="quote-business" name="business" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="quote-phone">Phone</label>
+              <input type="tel" id="quote-phone" name="phone" aria-describedby="quote-phone-hint" autocomplete="tel">
+              <span class="hint" id="quote-phone-hint">Only if you would like a call.</span>
+            </div>
+          </section>
+          <section class="screen" id="send" data-section="Check and send">
+            <h2 tabindex="-1">Check and send</h2>
+            <div data-answers></div>
+            <!-- The words of this box and words_version change together. A new version of the words gets a new number. -->
+            <div class="field yes-box">
+              <label class="choice" for="you-may-use-my-answers"><input type="checkbox" id="you-may-use-my-answers" name="you-may-use-my-answers" value="Yes" autocomplete="off" required data-not-kept><span>Tom Griffin may use my answers to plan and price a test. Nothing is tested until we have both signed a written agreement. <span class="req" aria-hidden="true">*</span></span></label>
+              <input type="hidden" name="words_version" value="2026-12-31q">
+            </div>
+            <p class="actions"><button class="btn btn-ink" type="submit">Send my answers</button></p>
+          </section>
+          <div class="quote-foot" data-foot hidden>
+            <button class="btn btn-line" type="button" data-go="back">Back</button>
+            <button class="btn btn-ink" type="button" data-go="next">Next</button>
+            <button class="link" type="button" data-go="end">Skip to the end</button>
+          </div>
+        </form>
+        <div class="keep">
+          <div data-keep hidden>
+            <p class="small" data-kept>This browser keeps your answers until you send them. On a shared computer, erase them when you stop.</p>
+            <p><button class="btn btn-line" type="button" data-erase>Erase my answers</button></p>
+          </div>
+          <p class="small"><a href="/test.html" data-window="how-a-test-goes">How a test goes</a> &middot; <a href="/privacy.html" data-window="privacy-quote">Privacy</a></p>
+        </div>
+      </div>
+    </section>
+    <div class="band more">
+      <div class="wrap">
+        <section class="window" id="how-a-test-goes">
+          <h2>How a test goes</h2>
+          <!-- part: steps -->
+          <ol class="steps">
+            <li><strong>You ask.</strong><span>Send me a short message, or answer a few questions for a quote.</span></li>
+            <li><strong>I write back with questions.</strong><span>So I know what you have and what worries you.</span></li>
+            <li class="sign"><strong>You and I sign an agreement.</strong><span>It says what I may test, when, what it costs and who to call.</span></li>
+            <li><strong>I test only what is on that list.</strong></li>
+            <li><strong>You get a report in plain words, with the fixes in order of importance.</strong></li>
+          </ol>
+          <!-- /part: steps -->
+          <!-- part: cost -->
+          <p>The first talk costs nothing. The price depends on what is tested, and you see it in writing before you sign.</p>
+          <!-- /part: cost -->
+        </section>
+        <section class="window slim" id="privacy-quote" data-name="privacy">
+          <h2>Privacy</h2>
+          <!-- part: privacy-forms -->
+          <p>I get what you type into a form and send. Netlify may add the time, your internet address and your browser.</p>
+          <p>I keep it for the use named beside each form. Ask me and I delete it.</p>
+          <!-- /part: privacy-forms -->
+          <p>
+            <!-- part: privacy-quote -->
+            Your name and email, and what you answer about your systems. Your business name and phone number, if you give them. Your yes that I may use the answers, and which words the box had that day. I use it to plan and price a test, and to answer you. Until you send them, your answers stay in your own browser. They are gone from there when you send or erase them. If you and I sign an agreement for a test, that agreement covers what you sent. If not, ask me and I delete it.
+            <!-- /part: privacy-quote -->
+          </p>
+          <p><a href="/privacy.html">The whole privacy page</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <!-- part: mark -->
+  <template data-window-mark><svg class="depth" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path class="floor" d="M22 27l15 5-15 5-15-5z"/><path class="way way-3" d="M13 19v13l6 1"/><path class="shop" d="M19 27h8v6h-8z"/><path class="floor" d="M22 16l16 5-16 5-16-5z"/><path class="way way-2" d="M30 10v11l-17-1"/><path class="floor" d="M22 4l18 6-18 6-18-6z"/><path class="way" d="M44 8l-14 2"/></svg></template>
+  <!-- /part: mark -->
+  <!-- part: foot -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <p><a class="logo" href="/"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="logo-walls" d="M14 5V36M14 52V59M32 5V10M32 26V59M50 5V34M50 50V59"/><path class="logo-way" d="M1 44H23V18H41V42H63"/></svg>R3Security</a></p>
+          <p class="muted">Penetration testing for small business. R3Security LLC is a Michigan company, run by me, Tom Griffin.</p>
+        </div>
+        <nav aria-label="Pages">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="/reports.html">Sample reports</a></li>
+            <li><a href="/test.html">How a test goes</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/careers.html">Careers</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Get in touch">
+          <h2>Get in touch</h2>
+          <ul>
+            <li><a href="/request.html">Ask about a test</a></li>
+            <li><a href="/updates.html">Get updates by email</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="https://tomgriffin.netlify.app" target="_blank" rel="noopener">Tom&rsquo;s portfolio</a></li>
+            <li><a href="https://www.youtube.com/@R3Secur1ty" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="legal small muted">&copy; 2026 R3Security LLC. All rights reserved.<span class="dot"> &middot; </span><a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
+    </div>
+  </footer>
+  <!-- /part: foot -->
+</body>
+</html>

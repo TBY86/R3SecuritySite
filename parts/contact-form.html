@@ -1,0 +1,35 @@
+<form class="panel" name="r3-contact" method="POST" action="/thanks/contact.html" data-netlify="true" netlify-honeypot="leave-empty" data-check>
+  <input type="hidden" name="form-name" value="r3-contact">
+  <input type="hidden" name="subject" value="R3Security: Contact, a new message (%{submissionId})">
+  <input type="hidden" name="site" value="R3Security">
+  <p class="trap"><label for="leave-empty">Leave this box empty</label><input type="text" id="leave-empty" name="leave-empty" tabindex="-1" autocomplete="off"></p>
+  <div class="summary" tabindex="-1" role="alert" hidden><h2>Please check these</h2><ul></ul></div>
+  <p class="small muted">A star<span class="req" aria-hidden="true"> *</span> means I need it to answer you.</p>
+  <div class="field">
+    <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+    <input type="text" id="name" name="name" autocomplete="name" required data-empty="Write your name.">
+  </div>
+  <div class="field">
+    <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+    <input type="email" id="email" name="email" autocomplete="email" required data-empty="Write your email address.">
+  </div>
+  <div class="field">
+    <label for="business">Business name</label>
+    <input type="text" id="business" name="business" autocomplete="organization">
+  </div>
+  <div class="field">
+    <label for="about">What is it about?</label>
+    <input type="text" id="about" name="about" maxlength="80">
+  </div>
+  <div class="field">
+    <label for="message">Your message <span class="req" aria-hidden="true">*</span></label>
+    <textarea id="message" name="message" rows="5" required data-empty="Write your message."></textarea>
+  </div>
+  <!-- The words of this box and words_version change together. A new version of the words gets a new number. -->
+  <div class="data-box">
+    <label class="choice" for="ok-to-sell-or-share"><input type="checkbox" id="ok-to-sell-or-share" name="ok-to-sell-or-share" value="yes" autocomplete="off" aria-describedby="data-box-note" data-not-kept><span>OK to sell or share my name, email and business name with companies that serve businesses like mine.</span></label>
+    <p class="hint" id="data-box-note">Optional. Your message is sent either way. <a href="/privacy.html#selling" data-window="selling">Privacy</a></p>
+    <input type="hidden" name="words_version" value="2026-12-29a">
+  </div>
+  <p class="actions"><button class="btn btn-ink" type="submit">Send message</button></p>
+</form>

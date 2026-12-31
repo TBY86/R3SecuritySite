@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web server penetration test report, a sample, R3Security</title>
+  <meta name="description" content="A sample penetration test report on a practice web server: a summary for the owner, five weak spots and the order to fix them in.">
+  <link rel="canonical" href="https://securedbyr3.com/reports/pickle-rick.html">
+  <meta property="og:site_name" content="R3Security">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Pickle Rick: a web server penetration test report">
+  <meta property="og:description" content="A sample penetration test report on a practice web server: a summary for the owner, five weak spots and the order to fix them in.">
+  <meta property="og:url" content="https://securedbyr3.com/reports/pickle-rick.html">
+  <meta property="og:image" content="https://securedbyr3.com/img/share-the-way-in.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A drawing: one line finds the gap in each of three floors and reaches the shop at the bottom.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- part: links -->
+  <meta name="theme-color" content="#701420">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/plex-sans-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/brand.css">
+  <script src="/js/site.js" defer></script>
+  <!-- /part: links -->
+  <script src="/js/pay.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Report",
+      "@id": "https://securedbyr3.com/reports/pickle-rick.html#report",
+      "headline": "Pickle Rick: a web server penetration test report",
+      "description": "A web server that lets a visitor in through the website and hands over full control, tested and written up in full.",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Person",
+        "@id": "https://securedbyr3.com/about.html#tom",
+        "name": "Tom Griffin",
+        "url": "https://securedbyr3.com/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://securedbyr3.com/#company",
+        "name": "R3Security",
+        "url": "https://securedbyr3.com/"
+      },
+      "mainEntityOfPage": "https://securedbyr3.com/reports/pickle-rick.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body data-name="Pickle Rick">
+  <!-- part: top -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="/"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="logo-walls" d="M14 5V36M14 52V59M32 5V10M32 26V59M50 5V34M50 50V59"/><path class="logo-way" d="M1 44H23V18H41V42H63"/></svg>R3Security</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/reports.html">Sample reports</a></li>
+          <li><a href="/test.html">How a test goes</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a class="btn btn-primary" href="/request.html">Ask about a test</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- /part: top -->
+  <!-- Written by a script from the report itself. Correct the report, not this page. -->
+  <main id="main">
+    <section class="open-page">
+      <div class="wrap">
+        <p class="kicker">Sample report</p>
+        <h1>Pickle Rick: a web server penetration test report</h1>
+        <p class="lead">A web server that lets a visitor in through the website and hands over full control, tested and written up in full.</p>
+      </div>
+    </section>
+    <section class="band deep">
+      <div class="wrap one-report">
+        <p>A TryHackMe lab, December 2024. 5 weak spots, 3 of them critical.</p>
+        <div class="buy-go">
+          <p class="actions"><a class="btn btn-ink" href="/contact.html?about=Pickle%20Rick%20report" data-window="buy-pickle-rick">Ask me for the PDF</a></p>
+          <p>Reading it here is free. <span data-offer hidden>Sign up for a penetration test within 30 days of buying, and the <span data-price></span> comes off its price.</span><span data-later hidden>The PDF is not for sale yet.</span></p>
+        </div>
+        <div class="report-text" id="report">
+<section class="page">
+<p class="page-top"><b>R3Security</b><span>Penetration test report</span></p>
+<h2 class="r-h1">Owner&rsquo;s summary</h2>
+<p class="r-system">Practice system: <b>Pickle Rick</b></p>
+<p class="r-lab">A TryHackMe practice lab, a web server made to be broken into. Not a customer&rsquo;s system. Tested December 2024.</p>
+<section>
+<h3 class="r-h2">What I found</h3>
+<p>I took full control of this web server in about 30 minutes. Five weak spots:</p>
+<ul class="r-spots">
+<li><span class="r-mark r-critical">Critical</span><span>The sign-in name was written in the web page&rsquo;s source code, and the password in a public file. Anyone could read both.</span></li>
+<li><span class="r-mark r-critical">Critical</span><span>After sign-in, the website offered a panel that runs commands on the server.</span></li>
+<li><span class="r-mark r-critical">Critical</span><span>The website&rsquo;s own account on the server could do anything as administrator, with no password asked.</span></li>
+<li><span class="r-mark r-high">High</span><span>That account could read files in users&rsquo; folders and in the administrator&rsquo;s folder.</span></li>
+<li><span class="r-mark r-high">High</span><span>The panel blocked a few commands, but other commands did the same job.</span></li>
+</ul>
+</section>
+<section>
+<h3 class="r-h2">What it would mean for a business</h3>
+<p>In a real business, anyone who looked at the website&rsquo;s source code could sign in and take over the whole server. They could read every file, change settings, install harmful software such as ransomware, and use the server to reach other computers on the network. Where personal or card data is kept, it also breaks rules such as PCI-DSS and GDPR.</p>
+</section>
+<section>
+<h3 class="r-h2">What to fix first</h3>
+<ol class="r-order">
+<li><b>Right away</b><span>Within 24 hours: take the sign-in name and password out of the page source and the public file, and change all administrator passwords. Take away the website account&rsquo;s administrator rights. Switch off or remove the command panel. Read the logs for signs that someone already got in.</span></li>
+<li><b>Next</b><span>Within 1 week: store passwords in hashed form, and let the website&rsquo;s account reach only the website&rsquo;s own files.</span></li>
+<li><b>Later</b><span>Within 1 to 3 months: add a second sign-in step and a web firewall, and set a regular schedule for penetration tests.</span></li>
+</ol>
+</section>
+<p class="page-foot"><span>Tom Griffin, R3Security</span><span>Then the technical report, for whoever does the fixing</span></p>
+</section>
+<section class="page">
+<header class="r-cover">
+<p class="r-kicker">Penetration test</p>
+<h2 class="r-h1">Penetration Test Executive Summary</h2>
+<p class="r-sub">Pickle Rick Web Application</p>
+<p class="r-by">Conducted by <strong>R3Security</strong></p>
+</header>
+<div class="r-notice">
+<p><strong>Practice lab report:</strong> This report is based on a practice lab provided by TryHackMe, a system made to be broken into for training. It is not a report of a real production environment. R3Security is not affiliated with, endorsed by, or connected to TryHackMe.</p>
+</div>
+<dl class="r-meta r-four">
+<div><dt>Environment</dt><dd>Pickle Rick Web Application</dd></div>
+<div><dt>Assessment date</dt><dd>December 2024</dd></div>
+<div><dt>Conducted by</dt><dd>Tom Griffin, R3Security</dd></div>
+<div><dt>Overall risk rating</dt><dd><span class="r-mark r-critical">Critical</span></dd></div>
+</dl>
+<h3 class="r-h2">Executive Overview</h3>
+<p>A security assessment was conducted on the <strong>Pickle Rick</strong> web application environment. The assessment revealed <strong>CRITICAL</strong> security vulnerabilities that provide immediate and complete system compromise. An attacker with basic skills can gain full administrative (root) access to the system within minutes, resulting in complete data breach, system manipulation, and potential ransomware deployment.</p>
+<h3 class="r-h2">Key Findings Summary</h3>
+<div aria-label="Table" class="r-wide" role="group" tabindex="0"><table>
+<thead><tr><th>#</th><th>Vulnerability</th><th>Severity</th><th>Impact</th><th class="r-n">Remediation Effort</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Plaintext Credential Exposure</td><td><span class="r-mark r-critical">Critical</span></td><td>Complete authentication bypass</td><td>Low</td></tr>
+<tr><td>2</td><td>Unrestricted Web Command Panel</td><td><span class="r-mark r-critical">Critical</span></td><td>Remote code execution</td><td>Medium</td></tr>
+<tr><td>3</td><td>Sudo Privilege Misconfiguration</td><td><span class="r-mark r-critical">Critical</span></td><td>Instant root access</td><td>Low</td></tr>
+<tr><td>4</td><td>Weak Access Controls</td><td><span class="r-mark r-high">High</span></td><td>Unauthorized file access</td><td>Low</td></tr>
+<tr><td>5</td><td>Missing Input Validation</td><td><span class="r-mark r-high">High</span></td><td>Command injection</td><td>Medium</td></tr>
+</tbody>
+</table></div>
+<h3 class="r-h2">Vulnerabilities</h3>
+<section class="r-finding">
+<header><h4 class="r-h3"><span class="r-num">1</span>Plaintext Credential Storage</h4><span class="r-mark r-critical">Critical — CVSS 9.8</span></header>
+<p><strong>Finding:</strong> Administrative credentials are stored in plaintext within publicly accessible files:</p>
+<ul>
+<li>Username exposed in HTML source code comments</li>
+<li>Password stored in <code>/robots.txt</code> file (publicly accessible)</li>
+</ul>
+<p><strong>Impact:</strong> Any user can view the page source or access robots.txt to obtain valid credentials, leading to immediate system compromise.</p>
+<p><strong>Business Risk:</strong> Complete authentication bypass allows attackers to access administrative functions without any technical exploitation required.</p>
+<p><strong>Recommendation:</strong></p>
+<ul>
+<li>Remove ALL credentials from client-side code and public files immediately</li>
+<li>Implement secure authentication with bcrypt or Argon2 password hashing</li>
+<li>Store credentials in secure backend databases with encryption at rest</li>
+<li>Implement multi-factor authentication (MFA) for administrative access</li>
+</ul>
+</section>
+<section class="r-finding">
+<header><h4 class="r-h3"><span class="r-num">2</span>Unrestricted Web Command Execution Panel</h4><span class="r-mark r-critical">Critical — CVSS 10.0</span></header>
+<p><strong>Finding:</strong> The application provides a web-based command execution interface (<code>portal.php</code>) with minimal restrictions, allowing authenticated users to execute arbitrary system commands.</p>
+<p><strong>Impact:</strong> Remote Code Execution (RCE) allowing attackers to:</p>
+<ul>
+<li>Read sensitive system files and user data</li>
+<li>Modify system configurations</li>
+<li>Install malware or backdoors</li>
+<li>Pivot to other systems on the network</li>
+<li>Exfiltrate confidential data</li>
+</ul>
+<p><strong>Business Risk:</strong> Complete system compromise, data breach, regulatory violations (GDPR, HIPAA, PCI-DSS), reputational damage, and potential ransomware deployment.</p>
+<p><strong>Recommendation:</strong></p>
+<ul>
+<li><strong>REMOVE</strong> the web command panel entirely if not business-critical</li>
+<li>If required for legitimate purposes:
+      <ul>
+<li>Restrict access by IP whitelist to known administrator IPs only</li>
+<li>Implement comprehensive input validation and sanitization</li>
+<li>Use command whitelisting (allow only specific, pre-approved commands)</li>
+<li>Log all command execution with real-time alerting</li>
+<li>Run in isolated container environment with limited permissions</li>
+</ul>
+</li>
+</ul>
+</section>
+<section class="r-finding">
+<header><h4 class="r-h3"><span class="r-num">3</span>Catastrophic Sudo Privilege Configuration</h4><span class="r-mark r-critical">Critical — CVSS 9.9</span></header>
+<p><strong>Finding:</strong> The web server user (<code>www-data</code>) has unrestricted sudo privileges with no password requirement:</p>
+<pre tabindex="0">User www-data may run the following commands:
+    (ALL) NOPASSWD: ALL</pre>
+<p><strong>Impact:</strong> Any compromise of the web application (which I achieved immediately) grants instant root-level access to the entire system. This represents a complete failure of the <strong>Principle of Least Privilege (PoLP)</strong> - a fundamental security control requiring users and processes to have only the minimum permissions necessary to perform their functions.</p>
+<p><strong>Business Risk:</strong></p>
+<ul>
+<li>Attacker gains God-mode access to all system resources</li>
+<li>Can install rootkits and maintain persistent access</li>
+<li>Can disable security controls and logging</li>
+<li>Can access all user data and sensitive files</li>
+<li>Complete loss of confidentiality, integrity, and availability</li>
+</ul>
+<p><strong>Recommendation:</strong></p>
+<ul>
+<li><strong>REVOKE</strong> all sudo privileges from the www-data user immediately</li>
+<li>Web server processes should NEVER have sudo access</li>
+<li>Implement <strong>Principle of Least Privilege (PoLP)</strong>: Grant only minimum required permissions</li>
+<li>If elevated privileges are required for specific operations:
+      <ul>
+<li>Create dedicated service accounts with minimal, specific permissions</li>
+<li>Use sudo with explicit command whitelisting only (e.g., only allow restart of specific services)</li>
+<li>Require password authentication for all sudo operations</li>
+<li>Implement <strong>Just-in-Time (JIT) Access</strong>: Time-limited privilege elevation that automatically expires</li>
+<li>Require approval workflow for privilege escalation requests</li>
+</ul>
+</li>
+<li>Implement comprehensive sudo logging and real-time alerting for all privileged operations</li>
+</ul>
+</section>
+<section class="r-finding">
+<header><h4 class="r-h3"><span class="r-num">4</span>Inadequate File System Permissions</h4><span class="r-mark r-high">High</span></header>
+<p><strong>Finding:</strong> The web server user has read access to sensitive system files and user directories, including files containing challenge &ldquo;ingredients&rdquo; in <code>/home/rick/</code> and <code>/root/</code> directories.</p>
+<p><strong>Impact:</strong> Unauthorized access to sensitive data, user files, and system configurations.</p>
+<p><strong>Business Risk:</strong> Data breach, exposure of intellectual property, violation of data privacy regulations.</p>
+<p><strong>Recommendation:</strong></p>
+<ul>
+<li>Implement strict file permissions following <strong>Principle of Least Privilege (PoLP)</strong></li>
+<li>Web server user should only access web application files in <code>/var/www/html</code></li>
+<li>Remove read access to user home directories and system files</li>
+<li>Use SELinux or AppArmor for mandatory access controls (MAC)</li>
+<li>Implement <strong>Just-in-Time (JIT) Access</strong> for administrative file access requirements</li>
+<li>Regular permission audits with automated compliance checking</li>
+</ul>
+</section>
+<section class="r-finding">
+<header><h4 class="r-h3"><span class="r-num">5</span>Missing Input Validation and Command Filtering</h4><span class="r-mark r-high">High</span></header>
+<p><strong>Finding:</strong> While some commands (e.g., <code>cat</code>) appear to be blacklisted, the filtering is easily bypassed using alternative commands (<code>strings</code>, <code>less</code>, <code>grep</code>, etc.).</p>
+<p><strong>Impact:</strong> Blacklist-based filtering is inherently insecure and provides false sense of security.</p>
+<p><strong>Business Risk:</strong> Continued unauthorized access despite attempted security controls.</p>
+<p><strong>Recommendation:</strong></p>
+<ul>
+<li>Implement whitelist-based approach (only allow specific commands)</li>
+<li>Use parameterized commands instead of user-controlled strings</li>
+<li>Deploy Web Application Firewall (WAF) with command injection rules</li>
+<li>Implement comprehensive logging of all command attempts</li>
+</ul>
+</section>
+<h3 class="r-h2">Attack Path Demonstrated</h3>
+<ol>
+<li><strong>Reconnaissance</strong> (5 minutes): Port scanning revealed SSH (22) and HTTP (80) services</li>
+<li><strong>Enumeration</strong> (10 minutes): Directory fuzzing discovered login portal and sensitive files</li>
+<li><strong>Credential Discovery</strong> (2 minutes): Found username in HTML source, password in robots.txt</li>
+<li><strong>Initial Access</strong> (1 minute): Authenticated to web portal using discovered credentials</li>
+<li><strong>Command Execution</strong> (5 minutes): Executed system commands through web panel</li>
+<li><strong>Privilege Escalation</strong> (1 minute): Exploited sudo misconfiguration for root access</li>
+<li><strong>Data Exfiltration</strong> (5 minutes): Retrieved all sensitive files from system</li>
+</ol>
+<p><strong>Total Time to Complete Compromise: ~30 minutes</strong></p>
+<h3 class="r-h2">Compliance and Regulatory Impact</h3>
+<p>This environment violates multiple security frameworks and regulations:</p>
+<ul>
+<li><strong>PCI-DSS:</strong> Requirement 6.5.1 (Injection flaws), 8.2.1 (Password complexity)</li>
+<li><strong>NIST 800-53:</strong> AC-6 (Least Privilege), AC-6(2) (Non-privileged Access), IA-5 (Authenticator Management)</li>
+<li><strong>CIS Controls:</strong> Control 4 (Secure Configuration), Control 5 (Account Management), Control 6.8 (Define and Maintain Role-Based Access Control)</li>
+<li><strong>OWASP Top 10:</strong> A01 (Broken Access Control), A03 (Injection), A07 (Authentication Failures)</li>
+<li><strong>GDPR/CCPA:</strong> Inadequate technical security measures for personal data protection</li>
+</ul>
+<h3 class="r-h2">Remediation Priority Roadmap</h3>
+<div>
+<h4 class="r-h3">Immediate (Within 24 Hours) - Critical Priority</h4>
+<ul>
+<li>Remove credentials from HTML source code and robots.txt</li>
+<li>Revoke all sudo privileges from www-data user</li>
+<li>Disable or remove the web command panel</li>
+<li>Change all administrative passwords</li>
+<li>Review system logs for signs of compromise</li>
+</ul>
+</div>
+<div>
+<h4 class="r-h3">Short-term (Within 1 Week) - High Priority</h4>
+<ul>
+<li>Implement proper authentication with hashed passwords</li>
+<li>Configure strict file system permissions following PoLP</li>
+<li>Deploy centralized logging and monitoring</li>
+<li>Implement IP-based access controls</li>
+<li>Establish Role-Based Access Control (RBAC) framework</li>
+<li>Conduct security awareness training for development team</li>
+</ul>
+</div>
+<div>
+<h4 class="r-h3">Medium-term (Within 1 Month) - Medium Priority</h4>
+<ul>
+<li>Deploy Web Application Firewall (WAF)</li>
+<li>Implement multi-factor authentication (MFA)</li>
+<li>Deploy Just-in-Time (JIT) Access system for privileged operations</li>
+<li>Conduct secure code review of entire application</li>
+<li>Implement automated vulnerability scanning</li>
+<li>Establish incident response procedures</li>
+</ul>
+</div>
+<div>
+<h4 class="r-h3">Long-term (Within 3 Months) - Strategic Priority</h4>
+<ul>
+<li>Implement Security Development Lifecycle (SDL)</li>
+<li>Deploy containerization with security controls and PoLP enforcement</li>
+<li>Implement Privileged Access Management (PAM) solution with JIT capabilities</li>
+<li>Establish regular penetration testing schedule (quarterly)</li>
+<li>Implement Security Information and Event Management (SIEM)</li>
+<li>Develop comprehensive disaster recovery plan</li>
+</ul>
+</div>
+<h3 class="r-h2">Conclusion</h3>
+<p>The Pickle Rick environment exhibits <strong>fundamental security failures</strong> that represent an imminent and critical threat to the organization. The combination of exposed credentials, unrestricted command execution, and catastrophic privilege misconfigurations creates a perfect storm for complete system compromise.</p>
+<p><strong>These vulnerabilities are trivially exploitable by even novice attackers and provide complete system access within minutes.</strong></p>
+<p>Immediate action is required to prevent data breach, ransomware deployment, or other catastrophic security incidents. The remediation roadmap provided offers a clear path to significantly improve the security posture of this environment.</p>
+<div>
+<h4 class="r-h3">Recommended Next Steps</h4>
+<ol>
+<li>Brief executive leadership on critical findings</li>
+<li>Assemble incident response team</li>
+<li>Implement emergency remediation measures within 24 hours</li>
+<li>Schedule follow-up assessment after remediation</li>
+<li>Establish ongoing security program</li>
+</ol>
+</div>
+<div>
+<h3 class="r-h2">Contact Information</h3>
+<p>For questions regarding this assessment or assistance with remediation:</p>
+<p><strong>Tom Griffin, R3Security</strong><br/>Website: securedbyr3.com</p>
+</div>
+<p class="r-signoff"><b>Tom Griffin, R3Security</b> · Assessment date: December 2024</p>
+</section>
+        </div>
+        <div class="buy-go">
+          <p class="actions"><a class="btn btn-ink" href="/contact.html?about=Pickle%20Rick%20report" data-window="buy-pickle-rick">Ask me for the PDF</a></p>
+          <p>Reading it here is free. <span data-offer hidden>Sign up for a penetration test within 30 days of buying, and the <span data-price></span> comes off its price.</span><span data-later hidden>The PDF is not for sale yet.</span></p>
+        </div>
+        <p><a href="/reports.html">All six sample reports</a></p>
+      </div>
+    </section>
+    <div class="band more">
+      <div class="wrap">
+        <section class="window slim buy" id="buy-pickle-rick" data-report="Pickle Rick">
+          <h2>The PDF: Pickle Rick</h2>
+          <p>It says what the weak spots are, what they could mean for a business, and what to fix first. A report about your own systems would look like this.</p>
+          <p>A PDF, 7 pages. It is the report you can read here for free, as a file to keep and print. Passwords, keys and lab answers are covered in it too.</p>
+          <div class="buy-place"><p>To get it, <a href="/contact.html?about=Pickle%20Rick%20report" target="_blank" rel="noopener">write to me</a>.</p></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <!-- part: foot -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <p><a class="logo" href="/"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="logo-walls" d="M14 5V36M14 52V59M32 5V10M32 26V59M50 5V34M50 50V59"/><path class="logo-way" d="M1 44H23V18H41V42H63"/></svg>R3Security</a></p>
+          <p class="muted">Penetration testing for small business. R3Security LLC is a Michigan company, run by me, Tom Griffin.</p>
+        </div>
+        <nav aria-label="Pages">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="/reports.html">Sample reports</a></li>
+            <li><a href="/test.html">How a test goes</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/careers.html">Careers</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Get in touch">
+          <h2>Get in touch</h2>
+          <ul>
+            <li><a href="/request.html">Ask about a test</a></li>
+            <li><a href="/updates.html">Get updates by email</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="https://tomgriffin.netlify.app" target="_blank" rel="noopener">Tom&rsquo;s portfolio</a></li>
+            <li><a href="https://www.youtube.com/@R3Secur1ty" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="legal small muted">&copy; 2026 R3Security LLC. All rights reserved.<span class="dot"> &middot; </span><a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
+    </div>
+  </footer>
+  <!-- /part: foot -->
+  <!-- part: buy -->
+  <!-- The pay form. js/pay.js puts it in the window of the report that is bought. -->
+  <template id="pay-form">
+    <div class="buy-form">
+      <p class="buy-price"><b data-price></b> <span>One payment. The file is yours to keep.</span></p>
+      <p>Sign up for a penetration test within 30 days of buying, and the <span data-price></span> comes off its price.</p>
+      <form novalidate>
+        <div class="field">
+          <label for="buy-email">Your email</label>
+          <span class="hint" id="buy-email-hint">Stripe sends the receipt here.</span>
+          <input type="email" id="buy-email" autocomplete="email" maxlength="254" aria-describedby="buy-email-hint">
+        </div>
+        <p class="buy-where"><b>United States only for now.</b> Your card&rsquo;s billing address must be there.</p>
+        <div class="buy-card"></div>
+        <p class="buy-say" role="alert"></p>
+        <p class="actions"><button class="btn btn-ink" type="submit"></button></p>
+        <p class="small muted">Stripe takes the payment. Your card number goes to Stripe and never to me. <a href="/privacy.html#buying" target="_blank" rel="noopener">What Stripe gets, and what I keep</a>. <a href="/terms.html#buying" target="_blank" rel="noopener">Buying a report</a>.</p>
+      </form>
+    </div>
+  </template>
+  <template id="pay-done">
+    <div class="buy-done">
+      <h3 tabindex="-1">Paid. Thank you.</h3>
+      <p data-offer>Sign up for a penetration test by <b data-until></b>, and the <span data-price></span> comes off its price. <a href="/request.html" target="_blank" rel="noopener">Ask about a test</a></p>
+      <p class="actions"><button class="btn btn-ink" type="button">Download the PDF</button></p>
+      <p class="buy-say" role="alert"></p>
+      <p class="small muted">Save the file now: this button is here until you close this tab. Lost it later? <a href="/contact.html" target="_blank" rel="noopener">Write to me</a> from the email address on the receipt, and I send it again.</p>
+    </div>
+  </template>
+  <!-- /part: buy -->
+  <!-- part: mark -->
+  <template data-window-mark><svg class="depth" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path class="floor" d="M22 27l15 5-15 5-15-5z"/><path class="way way-3" d="M13 19v13l6 1"/><path class="shop" d="M19 27h8v6h-8z"/><path class="floor" d="M22 16l16 5-16 5-16-5z"/><path class="way way-2" d="M30 10v11l-17-1"/><path class="floor" d="M22 4l18 6-18 6-18-6z"/><path class="way" d="M44 8l-14 2"/></svg></template>
+  <!-- /part: mark -->
+</body>
+</html>

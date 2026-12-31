@@ -1,0 +1,5 @@
+# The reports are sold. They never go into Git, which is public.
+*.pdf
+node_modules/
+.env*
+.netlify/

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Careers: work with me, R3Security</title>
+  <meta name="description" content="There is no open job right now. Leave your details for a future opening.">
+  <link rel="canonical" href="https://securedbyr3.com/careers.html">
+  <meta property="og:site_name" content="R3Security">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Careers: work with me">
+  <meta property="og:description" content="There is no open job right now. Leave your details for a future opening.">
+  <meta property="og:url" content="https://securedbyr3.com/careers.html">
+  <meta property="og:image" content="https://securedbyr3.com/img/share-the-way-in.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A drawing: one line finds the gap in each of three floors and reaches the shop at the bottom.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- part: links -->
+  <meta name="theme-color" content="#701420">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/plex-sans-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/brand.css">
+  <script src="/js/site.js" defer></script>
+  <!-- /part: links -->
+</head>
+<body data-name="Careers">
+  <!-- part: top -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="/"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="logo-walls" d="M14 5V36M14 52V59M32 5V10M32 26V59M50 5V34M50 50V59"/><path class="logo-way" d="M1 44H23V18H41V42H63"/></svg>R3Security</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/reports.html">Sample reports</a></li>
+          <li><a href="/test.html">How a test goes</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a class="btn btn-primary" href="/request.html">Ask about a test</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- /part: top -->
+  <main id="main">
+    <section class="open-page">
+      <div class="wrap">
+        <p class="kicker">Careers</p>
+        <h1>Work with me</h1>
+        <p class="lead">There is no open job right now, but applications are welcome.</p>
+      </div>
+    </section>
+
+    <section class="band deep">
+      <div class="wrap split split-wide-left split-top">
+        <div>
+          <h2>Apply for a future opening</h2>
+          <p>Tell me what you do well, whatever kind of work it is.</p>
+          <form class="panel" name="r3-career-application" method="POST" action="/thanks/career-application.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="leave-empty" data-check>
+            <input type="hidden" name="form-name" value="r3-career-application">
+            <input type="hidden" name="subject" value="R3Security: Careers, a new application (%{submissionId})">
+            <input type="hidden" name="site" value="R3Security">
+            <p class="trap"><label for="leave-empty">Leave this box empty</label><input type="text" id="leave-empty" name="leave-empty" tabindex="-1" autocomplete="off"></p>
+            <div class="summary" tabindex="-1" role="alert" hidden><h2>Please check these</h2><ul></ul></div>
+            <p class="small muted">A star<span class="req" aria-hidden="true"> *</span> means I need it to answer you.</p>
+            <div class="field">
+              <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" required data-empty="Write your name.">
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required data-empty="Write your email address.">
+            </div>
+            <div class="field">
+              <label for="kind">Kind of work <span class="req" aria-hidden="true">*</span></label>
+              <select id="kind" name="kind" required data-empty="Choose a kind of work."><option value="">Choose one</option><option>Building websites and apps</option><option>Security testing</option><option>Design</option><option>Customer help and office work</option><option>Sales</option><option>Something else</option></select>
+            </div>
+            <div class="field">
+              <label for="work">What work do you do? <span class="req" aria-hidden="true">*</span></label>
+              <span class="hint" id="work-hint">What you are good at, and what you want to do more of.</span>
+              <textarea id="work" name="work" rows="5" aria-describedby="work-hint" required data-empty="Write a few words about the work you do."></textarea>
+            </div>
+            <div class="field">
+              <label for="link">A link to your work</label>
+              <span class="hint" id="link-hint">A website, GitHub, a video, or anything you made.</span>
+              <input type="text" id="link" name="link" aria-describedby="link-hint" inputmode="url">
+            </div>
+            <div class="field">
+              <label for="place">Where are you?</label>
+              <span class="hint" id="place-hint">Town and state. Say so if you want to work from there.</span>
+              <input type="text" id="place" name="place" aria-describedby="place-hint">
+            </div>
+            <div class="field">
+              <label for="hours">Hours you want</label>
+              <select id="hours" name="hours"><option value="">Choose one</option><option>Full time</option><option>Part time</option><option>One project at a time</option><option>I am open</option></select>
+            </div>
+            <div class="field">
+              <label for="resume">Resume</label>
+              <span class="hint" id="resume-hint">PDF or Word, up to 5 MB. Please leave out your birth date, Social Security number and photo.</span>
+              <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" data-max-mb="5" aria-describedby="resume-hint">
+            </div>
+            <p class="actions"><button class="btn btn-ink" type="submit">Send my application</button></p>
+          </form>
+        </div>
+        <div>
+          <p>If something fits, I&rsquo;ll be in touch.</p>
+          <p class="small"><a href="/privacy.html" data-window="privacy-careers">Privacy</a></p>
+        </div>
+      </div>
+    </section>
+    <div class="band more">
+      <div class="wrap">
+        <section class="window slim" id="privacy-careers" data-name="privacy">
+          <h2>Privacy</h2>
+          <!-- part: privacy-forms -->
+          <p>I get what you type into a form and send. Netlify may add the time, your internet address and your browser.</p>
+          <p>I keep it for the use named beside each form. Ask me and I delete it.</p>
+          <!-- /part: privacy-forms -->
+          <p>
+            <!-- part: privacy-careers -->
+            Your name, your email, the kind of work and what you write about it. A link to your work, where you are, the hours you want and your resume, if you give them. I use it only to think about hiring you. A resume is stored at Netlify, and a file there may open for anyone who has its exact link. Ask me and I delete it.
+            <!-- /part: privacy-careers -->
+          </p>
+          <p><a href="/privacy.html">The whole privacy page</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <!-- part: mark -->
+  <template data-window-mark><svg class="depth" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path class="floor" d="M22 27l15 5-15 5-15-5z"/><path class="way way-3" d="M13 19v13l6 1"/><path class="shop" d="M19 27h8v6h-8z"/><path class="floor" d="M22 16l16 5-16 5-16-5z"/><path class="way way-2" d="M30 10v11l-17-1"/><path class="floor" d="M22 4l18 6-18 6-18-6z"/><path class="way" d="M44 8l-14 2"/></svg></template>
+  <!-- /part: mark -->
+  <!-- part: foot -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <p><a class="logo" href="/"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="logo-walls" d="M14 5V36M14 52V59M32 5V10M32 26V59M50 5V34M50 50V59"/><path class="logo-way" d="M1 44H23V18H41V42H63"/></svg>R3Security</a></p>
+          <p class="muted">Penetration testing for small business. R3Security LLC is a Michigan company, run by me, Tom Griffin.</p>
+        </div>
+        <nav aria-label="Pages">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="/reports.html">Sample reports</a></li>
+            <li><a href="/test.html">How a test goes</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/careers.html">Careers</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Get in touch">
+          <h2>Get in touch</h2>
+          <ul>
+            <li><a href="/request.html">Ask about a test</a></li>
+            <li><a href="/updates.html">Get updates by email</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="https://tomgriffin.netlify.app" target="_blank" rel="noopener">Tom&rsquo;s portfolio</a></li>
+            <li><a href="https://www.youtube.com/@R3Secur1ty" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="legal small muted">&copy; 2026 R3Security LLC. All rights reserved.<span class="dot"> &middot; </span><a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
+    </div>
+  </footer>
+  <!-- /part: foot -->
+</body>
+</html>

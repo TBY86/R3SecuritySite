@@ -1,0 +1,8 @@
+{
+  "name": "r3security-site",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "dependencies": { "@netlify/blobs": "11.1.15" }
+}

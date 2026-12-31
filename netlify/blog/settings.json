@@ -1,0 +1,51 @@
+{
+  "notionLink": true,
+  "checklist": false,
+  "reportPage": "/reports/{id}.html",
+  "reports": {
+    "pickle-rick": "Pickle Rick",
+    "shared-folder": "Shared folder",
+    "timed-jobs": "Timed jobs",
+    "program-lookup": "Program lookup",
+    "linux-capstone": "Linux capstone",
+    "cloud-secrets": "Cloud secrets"
+  },
+  "topics": {
+    "Sign-ins": {
+      "title": "Sign-ins and passwords for a small business, R3Security",
+      "h1": "Sign-ins",
+      "description": "Notes on passwords, passkeys and who can get into what, for the owner of a small business.",
+      "lead": "Passwords, passkeys, and who can get into what."
+    },
+    "Servers": {
+      "title": "Server security notes for a small business, R3Security",
+      "h1": "Servers",
+      "description": "Notes on the computers that hold a small business's files, jobs and backups, and how to keep them in order.",
+      "lead": "The computers that hold your files, run your jobs and keep your backups."
+    },
+    "Cloud": {
+      "title": "Cloud security notes for a small business, R3Security",
+      "h1": "Cloud",
+      "description": "Notes on what a small business keeps on rented computers, and which settings leave it open.",
+      "lead": "What you keep on somebody else's computers, and which settings leave it open."
+    },
+    "Websites": {
+      "title": "Website security notes for a small business, R3Security",
+      "h1": "Websites",
+      "description": "Notes on the website and web apps of a small business, and what a visitor should not be able to do there.",
+      "lead": "What a visitor to your website should not be able to do."
+    },
+    "Networks": {
+      "title": "Office network security notes, R3Security",
+      "h1": "Networks",
+      "description": "Notes on shared folders, Wi-Fi and what one computer in a small office can reach on another.",
+      "lead": "Shared folders, Wi-Fi, and what one computer in the office can reach on another."
+    },
+    "Working habits": {
+      "title": "Security habits for a small business, R3Security",
+      "h1": "Working habits",
+      "description": "Notes on the everyday habits that keep a small business out of trouble.",
+      "lead": "The everyday habits that keep a business out of trouble."
+    }
+  }
+}
