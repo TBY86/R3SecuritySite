@@ -1,0 +1,28 @@
+# Everything on the site comes from the site itself: no inline scripts or styles, nothing from other addresses.
+# The facts for search engines in some pages (application/ld+json) are data, not a script, so the policy lets them be.
+# An embedded YouTube player would be blocked. Link to it instead, or change the policy on purpose.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Strict-Transport-Security = "max-age=31536000"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# The pieces that are written into the pages are not pages themselves.
+[[redirects]]
+  from = "/parts/*"
+  to = "/404.html"
+  status = 404
+  force = true

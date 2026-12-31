@@ -1,0 +1,175 @@
+/* theServiceApp: colors, fonts and edges, then the pieces that only this site has. base.css sets space, sizes and layout; home.css adds the home page. */
+:root {
+  /* Colors, one job each */
+  --ink: #0f1e2b;          /* text, and the navy that opens a page */
+  --ink-soft: #1b2f40;     /* panels on navy */
+  --sand: #f0ede4;         /* sections that take turns with white */
+  --white: #ffffff;        /* the page */
+  --action: #ffb21c;       /* Get my quote, and nothing else */
+  --action-hover: #ffc34f;
+  --muted: #4a5864;        /* quiet text on white and sand */
+  --muted-dark: #bfccd6;   /* quiet text on navy */
+  --line: #cfcfcb;         /* thin rules on white and sand */
+  --line-dark: #3a5064;    /* thin rules on navy */
+  --focus: #2f7ddb;        /* the ring around what the keyboard is on */
+  --hover: rgb(15 30 43 / 0.08);
+  --shade: rgb(15 30 43 / 0.75);   /* over the page behind a window */
+  --field-line: #6b7884;   /* edges of form boxes */
+  --app-green: #1d5a3a;    /* the top of the drawn customer app */
+  --error: #a4200f;
+  --error-wash: #fdece9;
+
+  /* Type: Archivo for headings, Figtree for reading */
+  --head: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --read: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Edges: crisp */
+  --radius: 2px;
+  --rule: 2px solid var(--ink);
+  --photo-line: 2px solid #7f9db5;
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+/* Icons: Lucide, drawn into the page (license in img/LUCIDE-LICENSE.txt) */
+.icon { flex: none; width: 2.5rem; height: 2.5rem; padding: 0.5rem; border-radius: var(--radius); background: var(--ink); fill: none; stroke: var(--white); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Security: the opening, the protections and the doors */
+mark { background: var(--ink); color: var(--white); font-weight: 700; padding: 0 0.14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.dark mark { background: var(--white); color: var(--ink); }
+.big { max-width: 18ch; margin: 0; }
+.after-big { margin: var(--s2) 0 0; }
+.promise { display: grid; gap: var(--s4); margin-top: var(--s5); }
+.promise > * { padding-top: var(--s2); border-top: 2px solid var(--white); }
+.promise h2 { font-size: var(--large); line-height: 1.25; }
+.promise p:last-child { margin-bottom: 0; }
+@media (min-width: 56em) { .promise { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s5); } }
+.guards { list-style: none; margin: var(--s4) 0 var(--s3); padding: 0; display: grid; gap: var(--s3); }
+.guard { position: relative; margin: 0; padding: var(--s3); border: 2px solid var(--sand); border-radius: var(--radius); background: var(--sand); }
+.guard .icon { margin-bottom: var(--s2); }
+.guard > :last-child { margin-bottom: 0; }
+@media (min-width: 56em) { .guards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.picks { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s4) 0 var(--s3); }
+.picks button { min-height: 3rem; padding: 0 var(--s3); border: 2px solid var(--white); border-radius: var(--radius); background: none; color: inherit; font: 700 var(--text)/1.2 var(--head); cursor: pointer; }
+.picks [aria-pressed="true"] { border-color: var(--sand); background: var(--sand); color: var(--ink); }
+@media (max-width: 29.99em) { .picks { gap: var(--s1); } .picks button { flex: 1 0 auto; padding: 0 var(--s1); font-size: var(--small); } }
+.doors { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.door { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s2); margin: 0; padding: var(--s2); border: 2px solid var(--line-dark); border-radius: var(--radius); color: var(--muted-dark); }
+.door h3 { margin: 0; }
+.door span { grid-row: 2; grid-column: 1 / -1; font-size: var(--small); }
+.door b { font-size: var(--small); line-height: 1.7; }
+.door.open { border-color: var(--sand); background: var(--sand); color: var(--ink); }
+.doors-said { max-width: none; margin: var(--s3) 0; font: 700 var(--large)/1.45 var(--head); }
+.doors-box { margin: var(--s4) 0 var(--s3); overflow-x: auto; }
+.doors-table { min-width: 40rem; border-collapse: collapse; }
+.doors-table :is(th, td) { padding: var(--s1) var(--s2) var(--s1) 0; border-bottom: 1px solid var(--line-dark); text-align: left; vertical-align: top; }
+@media (min-width: 56em) {
+  .doors { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .door { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: var(--s1); min-height: 16rem; }
+  .door span { grid-row: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .door.open { transform-origin: left; animation: swing 0.45s ease; }
+  @keyframes swing { from { transform: perspective(60rem) rotateY(55deg); } }
+}
+
+@media (max-width: 21.4rem) { .big { font-size: 1.95rem; } }   /* the smallest phones */
+
+/* About: the story beside the photo */
+.story { display: grid; gap: var(--s4) var(--s6); }
+.story > * { min-width: 0; }
+.story h1 { margin-bottom: var(--s3); font-size: var(--h2); }
+.story-photo { order: -1; }
+.story-photo img { width: 100%; max-width: 22rem; border: var(--photo-line); border-radius: var(--radius); }
+.aim { margin-block: var(--s4); padding-left: var(--s3); border-left: 6px solid var(--ink); font: 700 var(--large)/1.35 var(--head); }
+@media (min-width: 56em) {
+  .story { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); align-items: start; }
+  .story-photo { order: 0; position: sticky; top: var(--s4); }
+  .story-photo img { width: auto; max-width: 100%; max-height: calc(100vh - 4rem); margin-left: auto; }
+}
+
+/* Prices */
+.price { font: 700 var(--title)/1.1 var(--head); margin: 0 0 var(--s1); }
+.price small { font: 500 var(--small) var(--read); }
+.under { margin: var(--s3) 0 0; max-width: none; }
+.care { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; gap: var(--s3); }
+.care li { margin: 0; }
+.care .panel { border: var(--rule); }
+.care .price { margin-bottom: var(--s2); }
+.care .checks li + li { margin-top: var(--s1); }
+@media (min-width: 48em) { .care { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* The fine print, folded and centered under the three cards */
+.fine { max-width: 44rem; margin: var(--s5) auto 0; text-align: center; }
+.fine p { margin-inline: auto; }
+.fine dl { margin: var(--s3) 0; border-top: 1px solid var(--line); }
+.fine dl div { padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+.window .facts:has(+ .window-more) div:last-child { border-bottom: 0; }
+.fine dt { font-weight: 700; }
+.fine dd { max-width: 40rem; margin: 0 auto; text-wrap: balance; }
+.fine summary { padding-block: var(--s2); }
+.fine summary h3 { display: inline; margin: 0; }
+.fine .actions { justify-content: center; margin-top: var(--s3); }
+
+/* The film, in its window on Home and on its own page */
+.film { width: 100%; max-height: 74vh; background: var(--ink); }
+.transcript { margin: var(--s2) 0 0; }
+.film-page .stage { width: min(100%, calc(66vh * 16 / 9)); margin-top: var(--s3); }
+.film-page .film { max-height: none; aspect-ratio: 16 / 9; border-radius: var(--radius); }
+.film-page .play { inset: auto auto 16% 8%; background: var(--white); color: var(--ink); border-color: var(--ink); }
+@media (max-width: 39.99rem) { .film, .film-page .film { aspect-ratio: 27 / 40; } .film-page .stage { width: 100%; } .film-page .play { inset: auto 0 45%; } }   /* the film for phones is tall */
+
+/* One part of the app on a page of its own: a screen beside the first words, then what it does, one piece at a time */
+.feature { overflow: hidden; }
+.feature .wrap { display: grid; gap: var(--s4); padding-block: var(--s5) 0; }
+.feature .wrap > * { min-width: 0; }
+.feature figure { max-height: 22rem; overflow: hidden; }
+.feature figure img { width: 100%; border-radius: var(--radius) var(--radius) 0 0; }
+.feature figure img[width="780"] { width: min(100%, 20rem); margin-inline: auto; }
+.walk { list-style: none; margin: var(--s4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s4); }
+.walk li { flex: 1 1 17rem; min-width: 0; margin: 0; padding-top: var(--s2); border-top: var(--rule); }
+.walk li > div > :last-child { margin-bottom: 0; }
+.walk .wide { flex: 0 0 100%; display: grid; gap: var(--s3); align-items: center; }
+.walk .wide h3 { font-size: var(--title); }
+.shot { padding: var(--s2); background: var(--ink); border-radius: var(--radius); overflow: hidden; }
+.shot img { width: 100%; border-radius: var(--radius); }
+.shot img[width="780"] { width: min(100%, 20rem); margin-inline: auto; }
+.ticket li > a { font-family: var(--head); font-weight: 700; }
+@media (min-width: 40rem) { .shot { padding: var(--s3); } }
+@media (min-width: 56rem) {
+  .feature .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s6); align-items: center; }
+  .feature .wrap > div { padding-block: var(--s4) var(--s7); }
+  .feature figure { align-self: end; max-height: 32rem; }
+  .feature h1 { font-size: clamp(2.5rem, 1.4rem + 2.8vw, 3.75rem); }
+  .feature .wrap:has(source) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .feature .wrap:has(source) figure { align-self: center; overflow: visible; }
+  .feature .wrap:has(source) img { width: 60rem; max-width: none; border-radius: var(--radius); }
+  .walk .wide { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s5); padding-top: var(--s4); }
+  .walk .wide:has(source) { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+  .walk .text { display: block; }
+}
+.window .walk { margin: 0; }
+.window .walk .wide { align-items: start; }
+.window .walk .wide:has(source) { grid-template-columns: minmax(0, 1fr); }
+.shot figcaption { margin-top: var(--s1); color: #fff; font-size: var(--small); }
+.made-up { margin: var(--s4) 0 0; color: var(--muted); }
+
+/* Windows with the words of another page */
+@media (scripting: none) { .copy { display: none; } }   /* then the links go to the full pages */
+.window .panel h2, .window h2.again { font-size: var(--large); }
+.window .again { margin: var(--s4) 0 var(--s1); }
+.window .story { gap: var(--s3); }
+.window .story-photo img { width: 100%; max-width: 14rem; }
+.window .guards { margin-top: 0; }

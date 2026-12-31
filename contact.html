@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Send me a message, theServiceApp</title>
+  <meta name="description" content="Ask about your own app, your website, or hosting and care. I answer by email, Monday to Friday.">
+  <!-- share -->
+  <link rel="canonical" href="https://theserviceapp.app/contact.html">
+  <meta property="og:site_name" content="theServiceApp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Send me a message, theServiceApp">
+  <meta property="og:description" content="Ask about your own app, your website, or hosting and care. I answer by email, Monday to Friday.">
+  <meta property="og:url" content="https://theserviceapp.app/contact.html">
+  <meta property="og:image" content="https://theserviceapp.app/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Screens of theServiceApp: the schedule, the crew&rsquo;s day, and one work order on a phone. The names and prices are made up.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /share -->
+  <!-- part: links -->
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/brand.css">
+  <script src="/js/site.js" defer></script>
+  <!-- /part: links -->
+  <script src="/js/add-ons.js" defer></script>
+</head>
+<body>
+  <!-- part: top -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="/"><svg viewBox="3.4 1 25.2 30" aria-hidden="true" focusable="false"><path d="M14.4 1a11 11 0 0 0 0 22zM17.6 9a11 11 0 0 1 0 22z"/></svg>theServiceApp</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/prices.html">Prices</a></li>
+          <li><a href="/security.html">Security</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/about.html">About me</a></li>
+          <li><a href="/contact.html" aria-current="page">Contact</a></li>
+          <li><a class="btn btn-primary" href="/get-started.html">Get my quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- /part: top -->
+  <main id="main">
+    <section class="dark band-tight">
+      <div class="wrap">
+        <p class="kicker">Contact</p>
+        <h1>Send me a message</h1>
+        <!-- part: contact-lead -->
+        <p class="lead">I answer by email, Monday to Friday.</p>
+        <!-- /part: contact-lead -->
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap split split-wide-left split-top">
+        <div id="ask">
+          <!-- part: contact-form -->
+          <form class="panel" name="serviceapp-contact" method="POST" action="/thanks/contact.html" data-netlify="true" netlify-honeypot="leave-empty" data-check>
+            <input type="hidden" name="form-name" value="serviceapp-contact">
+            <input type="hidden" name="subject" value="theServiceApp: Contact, a new message (%{submissionId})">
+            <input type="hidden" name="site" value="theServiceApp">
+            <p class="trap"><label for="leave-empty">Leave this box empty</label><input type="text" id="leave-empty" name="leave-empty" tabindex="-1" autocomplete="off"></p>
+            <div class="summary" tabindex="-1" role="alert" hidden><h2>Please check these</h2><ul></ul></div>
+            <p class="small muted">A star<span class="req" aria-hidden="true"> *</span> means I need it to answer you.</p>
+            <div class="field">
+              <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" required data-empty="Write your name.">
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required data-empty="Write your email address.">
+            </div>
+            <div class="field">
+              <label for="business">Business name</label>
+              <input type="text" id="business" name="business" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="about">What is it about?</label>
+              <input type="text" id="about" name="about" maxlength="80">
+            </div>
+            <!-- The Add-ons list stands in two places: parts/contact-form.html and get-started.html. A new add-on is one more option in both. -->
+            <div class="field">
+              <label for="add-ons">Add-ons</label>
+              <span class="hint" id="add-ons-hint">For an app you already have.</span>
+              <select id="add-ons" name="add-ons" aria-describedby="add-ons-hint"><option value="">None for now</option><option>Just-in-Time access</option></select>
+            </div>
+            <div class="field">
+              <label for="message">Your message <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="5" required data-empty="Write your message."></textarea>
+            </div>
+          <!-- /part: contact-form -->
+            <!-- part: data-box -->
+            <!-- The words of this box and words_version change together. A new version of the words gets a new number. -->
+            <div class="data-box">
+              <label class="choice" for="ok-to-sell-or-share"><input type="checkbox" id="ok-to-sell-or-share" name="ok-to-sell-or-share" value="yes" autocomplete="off" aria-describedby="data-box-note" data-not-kept><span>OK to sell or share my name, email and business name with companies that serve businesses like mine.</span></label>
+              <p class="hint" id="data-box-note">Optional. Your message is sent either way. <a href="/privacy.html#selling" data-window="selling">Privacy</a></p>
+              <input type="hidden" name="words_version" value="2026-12-29a">
+            </div>
+            <!-- /part: data-box -->
+            <p class="actions"><button class="btn btn-ink" type="submit">Send message</button></p>
+          </form>
+        </div>
+        <div>
+          <h2>Looking for something else?</h2>
+          <ul class="ticket">
+            <li><strong>An app</strong><span><a href="/get-started.html" target="_blank" rel="noopener">Get my quote</a></span></li>
+            <li><strong>News</strong><span><a href="/updates.html" data-window="updates">Join the email list</a></span></li>
+          </ul>
+          <h3>Found a security problem?</h3>
+          <p>If it is in this website, tell me here. Say where it is and how you found it. Please leave out other people&rsquo;s private details.</p>
+          <p class="small muted">theServiceApp is an app by R3Security LLC, a Michigan company. <a href="/privacy.html" data-window="privacy">Privacy</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Windows (js/site.js). Words between part marks are edited in parts/. -->
+    <div class="band more copy">
+      <div class="wrap">
+        <section class="window" id="updates" data-name="Updates by email">
+          <h2>Get updates by email</h2>
+          <!-- part: updates-lead -->
+          <p class="lead">You get a short email when I finish an app, write something useful or change the prices.</p>
+          <!-- /part: updates-lead -->
+          <!-- part: updates-form -->
+          <form class="panel" name="serviceapp-updates" method="POST" action="/thanks/updates.html" data-netlify="true" netlify-honeypot="leave-empty" data-check>
+            <input type="hidden" name="form-name" value="serviceapp-updates">
+            <input type="hidden" name="subject" value="theServiceApp: Email list, a new sign-up (%{submissionId})">
+            <input type="hidden" name="site" value="theServiceApp">
+            <p class="trap"><label for="list-leave-empty">Leave this box empty</label><input type="text" id="list-leave-empty" name="leave-empty" tabindex="-1" autocomplete="off"></p>
+            <div class="summary" tabindex="-1" role="alert" hidden><h2>Please check these</h2><ul></ul></div>
+            <div class="field">
+              <label for="list-email">Email</label>
+              <input type="email" id="list-email" name="email" autocomplete="email" required data-empty="Write your email address.">
+            </div>
+            <p class="actions"><button class="btn btn-ink" type="submit">Add me to the list</button></p>
+          </form>
+          <!-- /part: updates-form -->
+          <!-- part: updates-expect -->
+          <ul class="checks">
+            <li>Only when there is news.</li>
+            <li>Reply &ldquo;stop&rdquo; any time to leave the list.</li>
+          </ul>
+          <p><a href="/privacy.html" data-window="privacy">Privacy</a></p>
+          <!-- /part: updates-expect -->
+        </section>
+
+        <section class="window" id="privacy" data-name="Privacy">
+          <h2>What I collect, and what I do with it</h2>
+          <!-- part: privacy-keep -->
+          <p>I get what you type into a form and send. Netlify may add the time, your internet address and your browser.</p>
+          <p>I keep it for the use named beside each form. Ask me and I delete it.</p>
+          <!-- /part: privacy-keep -->
+          <dl class="facts">
+            <!-- part: privacy-contact -->
+            <div><dt>Contact</dt><dd>Your name, email, what it is about, and your message. Your business name and the add-on you want, if you give them. I use it to answer you. Ask me and I delete it. If you asked to be told before selling or sharing starts, I keep your address until I have told you.</dd></div>
+            <!-- /part: privacy-contact -->
+            <!-- part: privacy-box -->
+            <div><dt>The box about selling and sharing</dt><dd>It is on the quote form and the contact form. I get your yes if you tick it, and which words the box had that day. What it means is under <a href="/privacy.html#selling" data-window="selling">Selling and sharing</a>.</dd></div>
+            <!-- /part: privacy-box -->
+            <!-- part: privacy-list -->
+            <div><dt>Email list</dt><dd>Your email address. I use it only to send you updates. I delete it when you ask to stop.</dd></div>
+            <!-- /part: privacy-list -->
+          </dl>
+          <p class="window-more"><a href="/privacy.html">Read the whole page</a></p>
+        </section>
+
+        <section class="window" id="selling">
+          <h2>Selling and sharing</h2>
+          <!-- part: privacy-selling -->
+          <p>Today I sell nothing about you, and I share nothing about you for advertising. That may change: I may sell or share information about how visitors use this website with advertising companies and data companies. That information is the pages you open and when, the website that sent you here, your internet address, and your browser and device. A data company can match a visit to what it already knows about a person or a business. Before any of this starts, this page will say so and the date at the top will change. For visits, selling or sharing will cover only what is collected from that date on, never anything collected earlier. <a href="#say-no">How to say no</a> is below.</p>
+          <p>The quote form and the contact form have a box about this. If you tick it, I may also sell or share your name, email and business name with companies that serve businesses like yours. If you leave it empty, I never do.</p>
+          <dl class="facts">
+            <div><dt>What the two words mean</dt><dd>To sell is to give information to another company, or let it collect information here, for money or anything else of value. To share is to do the same, paid or not, so the company can offer you its services, or show you advertising based on what you do on different websites.</dd></div>
+            <div><dt>What I never sell</dt><dd>
+              <p>I never sell these, and I never share them for advertising:</p>
+              <ul>
+                <li>Anything else a form on this website sends me, files and the email list included.</li>
+                <li>The records a customer&rsquo;s business keeps in theServiceApp, their own customers&rsquo; records included. Those belong to that business.</li>
+                <li>Sensitive details, such as anything about health, religion, race or exact location, and card or account numbers.</li>
+                <li>Anything I know to come from someone under 18.</li>
+              </ul>
+            </dd></div>
+            <div id="say-no"><dt>How to say no</dt><dd>
+              <p>Ticked the box and changed your mind? Tell me through the <a href="/contact.html?about=Take%20my%20yes%20back" data-window="ask">contact form</a>, with the same email address, and I take your yes back.</p>
+              <p>For visits, there is nothing to say no to today. From the day selling or sharing starts, every page will have a link for saying no. It will need no account. If your browser sends the Global Privacy Control signal, these pages will treat that as a no too.</p>
+              <p>Want to know before it starts? Tell me through the <a href="/contact.html?about=Tell%20me%20before%20selling%20starts" data-window="ask">contact form</a>, and I will write to you first.</p>
+            </dd></div>
+          </dl>
+          <!-- /part: privacy-selling -->
+        </section>
+      </div>
+    </div>
+  </main>
+  <!-- part: foot -->
+  <footer class="site-footer dark">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <p><a class="logo" href="/"><svg viewBox="3.4 1 25.2 30" aria-hidden="true" focusable="false"><path d="M14.4 1a11 11 0 0 0 0 22zM17.6 9a11 11 0 0 1 0 22z"/></svg>theServiceApp</a></p>
+          <p class="small muted">theServiceApp is an app by R3Security LLC, a Michigan company.</p>
+        </div>
+        <nav aria-label="What it does">
+          <h2>What it does</h2>
+          <ul>
+            <li><a href="/online-orders.html">Online orders</a></li>
+            <li><a href="/schedule.html">Schedule and invoices</a></li>
+            <li><a href="/work-orders.html">Work orders and crew</a></li>
+            <li><a href="/website.html">Website and hosting</a></li>
+            <li><a href="/film.html">Watch one order</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Pages">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="/prices.html">Prices</a></li>
+            <li><a href="/security.html">Security</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about.html">About me</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Get in touch">
+          <h2>Get in touch</h2>
+          <ul>
+            <li><a href="/get-started.html">Get my quote</a></li>
+            <li><a href="/updates.html">Get updates by email</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="https://tomgriffin.netlify.app" target="_blank" rel="noopener">Tom&rsquo;s portfolio</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="legal small muted">&copy; 2026 R3Security LLC. All rights reserved. &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
+    </div>
+  </footer>
+  <!-- /part: foot -->
+</body>
+</html>

@@ -1,0 +1,33 @@
+<form class="panel" name="serviceapp-contact" method="POST" action="/thanks/contact.html" data-netlify="true" netlify-honeypot="leave-empty" data-check>
+  <input type="hidden" name="form-name" value="serviceapp-contact">
+  <input type="hidden" name="subject" value="theServiceApp: Contact, a new message (%{submissionId})">
+  <input type="hidden" name="site" value="theServiceApp">
+  <p class="trap"><label for="leave-empty">Leave this box empty</label><input type="text" id="leave-empty" name="leave-empty" tabindex="-1" autocomplete="off"></p>
+  <div class="summary" tabindex="-1" role="alert" hidden><h2>Please check these</h2><ul></ul></div>
+  <p class="small muted">A star<span class="req" aria-hidden="true"> *</span> means I need it to answer you.</p>
+  <div class="field">
+    <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+    <input type="text" id="name" name="name" autocomplete="name" required data-empty="Write your name.">
+  </div>
+  <div class="field">
+    <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+    <input type="email" id="email" name="email" autocomplete="email" required data-empty="Write your email address.">
+  </div>
+  <div class="field">
+    <label for="business">Business name</label>
+    <input type="text" id="business" name="business" autocomplete="organization">
+  </div>
+  <div class="field">
+    <label for="about">What is it about?</label>
+    <input type="text" id="about" name="about" maxlength="80">
+  </div>
+  <!-- The Add-ons list stands in two places: parts/contact-form.html and get-started.html. A new add-on is one more option in both. -->
+  <div class="field">
+    <label for="add-ons">Add-ons</label>
+    <span class="hint" id="add-ons-hint">For an app you already have.</span>
+    <select id="add-ons" name="add-ons" aria-describedby="add-ons-hint"><option value="">None for now</option><option>Just-in-Time access</option></select>
+  </div>
+  <div class="field">
+    <label for="message">Your message <span class="req" aria-hidden="true">*</span></label>
+    <textarea id="message" name="message" rows="5" required data-empty="Write your message."></textarea>
+  </div>

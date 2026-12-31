@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>theServiceApp: software for service businesses</title>
+  <meta name="description" content="Boutique web hosting and an app for service professionals, made by a service professional. It organizes your customers, orders, schedule, work orders and invoices.">
+  <!-- share -->
+  <link rel="canonical" href="https://theserviceapp.app/">
+  <meta property="og:site_name" content="theServiceApp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="theServiceApp: software for service businesses">
+  <meta property="og:description" content="Boutique web hosting and an app for service professionals, made by a service professional. It organizes your customers, orders, schedule, work orders and invoices.">
+  <meta property="og:url" content="https://theserviceapp.app/">
+  <meta property="og:image" content="https://theserviceapp.app/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Screens of theServiceApp: the schedule, the crew&rsquo;s day, and one work order on a phone. The names and prices are made up.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://theserviceapp.app/#website",
+        "url": "https://theserviceapp.app/",
+        "name": "theServiceApp",
+        "alternateName": [
+          "The Service App",
+          "theserviceapp.app"
+        ],
+        "inLanguage": "en-US",
+        "publisher": {
+          "@id": "https://theserviceapp.app/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://theserviceapp.app/#organization",
+        "name": "theServiceApp",
+        "url": "https://theserviceapp.app/",
+        "logo": "https://theserviceapp.app/img/logo.png",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "R3Security LLC"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://theserviceapp.app/#app",
+        "name": "theServiceApp",
+        "url": "https://theserviceapp.app/",
+        "applicationCategory": "BusinessApplication",
+        "publisher": {
+          "@id": "https://theserviceapp.app/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- /share -->
+  <!-- part: links -->
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/brand.css">
+  <script src="/js/site.js" defer></script>
+  <!-- /part: links -->
+  <link rel="stylesheet" href="/css/choose.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <script src="/js/home.js" defer></script>
+  <script src="/js/choose.js" defer></script>
+</head>
+<body class="home">
+  <!-- part: top -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="/" aria-current="page"><svg viewBox="3.4 1 25.2 30" aria-hidden="true" focusable="false"><path d="M14.4 1a11 11 0 0 0 0 22zM17.6 9a11 11 0 0 1 0 22z"/></svg>theServiceApp</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/prices.html">Prices</a></li>
+          <li><a href="/security.html">Security</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/about.html">About me</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- /part: top -->
+
+  <!-- Seven sections: sideways on a computer, straight down on a phone (css/home.css). js/home.js keeps the address, the bar and the navy block in step.
+       Without JavaScript it is a normal page. -->
+  <main id="main" class="tour" data-at="0">
+    <!-- The navy block: one picture for each section. The first opens the steps of one order, the others open the film. -->
+    <div class="block">
+      <a class="view view-two" data-for="start" href="#steps" aria-label="Look at one order, step by step">
+        <img src="/img/crew-day.webp" width="780" height="1560" alt="Crew screen, My jobs: a Clock in button and the next job, a home cleaning.">
+        <img src="/img/week-schedule-phone.webp" width="780" height="1620" alt="Schedule on a phone: three jobs on Wednesday and three on Thursday.">
+      </a>
+      <a class="view" data-for="how-it-works" href="#film" hidden>
+        <img src="/img/order-page.webp" width="780" height="1296" alt="Order page on a lawn company&rsquo;s website: two services, $90.00 to pay today, and the first visit day." loading="lazy">
+        <span class="view-words"><b>What your customer sees</b><span class="watch">Watch one order</span></span>
+      </a>
+      <a class="view" data-for="you-choose" href="#film" hidden>
+        <img src="/img/job-progress-phone.webp" width="780" height="930" alt="Schedule on a phone: one job finished, one sent to the crew, one under way." loading="lazy">
+        <span class="view-words"><b>What your office sees</b><span class="watch">Watch one order</span></span>
+      </a>
+      <a class="view" data-for="you-and-me" href="#film" hidden>
+        <img src="/img/tom.webp" width="800" height="1000" alt="Tom Griffin, smiling, in a green sweater" loading="lazy">
+        <span class="view-words"><b>Tom Griffin</b><span class="watch">Watch one order</span></span>
+      </a>
+      <a class="view" data-for="prices" href="#film" hidden>
+        <img src="/img/order-paid.webp" width="780" height="1296" alt="Order page after checkout: You&rsquo;re scheduled, first visit Wednesday, June 3, paid today $90.00." loading="lazy">
+        <span class="view-words"><b>Paid before the first visit</b><span class="watch">Watch one order</span></span>
+      </a>
+      <div class="view view-phone" data-for="your-name get-my-quote" hidden>
+        <div class="phone" aria-hidden="true">
+          <p class="phone-bar"><span data-your-name dir="auto">Your company</span></p>
+          <div class="phone-in"><p class="phone-hello">Hello, Jamie</p><p><b>Your next visit</b>Wednesday, June 3</p><p><b>Bills</b>You have nothing to pay.</p></div>
+        </div>
+        <a class="view-words" href="#film"><b>Yours, with your name on&nbsp;it</b><span class="watch">Watch one order</span></a>
+      </div>
+    </div>
+
+    <div class="deck" tabindex="-1">
+      <section id="start" aria-label="Start">
+        <div class="in">
+          <p class="what">Software for service businesses</p>
+          <h1>Easy for your customers. <mark>Easy for you.</mark></h1>
+          <p class="lead">They order and pay up front, from a phone. The app tells your crew and builds the invoice.</p>
+          <div class="opening">
+            <p><a class="btn btn-primary" href="/get-started.html" target="_blank" rel="noopener">Get my quote</a></p>
+            <p><a class="link" href="#film">Watch one order, start to finish</a></p>
+            <a class="film-tile" href="#film" aria-label="Play the film: one order, start to finish"><img src="/img/order-film.webp" width="1280" height="720" alt=""></a>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" aria-labelledby="how-title">
+        <div class="in">
+          <h2 id="how-title">It starts with an easy order</h2>
+          <p>The rest follows from the order. Tap a step to look closer.</p>
+          <ol class="journey">
+            <li><a href="#step-order"><strong>1. Order</strong><span>She picks her services, picks her day, and pays</span></a></li>
+            <li><a href="#step-schedule"><strong>2. Schedule</strong><span>It&rsquo;s on your schedule. Nobody typed a thing</span></a></li>
+            <li><a href="#step-crew"><strong>3. Crew</strong><span>Each day&rsquo;s work, in order</span></a></li>
+            <li><a href="#step-done"><strong>4. Done</strong><span>Logged from their phones</span></a></li>
+            <li><a href="#step-invoice"><strong>5. Invoice</strong><span>It builds itself, already paid for</span></a></li>
+            <li><a href="#step-monthly"><strong>6. Your way</strong><span>Rather bill by the month? That&rsquo;s a setting</span></a></li>
+          </ol>
+          <p><a class="link" href="#film">Watch the whole order as a film</a></p>
+        </div>
+      </section>
+
+      <section id="you-choose" aria-labelledby="choose-title">
+        <div class="in">
+          <h2 id="choose-title">You choose what runs by itself</h2>
+          <!-- part: choose -->
+          <p>Flip a switch. When it asks you first, look before you say OK.</p>
+          <ul class="runs" data-runs>
+            <li data-mode="ask" data-look="look-orders">
+              <h3>New orders</h3>
+              <div>
+                <p class="run-auto"><b>Automatic:</b> The customer, the price and the visits are set up.</p>
+                <p class="run-ask"><b>Ask me first:</b> 3 new orders are ready. <a href="#look-orders">See what you&rsquo;re OKing</a></p>
+              </div>
+            </li>
+            <li data-mode="ask" data-look="look-jobs">
+              <h3>Work orders</h3>
+              <div>
+                <p class="run-auto"><b>Automatic:</b> Sent to your crew.</p>
+                <p class="run-ask"><b>Ask me first:</b> Next week is ready for your crew. <a href="#look-jobs">See what you&rsquo;re OKing</a></p>
+              </div>
+            </li>
+            <li data-mode="auto" data-look="look-done">
+              <h3>Finished work</h3>
+              <div>
+                <p class="run-auto"><b>Automatic:</b> Added to the invoice.</p>
+                <p class="run-ask"><b>Ask me first:</b> 2 finished jobs are ready. <a href="#look-done">See what you&rsquo;re OKing</a></p>
+              </div>
+            </li>
+            <li data-mode="ask" data-look="look-invoices">
+              <h3>The month&rsquo;s invoices</h3>
+              <div>
+                <p class="run-auto"><b>Automatic:</b> Numbered and totaled when the month ends.</p>
+                <p class="run-ask"><b>Ask me first:</b> 3 invoices are ready. <a href="#look-invoices">See what you&rsquo;re OKing</a></p>
+              </div>
+            </li>
+            <li data-mode="auto" data-look="look-emails">
+              <h3>Emails to customers</h3>
+              <div>
+                <p class="run-auto"><b>Automatic:</b> Order received, visit tomorrow and receipts are sent.</p>
+                <p class="run-ask"><b>Ask me first:</b> 2 emails are ready. <a href="#look-emails">See what you&rsquo;re OKing</a></p>
+              </div>
+            </li>
+          </ul>
+          <!-- /part: choose -->
+        </div>
+      </section>
+
+      <section id="your-name" aria-labelledby="name-title">
+        <div class="in with-phone">
+          <div>
+            <h2 id="name-title">Put your name on it</h2>
+            <p class="lead">Type your company&rsquo;s name and see it on the app your customers would open.</p>
+            <!-- What a visitor types stays on the page: this box is in no form, has no name, and js/home.js neither sends nor saves it. -->
+            <p class="name-box" data-name-box hidden>
+              <label for="company">Your company&rsquo;s name</label>
+              <input type="text" id="company" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="company-note">
+              <span class="muted" id="company-note">Nothing you type leaves this page.</span>
+            </p>
+          </div>
+          <div class="phone" role="img" aria-label="The customer&rsquo;s app, with your company&rsquo;s name at the top">
+            <p class="phone-bar"><span data-your-name dir="auto">Your company</span></p>
+            <div class="phone-in"><p class="phone-hello">Hello, Jamie</p><p><b>Your next visit</b>Wednesday, June 3</p><p><b>Bills</b>You have nothing to pay.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="you-and-me" aria-labelledby="me-title">
+        <div class="in">
+          <h2 id="me-title">You and me</h2>
+          <p class="lead">Days in the field. Nights on the paperwork. I&rsquo;ve been there since 2013.</p>
+          <div class="promises">
+            <p>You don&rsquo;t deal with a team of computer nerds and tech bigwigs who do not understand your needs at the ground level. You deal with me, one computer nerd who has been, and still is, in your shoes.</p>
+            <p>My number one aim is to make sure your app suits exactly your needs, and I am willing to go the distance to ensure your needs are met and you are both comfortable and satisfied with the end product. <a href="/about.html" data-window="about-me">More about me</a></p>
+          </div>
+          <ol class="pairs">
+            <li><h3>1. Tell me about your work</h3><p>One form about your business.</p></li>
+            <li><h3>2. Get your quote</h3><p>A clear price, in writing.</p></li>
+            <li><h3>3. Try it</h3><p>You use it before your customers do.</p></li>
+            <li><h3>4. Open for orders</h3><p>Hosting and care by the month, if you want me to keep it running.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="prices" aria-labelledby="prices-title">
+        <div class="in">
+          <h2 id="prices-title">Two ways to pay</h2>
+          <!-- PRICES: the monthly prices are copied from prices.html. Change both. -->
+          <ul class="pairs">
+            <li><h3>Buy your app</h3><p>Pay for it up front. After that you pay only for hosting and care.</p></li>
+            <li><h3>Accessible to all</h3><p>Put down a deposit, and it comes back to you. Then a small percentage of the sales paid through your app. Add hosting and care, and your company has its own app, just like the big players.</p></li>
+          </ul>
+          <p>Hosting and care: $39, $79 or $199 a month. The other amounts are in your written plan, before you pay anything.</p>
+          <p><a class="link" href="/prices.html" data-window="all-prices">See all prices</a></p>
+        </div>
+      </section>
+
+      <section id="get-my-quote" aria-labelledby="quote-title">
+        <div class="in">
+          <h2 id="quote-title">What would it cost for your business?</h2>
+          <p class="lead">Answer a few questions about your work, and I&rsquo;ll write back with a price.</p>
+          <p><a class="btn btn-primary" href="/get-started.html" target="_blank" rel="noopener">Get my quote</a></p>
+          <p>For any business where a customer orders a service and someone does the work: plumbing, electrical, cleaning, hair, heating, building, landscaping.</p>
+        </div>
+        <!-- part: foot-home -->
+        <footer class="home-footer">
+          <ul>
+            <li><a href="/online-orders.html">Online orders</a></li>
+            <li><a href="/schedule.html">Schedule and invoices</a></li>
+            <li><a href="/work-orders.html">Work orders and crew</a></li>
+            <li><a href="/website.html">Website and hosting</a></li>
+            <li><a href="/film.html">Watch one order</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="/updates.html">Get updates by email</a></li>
+            <li><a href="https://tomgriffin.netlify.app" target="_blank" rel="noopener">Tom&rsquo;s portfolio</a></li>
+            <li><a href="/privacy.html">Privacy</a></li>
+            <li><a href="/terms.html">Terms</a></li>
+          </ul>
+          <p class="muted">The names and prices in the pictures are made up.</p>
+          <p class="muted">theServiceApp is an app by R3Security LLC, a Michigan company.<br>&copy; 2026 R3Security LLC. All rights reserved.</p>
+        </footer>
+        <!-- /part: foot-home -->
+      </section>
+    </div>
+
+    <!-- Windows (js/site.js). Words between part marks are edited in parts/. -->
+    <div class="band more">
+      <div class="wrap">
+        <!-- THE FILM, wide and for phones. To swap it, replace img/order-film.mp4 and img/order-film-phone.mp4 and their pictures (.webp), and the words under it. It loads when a visitor presses play. -->
+        <section class="window" id="film">
+          <h2>One order, start to finish</h2>
+          <!-- part: film -->
+          <video class="film" controls preload="none" playsinline width="1920" height="1080" poster="/img/order-film.webp" data-phone-poster="/img/order-film-phone.webp" data-plays data-play="Play the film" aria-label="Film with music: one order, from the website to the invoice">
+            <source src="/img/order-film-phone.mp4" type="video/mp4" media="(max-width: 39.99rem)">
+            <source src="/img/order-film.mp4" type="video/mp4">
+            <a href="/img/order-film.mp4">Open the film</a>
+          </video>
+          <!-- /part: film -->
+          <details class="transcript">
+            <summary>Read the film</summary>
+            <div class="inside">
+              <!-- part: film-words -->
+              <p>Jamie&rsquo;s lawn needs mowing, and Jamie has a phone. On your website she picks her services, picks her day, and pays. Ordered.</p>
+              <p>Nobody in your office typed a thing. It&rsquo;s on your schedule. Your crew has each day&rsquo;s work, in order.</p>
+              <p>Jamie&rsquo;s work is completed. Your crew did Jamie&rsquo;s work and logged it from their phones. Their work goes on Jamie&rsquo;s invoice by itself. It shows what was done, and it&rsquo;s already paid for.</p>
+              <p>Rather bill by the month? That&rsquo;s a setting.</p>
+              <p>Easy for your customers. Easy for you. So you don&rsquo;t have to work harder than you already do. theServiceApp can help with any service you provide, from plumbing to electrical to landscaping, or anything else.</p>
+              <p>R3Security. Secure by design.</p>
+              <!-- /part: film-words -->
+            </div>
+          </details>
+        </section>
+
+        <section class="window" id="steps">
+          <h2>One order, step by step</h2>
+          <!-- part: steps -->
+          <div class="slide" id="step-order">
+            <figure><img src="/img/order-page.webp" width="780" height="1296" alt="Order page on a lawn company&rsquo;s website: lawn mowing and fertilization, $90.00 to pay today, and the first visit day." loading="lazy" decoding="async"></figure>
+            <div>
+              <h3>1. Your customer orders</h3>
+              <p>On <a href="/website.html" data-window="website">your own website</a>. There is no app to install first.</p>
+              <ol>
+                <li>Picks the services and sees the price.</li>
+                <li>Picks a day.</li>
+                <li>Pays by card. Done.</li>
+              </ol>
+              <p><a href="/online-orders.html" data-window="online-orders">How online orders work</a></p>
+            </div>
+          </div>
+          <div class="slide" id="step-schedule">
+            <figure><img src="/img/week-schedule-phone.webp" width="780" height="1620" alt="Schedule on a phone: three jobs on Wednesday, June 3. Jamie Rivers has two: carpet care $40.00 and home cleaning $50.00." loading="lazy" decoding="async"></figure>
+            <div>
+              <h3>2. The visits set themselves up</h3>
+              <p>Your customer picks from the days that still have room in your crew&rsquo;s schedule.</p>
+              <p>The customer, the price and the visits are set up from the order. Nobody types it in a second time.</p>
+              <p><a href="/schedule.html" data-window="schedule">More about the schedule</a></p>
+            </div>
+          </div>
+          <div class="slide" id="step-crew">
+            <figure><img src="/img/crew-day.webp" width="780" height="1560" alt="Crew screen, My jobs: a Clock in button, the next job with its address, and the rest of today&rsquo;s jobs." loading="lazy" decoding="async"></figure>
+            <div>
+              <h3>3. Your crew sees the day</h3>
+              <p>Each person opens the day on a phone: where to go and what to do, in order.</p>
+              <p><a href="/work-orders.html" data-window="work-orders">More about work orders</a></p>
+            </div>
+          </div>
+          <div class="slide" id="step-done">
+            <figure><img src="/img/work-order.webp" width="780" height="1264" alt="One work order: a running clock, Finish, Pause and Directions buttons, how to get in, pictures, and a way to tell the office." loading="lazy" decoding="async"></figure>
+            <div>
+              <h3>4. One tap at the house</h3>
+              <p>The crew marks the job finished, and your office knows.</p>
+              <p>They can add pictures, or tell the office about a problem.</p>
+            </div>
+          </div>
+          <div class="slide" id="step-invoice">
+            <figure><img src="/img/month-invoice-phone.webp" width="1000" height="395" alt="The end of an invoice: work in June 2026, $90.00, payment received, balance $0.00, paid in full." loading="lazy" decoding="async"></figure>
+            <div>
+              <h3>5. The invoice builds itself</h3>
+              <p>The finished visit goes on the invoice with its price. What is already paid comes off. <a href="/schedule.html#invoices" data-window="invoice">More about invoices</a></p>
+              <p>Your customer now has the app too, with every visit in one place. <a href="/#customer-app" data-window="customer-app">See their screens</a></p>
+            </div>
+          </div>
+          <div class="slide" id="step-monthly">
+            <figure><img src="/img/office-steps.webp" width="680" height="548" alt="Office app, The steps: a list of steps, each one marked Automatic or Ask me first." loading="lazy" decoding="async"></figure>
+            <div>
+              <h3>6. Rather bill by the month?</h3>
+              <p>That&rsquo;s a setting. The month&rsquo;s visits go on one invoice.</p>
+              <p>Paid at checkout or billed by the month, you choose.</p>
+            </div>
+          </div>
+          <!-- /part: steps -->
+        </section>
+
+        <section class="window" id="customer-app">
+          <h2>What your customer will see</h2>
+          <!-- part: customer-app -->
+          <div class="slide" id="customer-home">
+            <figure><img src="/img/customer-home.webp" width="780" height="1688" alt="Customer app: Hello, Jamie, the next visit, Wednesday, June 3, and nothing to pay." loading="lazy" decoding="async"></figure>
+            <div>
+              <h3>Their next visit, first</h3>
+              <p>Your customer opens the app and sees the next visit. It&rsquo;s already paid for.</p>
+            </div>
+          </div>
+          <div class="slide" id="customer-visits">
+            <figure><img src="/img/customer-visits.webp" width="780" height="1688" alt="Customer app, Visits: lawn mowing and fertilization, each with its day and address." loading="lazy" decoding="async"></figure>
+            <div>
+              <h3>Every visit, on one list</h3>
+              <p>What is coming up, and what is finished.</p>
+            </div>
+          </div>
+          <div class="slide" id="move-a-visit">
+            <figure class="stage">
+              <video controls preload="none" playsinline width="780" height="1688" poster="/img/move-visit.webp" aria-label="Silent clip, 18 seconds: a customer asks to move a lawn visit" aria-describedby="move-words">
+                <source src="/img/move-visit.mp4" type="video/mp4">
+                <a href="/img/move-visit.mp4">Open the clip</a>
+              </video>
+            </figure>
+            <div>
+              <h3>A bad day? They ask for another</h3>
+              <p id="move-words">Jamie taps a visit, taps Ask for another day, types &ldquo;Could you come Friday instead?&rdquo; and sends it. The office answers in the app.</p>
+            </div>
+          </div>
+          <div class="slide" id="customer-bill">
+            <figure><img src="/img/customer-bill.webp" width="726" height="1200" alt="Customer app: the month&rsquo;s bill, $150.00, with a Pay button." loading="lazy" decoding="async"></figure>
+            <div>
+              <h3>Rather bill by the month?</h3>
+              <p>That&rsquo;s a setting. Your customer gets one invoice, and one button pays it.</p>
+            </div>
+          </div>
+          <!-- /part: customer-app -->
+        </section>
+
+        <!-- "copy": left out without JavaScript. The links go to the full pages. -->
+        <section class="window copy" id="website">
+          <h2>Website and hosting</h2>
+          <ul class="walk">
+            <!-- part: walk-website -->
+            <li class="">
+              <div>
+                <h3>Your name on it, not mine</h3>
+                <p>Your colors, your pictures, your own web address. It is made for your business and for the way you work.</p>
+              </div>
+            </li>
+            <li class="">
+              <div>
+                <h3>You deal with me</h3>
+                <p>The person who built it is the person who looks after it. When you write, I am the one who answers.</p>
+              </div>
+            </li>
+            <li class="">
+              <div>
+                <h3>Start with what you need</h3>
+                <p>Just a website is fine. So is the app without one, if you like the website you have.</p>
+              </div>
+            </li>
+            <li class="wide">
+              <figure class="shot"><img src="/img/order-paid.webp" width="780" height="1296" alt="The end of an order on a lawn company&rsquo;s website: You&rsquo;re scheduled, first visit Wednesday, June 3, paid today $90.00." loading="lazy" decoding="async"></figure>
+              <div>
+                <h3>It is joined to your office</h3>
+                <p>The prices and the open days on your website come from the same place your office uses. Change a price once, and both have it.</p>
+                <p>So an order is more than an email to answer. It is already in your office.</p>
+              </div>
+            </li>
+            <li class="wide text">
+              <div>
+                <h3>Hosting and care</h3>
+                <p>Your website stays online and gets its security updates. When something I built stops working, I fix it. Help is by email.</p>
+                <p>For just a website, the monthly price is in your quote.</p>
+                <p>Want changes along the way? Some levels include them each month. <a href="/prices.html#hosting" data-window="hosting">See what each level covers</a></p>
+              </div>
+            </li>
+            <!-- /part: walk-website -->
+          </ul>
+        </section>
+
+        <section class="window copy" id="online-orders">
+          <h2>Online orders</h2>
+          <ul class="walk">
+            <!-- part: walk-online-orders -->
+            <li class="">
+              <div>
+                <h3>They see the price first</h3>
+                <p>It comes from your own price list, which you approve. Nobody has to call to ask what it costs.</p>
+              </div>
+            </li>
+            <li class="">
+              <div>
+                <h3>They pick a day with room</h3>
+                <p>You say how much work fits in a day. A full day is no longer offered, and two people can&rsquo;t take the last place.</p>
+              </div>
+            </li>
+            <li class="">
+              <div>
+                <h3>They pay by card</h3>
+                <p>The card number goes on the card company&rsquo;s own page. Your website never sees it. An email confirms the order.</p>
+              </div>
+            </li>
+            <li class="wide">
+              <figure class="shot"><img src="/img/estimate.webp" width="780" height="1170" alt="An estimate for a deep clean: three lines, a total of $354.00, what it includes and what it does not." loading="lazy" decoding="async"><figcaption>A written estimate, in your office</figcaption></figure>
+              <div>
+                <h3>Some work needs your eyes first</h3>
+                <p>A job that is too big or too unusual for your price list can&rsquo;t be bought on the spot. The request comes to you. You look at it and write an estimate.</p>
+                <p>When your customer says yes, you turn it into work on the schedule. The app doesn&rsquo;t email the estimate: you hand it over or send it yourself.</p>
+              </div>
+            </li>
+            <!-- /part: walk-online-orders -->
+          </ul>
+        </section>
+
+        <section class="window copy" id="schedule">
+          <h2>Schedule</h2>
+          <ul class="walk">
+            <!-- part: walk-schedule -->
+            <li class="">
+              <div>
+                <h3>The week on one page</h3>
+                <p>Every job sits under its day, with the customer, the address, the service and the price. Orders from your website are already there. You add the rest.</p>
+              </div>
+            </li>
+            <li class="">
+              <div>
+                <h3>Plans change</h3>
+                <p>Move a job to another day, or take it off the list. Your crew sees the change on their phones.</p>
+              </div>
+            </li>
+            <li class="wide">
+              <figure class="shot"><picture><source srcset="/img/job-progress-phone.webp" width="780" height="930" media="(max-width: 39.99rem)"><img src="/img/job-progress.webp" width="1440" height="544" alt="The same schedule later that day: one job is finished and one is under way." loading="lazy" decoding="async"></picture></figure>
+              <div>
+                <h3>You see where each job stands</h3>
+                <p>Sent, under way, or finished. It changes when your crew presses the button, so nobody has to call and ask.</p>
+              </div>
+            </li>
+            <!-- /part: walk-schedule -->
+          </ul>
+        </section>
+
+        <section class="window copy" id="work-orders">
+          <h2>Work orders and crew</h2>
+          <ul class="walk">
+            <!-- part: walk-work-orders -->
+            <li class="">
+              <div>
+                <h3>Clock in and go</h3>
+                <p>The next job is at the top, and the rest of the day is under it. Each person sees only the jobs given to them.</p>
+              </div>
+            </li>
+            <li class="">
+              <div>
+                <h3>No signal? Keep working</h3>
+                <p>The phone holds on to the work and sends it when the signal is back.</p>
+              </div>
+            </li>
+            <li class="">
+              <div>
+                <h3>The hours add up</h3>
+                <p>Clocking in and out fills in the hours for each person, and your office can look them over.</p>
+              </div>
+            </li>
+            <li class="wide">
+              <figure class="shot"><img src="/img/work-order.webp" width="780" height="1264" alt="One work order: the service and address, a running clock, Finish, Pause and Directions buttons, how to get in, pictures, and a way to tell the office." loading="lazy" decoding="async"></figure>
+              <div>
+                <h3>Everything for the job is in one place</h3>
+                <p>The address and the directions, how to get in, what to do, and the list of tasks.</p>
+                <p>They add pictures from before and after. If something is wrong, they tell the office from the same screen.</p>
+                <p>One press on Finish, and your office sees it.</p>
+              </div>
+            </li>
+            <!-- /part: walk-work-orders -->
+          </ul>
+        </section>
+
+        <section class="window copy" id="invoice">
+          <h2>The invoice</h2>
+          <ul class="walk">
+            <li class="wide">
+              <!-- part: walk-invoice -->
+              <figure class="shot"><picture><source srcset="/img/month-invoice-phone.webp" width="1000" height="395" media="(max-width: 39.99rem)"><img src="/img/month-invoice.webp" width="1440" height="539" alt="Invoice for Jamie Rivers: two services on June 3, $90.00, paid by check. Balance $0.00, paid in full." loading="lazy" decoding="async"></picture></figure>
+              <div>
+                <h3>Finished work goes on the invoice by itself</h3>
+                <p>It goes on by itself, or after your OK: you choose. When the month is over, each invoice gets its number, its date and its total. What was paid ahead is taken off.</p>
+                <p>Paid by card, check or cash, it all lands on the same invoice.</p>
+              </div>
+              <!-- /part: walk-invoice -->
+            </li>
+          </ul>
+        </section>
+
+        <section class="window copy" id="about-me">
+          <h2>I built this for me. Then I thought of you.</h2>
+          <div class="story">
+            <div>
+              <!-- part: about-story -->
+              <p class="lead">I&rsquo;m Tom Griffin. Since 2013 I have run my own service businesses. I spent my days in the field and my nights on the paperwork, and I never caught up. You know how that goes. We have all been there.</p>
+              <p>Around 2020 I got curious about computers. By 2023 my evenings went to training: first how to write code, with 100Devs, then how to keep it safe, with Google and with Tyler Ramsbey.</p>
+              <p>Then I put that training to work on my own problem. I built theServiceApp to get my time back. Today it runs the office of two lawn and snow businesses: orders, schedule, crew and invoices.</p>
+              <p>Somewhere along the way it occurred to me that it could help you too. An app like this used to be for companies with tens of thousands of dollars to spend. So I made it reachable for the rest of us: you can buy it, or you can start with a deposit and pay as you earn.</p>
+              <p class="aim">My aim is simple. You should get more out of this than you put into it, from a guy who has done your job.</p>
+              <!-- /part: about-story -->
+            </div>
+            <div class="story-photo"><img src="/img/tom.webp" width="800" height="1000" alt="Tom Griffin, smiling, in a green sweater" loading="lazy" decoding="async"></div>
+          </div>
+        </section>
+
+        <section class="window copy" id="all-prices" data-name="the prices">
+          <h2>Two ways to pay</h2>
+          <!-- part: prices-ways -->
+          <div class="split split-even">
+            <div class="panel panel-top">
+              <h2>Buy your app</h2>
+              <p>Pay for it up front. After that you pay only for hosting and care.</p>
+              <p>Your written quote says exactly what you get.</p>
+              <p><a class="link" href="/prices.html#buy" data-window="buy">How it works</a></p>
+            </div>
+            <div class="panel panel-top">
+              <h2>Accessible to all</h2>
+              <p>Put down a deposit, and it comes back to you. Then a small percentage of the sales paid through your app.</p>
+              <p>Add hosting and care, and your company has its own app, just like the big players.</p>
+              <p><a class="link" href="/prices.html#pay-as-you-earn" data-window="pay-as-you-earn">How it works</a></p>
+            </div>
+          </div>
+          <p class="under">The amounts are in your written plan, before you pay anything.</p>
+          <!-- /part: prices-ways -->
+          <h2 class="again">Hosting and care, by the month</h2>
+          <!-- part: prices-care -->
+          <p class="lead">I keep it online, updated and working.</p>
+          <ul class="care">
+            <li class="panel">
+              <h3>Care</h3>
+              <p class="price">$39 <small>a month</small></p>
+              <ul class="checks">
+                <li>Your app kept online</li>
+                <li>Security updates</li>
+                <li>Fixes when something I built stops working</li>
+                <li>Help by email</li>
+              </ul>
+            </li>
+            <li class="panel">
+              <h3>Standard</h3>
+              <p class="price">$79 <small>a month</small></p>
+              <ul class="checks">
+                <li><strong>Everything in Care</strong></li>
+                <li>Some changes each month</li>
+              </ul>
+            </li>
+            <li class="panel">
+              <h3>Priority</h3>
+              <p class="price">$199 <small>a month</small></p>
+              <ul class="checks">
+                <li><strong>Everything in Care</strong></li>
+                <li>More changes each month</li>
+                <li>Faster replies</li>
+              </ul>
+            </li>
+          </ul>
+          <!-- /part: prices-care -->
+        </section>
+        <section class="window copy" id="hosting">
+          <h2>Hosting and care, by the month</h2>
+          <!-- part: prices-care -->
+          <p class="lead">I keep it online, updated and working.</p>
+          <ul class="care">
+            <li class="panel">
+              <h3>Care</h3>
+              <p class="price">$39 <small>a month</small></p>
+              <ul class="checks">
+                <li>Your app kept online</li>
+                <li>Security updates</li>
+                <li>Fixes when something I built stops working</li>
+                <li>Help by email</li>
+              </ul>
+            </li>
+            <li class="panel">
+              <h3>Standard</h3>
+              <p class="price">$79 <small>a month</small></p>
+              <ul class="checks">
+                <li><strong>Everything in Care</strong></li>
+                <li>Some changes each month</li>
+              </ul>
+            </li>
+            <li class="panel">
+              <h3>Priority</h3>
+              <p class="price">$199 <small>a month</small></p>
+              <ul class="checks">
+                <li><strong>Everything in Care</strong></li>
+                <li>More changes each month</li>
+                <li>Faster replies</li>
+              </ul>
+            </li>
+          </ul>
+          <!-- /part: prices-care -->
+        </section>
+        <section class="window copy" id="buy" data-name="buying your app">
+          <h2>Buy your app</h2>
+          <!-- part: prices-buy -->
+          <p class="lead">A written quote for an app, an app and a website, or just a website. You see the full price in writing before you agree to anything.</p>
+          <ul class="checks">
+            <li><strong>No percentage.</strong> I take nothing from your sales.</li>
+            <li><strong>Hosting:</strong> with me, by the month.</li>
+          </ul>
+          <p class="window-more">
+            <a class="btn btn-primary" href="/get-started.html">Get my quote</a>
+            <a class="btn btn-line" href="/contact.html?about=Buying%20my%20app" data-window="ask">Ask me about this</a>
+          </p>
+          <!-- /part: prices-buy -->
+        </section>
+        <section class="window copy" id="pay-as-you-earn" data-name="paying as you earn">
+          <h2>Accessible to all</h2>
+          <!-- part: prices-pay -->
+          <p class="lead">I take a small percentage of the sales paid through your app, and through your website if I host it too. That way, you pay as you go instead of fronting a huge price. Cash and checks are all yours.</p>
+          <ul class="checks">
+            <li><strong>To start:</strong> a deposit, and it comes back to you. Your written plan says how much and when, before you pay it.</li>
+            <li><strong>Who covers the percentage:</strong> you or your customer. Your choice.</li>
+            <li><strong>A cap:</strong> the percentage stops at your cap each month.</li>
+            <li><strong>Each month:</strong> hosting and care, from $39.</li>
+            <li><strong>Buy it out at any time:</strong> the price is pro-rated, and after that there is no percentage. <a href="/prices.html#fine-percentage" data-window="fine-percentage">Terms apply</a></li>
+          </ul>
+          <p><strong>The exact percentage, the cap and the buyout price are in your written plan, before you agree to anything.</strong></p>
+          <p class="window-more">
+            <a class="btn btn-primary" href="/get-started.html">Get my quote</a>
+            <a class="btn btn-line" href="/contact.html?about=Paying%20as%20I%20earn" data-window="ask">Ask me about this</a>
+          </p>
+          <!-- /part: prices-pay -->
+        </section>
+
+        <!-- part: choose-looks -->
+        <section class="window look" id="look-orders">
+          <h2>3 new orders, paid at checkout</h2>
+          <table class="sheet">
+            <thead><tr><th scope="col">Order</th><th scope="col">Paid</th></tr></thead>
+            <tbody>
+              <tr><td>Jamie Rivers, home cleaning and carpet care</td><td>$90.00</td></tr>
+              <tr><td>Nora Hollins, deep clean</td><td>$210.00</td></tr>
+              <tr><td>Omar Kestrel, window cleaning</td><td>$95.00</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="window look" id="look-jobs">
+          <h2>Next week, ready for the crew</h2>
+          <table class="sheet">
+            <thead><tr><th scope="col">Day</th><th scope="col">Work</th></tr></thead>
+            <tbody>
+              <tr><td>Monday</td><td>6 stops</td></tr>
+              <tr><td>Tuesday</td><td>7 stops</td></tr>
+              <tr><td>Wednesday</td><td>5 stops</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">The week</th><td>18 stops</td></tr></tfoot>
+          </table>
+        </section>
+
+        <section class="window look" id="look-done">
+          <h2>Finished today</h2>
+          <table class="sheet">
+            <thead><tr><th scope="col">Job</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+              <tr><td>Jamie Rivers, home cleaning and carpet care</td><td>$90.00</td></tr>
+              <tr><td>Nora Hollins, deep clean</td><td>$210.00</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="window look" id="look-invoices">
+          <h2>June invoices</h2>
+          <table class="sheet">
+            <thead><tr><th scope="col">Customer</th><th scope="col">Total</th></tr></thead>
+            <tbody>
+              <tr><td>Jamie Rivers, 2 visits</td><td>$90.00</td></tr>
+              <tr><td>Nora Hollins, 2 visits</td><td>$305.00</td></tr>
+              <tr><td>Omar Kestrel, 1 visit</td><td>$95.00</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">All three</th><td>$490.00</td></tr></tfoot>
+          </table>
+        </section>
+
+        <section class="window look" id="look-emails">
+          <h2>Emails waiting for your OK</h2>
+          <table class="sheet">
+            <thead><tr><th scope="col">To</th><th scope="col">About</th></tr></thead>
+            <tbody>
+              <tr><td>Jamie Rivers</td><td>Your visit is tomorrow</td></tr>
+              <tr><td>Nora Hollins</td><td>Your receipt, $210.00</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <!-- /part: choose-looks -->
+      </div>
+    </div>
+  </main>
+
+  <nav class="tour-bar" aria-label="Sections of this page">
+    <button class="link" type="button" data-back disabled>Back</button>
+    <ol>
+      <li><a href="#start" aria-current="step">Start</a></li>
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#you-choose">You choose</a></li>
+      <li><a href="#your-name">Your name</a></li>
+      <li><a href="#you-and-me">You and me</a></li>
+      <li><a href="#prices">Prices</a></li>
+      <li><a href="#get-my-quote">Get my quote</a></li>
+    </ol>
+    <button class="btn btn-ink" type="button" data-next>Next</button>
+    <span class="hidden-text" role="status"></span>
+  </nav>
+</body>
+</html>

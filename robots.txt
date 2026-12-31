@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://theserviceapp.app/sitemap.xml

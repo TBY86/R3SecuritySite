@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes from the workbench, theServiceApp</title>
+  <meta name="description" content="What I learn while I build and protect apps for service businesses, in plain words.">
+  <!-- share -->
+  <link rel="canonical" href="https://theserviceapp.app/blog/">
+  <meta property="og:site_name" content="theServiceApp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Notes from the workbench, theServiceApp">
+  <meta property="og:description" content="What I learn while I build and protect apps for service businesses, in plain words.">
+  <meta property="og:url" content="https://theserviceapp.app/blog/">
+  <meta property="og:image" content="https://theserviceapp.app/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Screens of theServiceApp: the schedule, the crew&rsquo;s day, and one work order on a phone. The names and prices are made up.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /share -->
+  <!-- part: links -->
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/brand.css">
+  <script src="/js/site.js" defer></script>
+  <!-- /part: links -->
+</head>
+<body>
+  <!-- part: top -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="/"><svg viewBox="3.4 1 25.2 30" aria-hidden="true" focusable="false"><path d="M14.4 1a11 11 0 0 0 0 22zM17.6 9a11 11 0 0 1 0 22z"/></svg>theServiceApp</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/prices.html">Prices</a></li>
+          <li><a href="/security.html">Security</a></li>
+          <li><a href="/blog/" aria-current="page">Blog</a></li>
+          <li><a href="/about.html">About me</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a class="btn btn-primary" href="/get-started.html">Get my quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- /part: top -->
+  <main id="main">
+    <section class="dark band-tight">
+      <div class="wrap">
+        <p class="kicker">Blog</p>
+        <h1>Notes from the workbench</h1>
+        <p class="lead">What I learn while I build and protect apps for service businesses. Plain words first, with the technical part for those who want it.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap read">
+        <!-- NEW POST: copy one <article>, put it on top, change the date, link, title and words. -->
+        <article class="entry">
+          <h2><a href="/blog/already-paid-ahead.html">The screen that says: do not charge the card</a></h2>
+          <p>How an office system stops a customer who paid ahead from being charged again.</p>
+          <p class="small muted"><time datetime="2026-12-27">December 27, 2026</time></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="band white">
+      <div class="wrap narrow">
+        <h2>Get the next one by email</h2>
+        <p>Only when there is news. You can stop at any time.</p>
+        <p class="actions"><a class="btn btn-ink" href="/updates.html" data-window="updates">Get updates by email</a></p>
+      </div>
+    </section>
+
+    <!-- Windows (js/site.js). Words between part marks are edited in parts/. -->
+    <div class="band more copy">
+      <div class="wrap">
+        <section class="window" id="updates" data-name="Updates by email">
+          <h2>Get updates by email</h2>
+          <!-- part: updates-lead -->
+          <p class="lead">You get a short email when I finish an app, write something useful or change the prices.</p>
+          <!-- /part: updates-lead -->
+          <!-- part: updates-form -->
+          <form class="panel" name="serviceapp-updates" method="POST" action="/thanks/updates.html" data-netlify="true" netlify-honeypot="leave-empty" data-check>
+            <input type="hidden" name="form-name" value="serviceapp-updates">
+            <input type="hidden" name="subject" value="theServiceApp: Email list, a new sign-up (%{submissionId})">
+            <input type="hidden" name="site" value="theServiceApp">
+            <p class="trap"><label for="list-leave-empty">Leave this box empty</label><input type="text" id="list-leave-empty" name="leave-empty" tabindex="-1" autocomplete="off"></p>
+            <div class="summary" tabindex="-1" role="alert" hidden><h2>Please check these</h2><ul></ul></div>
+            <div class="field">
+              <label for="list-email">Email</label>
+              <input type="email" id="list-email" name="email" autocomplete="email" required data-empty="Write your email address.">
+            </div>
+            <p class="actions"><button class="btn btn-ink" type="submit">Add me to the list</button></p>
+          </form>
+          <!-- /part: updates-form -->
+          <!-- part: updates-expect -->
+          <ul class="checks">
+            <li>Only when there is news.</li>
+            <li>Reply &ldquo;stop&rdquo; any time to leave the list.</li>
+          </ul>
+          <p><a href="/privacy.html" data-window="privacy">Privacy</a></p>
+          <!-- /part: updates-expect -->
+        </section>
+
+        <section class="window" id="privacy" data-name="Privacy">
+          <h2>What I collect, and what I do with it</h2>
+          <!-- part: privacy-keep -->
+          <p>I get what you type into a form and send. Netlify may add the time, your internet address and your browser.</p>
+          <p>I keep it for the use named beside each form. Ask me and I delete it.</p>
+          <!-- /part: privacy-keep -->
+          <dl class="facts">
+            <!-- part: privacy-list -->
+            <div><dt>Email list</dt><dd>Your email address. I use it only to send you updates. I delete it when you ask to stop.</dd></div>
+            <!-- /part: privacy-list -->
+          </dl>
+          <p class="window-more"><a href="/privacy.html">Read the whole page</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <!-- part: foot -->
+  <footer class="site-footer dark">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <p><a class="logo" href="/"><svg viewBox="3.4 1 25.2 30" aria-hidden="true" focusable="false"><path d="M14.4 1a11 11 0 0 0 0 22zM17.6 9a11 11 0 0 1 0 22z"/></svg>theServiceApp</a></p>
+          <p class="small muted">theServiceApp is an app by R3Security LLC, a Michigan company.</p>
+        </div>
+        <nav aria-label="What it does">
+          <h2>What it does</h2>
+          <ul>
+            <li><a href="/online-orders.html">Online orders</a></li>
+            <li><a href="/schedule.html">Schedule and invoices</a></li>
+            <li><a href="/work-orders.html">Work orders and crew</a></li>
+            <li><a href="/website.html">Website and hosting</a></li>
+            <li><a href="/film.html">Watch one order</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Pages">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="/prices.html">Prices</a></li>
+            <li><a href="/security.html">Security</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about.html">About me</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Get in touch">
+          <h2>Get in touch</h2>
+          <ul>
+            <li><a href="/get-started.html">Get my quote</a></li>
+            <li><a href="/updates.html">Get updates by email</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="https://tomgriffin.netlify.app" target="_blank" rel="noopener">Tom&rsquo;s portfolio</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="legal small muted">&copy; 2026 R3Security LLC. All rights reserved. &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
+    </div>
+  </footer>
+  <!-- /part: foot -->
+</body>
+</html>

@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get your quote, theServiceApp</title>
+  <meta name="description" content="Tell me about your work, and I&rsquo;ll write back with a price.">
+  <!-- share -->
+  <link rel="canonical" href="https://theserviceapp.app/get-started.html">
+  <meta property="og:site_name" content="theServiceApp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Get your quote, theServiceApp">
+  <meta property="og:description" content="Tell me about your work, and I&rsquo;ll write back with a price.">
+  <meta property="og:url" content="https://theserviceapp.app/get-started.html">
+  <meta property="og:image" content="https://theserviceapp.app/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Screens of theServiceApp: the schedule, the crew&rsquo;s day, and one work order on a phone. The names and prices are made up.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /share -->
+  <!-- part: links -->
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/brand.css">
+  <script src="/js/site.js" defer></script>
+  <!-- /part: links -->
+  <script src="/js/get-started.js" defer></script>
+  <script src="/js/add-ons.js" defer></script>
+</head>
+<body>
+  <!-- part: top -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="/"><svg viewBox="3.4 1 25.2 30" aria-hidden="true" focusable="false"><path d="M14.4 1a11 11 0 0 0 0 22zM17.6 9a11 11 0 0 1 0 22z"/></svg>theServiceApp</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/prices.html">Prices</a></li>
+          <li><a href="/security.html">Security</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/about.html">About me</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a class="btn btn-primary" href="/get-started.html" aria-current="page">Get my quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- /part: top -->
+  <main id="main">
+    <section class="dark band-tight">
+      <div class="wrap">
+        <p class="kicker">Free, and not an order</p>
+        <h1>Get your quote</h1>
+        <p class="lead">It takes a few minutes. Answer what you can. I&rsquo;ll write back with a price.</p>
+        <p>Only your name, email and business name are needed. The 28 questions after that are in five groups, and you can skip any of them.</p>
+      </div>
+    </section>
+
+    <!-- 28 questions, numbered as on the page. In a field name, b01 to b16 are questions 1 to 16, and c01 to c12 are 17 to 28.
+         data-opens on a choice names the boxes that choice opens. Without JavaScript every box is on show.
+         A new field also goes in privacy.html. -->
+    <section class="band">
+      <div class="wrap split split-wide-left split-top">
+        <div>
+          <form name="serviceapp-quote" method="POST" action="/thanks/get-started.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="leave-empty" data-check data-draft>
+            <input type="hidden" name="form-name" value="serviceapp-quote">
+            <input type="hidden" name="subject" value="theServiceApp: Get my quote, a new request (%{submissionId})">
+            <input type="hidden" name="site" value="theServiceApp">
+            <p class="trap"><label for="leave-empty">Leave this box empty</label><input type="text" id="leave-empty" name="leave-empty" tabindex="-1" autocomplete="off"></p>
+            <div class="summary" tabindex="-1" role="alert" hidden><h2>Please check these</h2><ul></ul></div>
+            <p class="draft">Please send no passwords, card numbers, tax numbers or private papers.</p>
+            <noscript><p class="draft">Your browser has JavaScript turned off, so this page cannot keep your answers. Please finish in one sitting, or send what you have. It cannot make your pictures smaller either, so keep each file under 1 MB, and all of them under 2.5 MB together.</p></noscript>
+            <div class="panel">
+              <h2 class="h-small">About you</h2>
+              <p class="small muted">A star<span class="req" aria-hidden="true"> *</span> means I need it to answer you.</p>
+              <div class="field">
+                <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" autocomplete="name" required data-empty="Write your name.">
+              </div>
+              <div class="field">
+                <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" required data-empty="Write your email address.">
+              </div>
+              <div class="field">
+                <label for="business">Business name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="business" name="business" autocomplete="organization" required data-empty="Write the name of your business.">
+              </div>
+              <div class="field">
+                <label for="trade">What kind of work do you do?</label>
+                <span class="hint" id="trade-hint">Cleaning, hair, electrical, heating, building, or anything else.</span>
+                <input type="text" id="trade" name="trade" aria-describedby="trade-hint">
+              </div>
+              <div class="field">
+                <label for="time">What eats most of your time?</label>
+                <span class="hint" id="time-hint">Say it the way you would to a friend.</span>
+                <textarea id="time" name="time" rows="3" aria-describedby="time-hint"></textarea>
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label>
+                <span class="hint" id="phone-hint">Only if you would like a call.</span>
+                <input type="tel" id="phone" name="phone" aria-describedby="phone-hint" autocomplete="tel">
+              </div>
+              <div class="field">
+                <label for="role">Your role</label>
+                <span class="hint" id="role-hint">Owner, office manager, or anything else.</span>
+                <input type="text" id="role" name="role" aria-describedby="role-hint" autocomplete="organization-title">
+              </div>
+              <div class="field">
+                <label for="project">A name for the project</label>
+                <input type="text" id="project" name="project">
+              </div>
+              <!-- The Add-ons list stands in two places: parts/contact-form.html and get-started.html. A new add-on is one more option in both. -->
+              <div class="field">
+                <label for="add-ons">Add-ons</label>
+                <span class="hint" id="add-ons-hint">Extras you can add now or later.</span>
+                <select id="add-ons" name="add-ons" aria-describedby="add-ons-hint"><option value="">None for now</option><option>Just-in-Time access</option></select>
+              </div>
+              <div class="field">
+                <label for="sent-before">Have you sent me this form before?</label>
+                <select id="sent-before" name="sent-before"><option value="">Choose one</option><option>No, this is the first time</option><option>Yes, and this changes my answers</option></select>
+              </div>
+            </div>
+            <h2 class="h-small groups-title">The 28 questions</h2>
+            <p>Open a group and answer what you can. &ldquo;I am not sure&rdquo; is a fine answer.</p>
+            <div class="panel progress" hidden>
+              <p><strong id="answered">0 of 28 answered</strong></p>
+              <progress max="28" value="0" aria-labelledby="answered"></progress>
+              <p class="small" data-kept>You can stop and come back: this browser keeps what you type. Add files last, because it does not keep those. On a shared computer, erase your answers when you stop.</p>
+              <p class="small" role="status"></p>
+              <p><button class="btn btn-line" type="button" data-erase>Erase my answers</button></p>
+            </div>
+              <details class="group" name="project-groups">
+                <summary>Your business <span class="count">Questions 1 to 8<span></span></span></summary>
+                <div class="inside">
+                <div class="question">
+                  <div class="field">
+                    <label for="b01-legal-name">1. What is your legal business name?</label>
+                    <span class="hint" id="b01-legal-name-hint">The name on your business papers.</span>
+                    <select id="b01-legal-name" name="b01-legal-name" aria-describedby="b01-legal-name-hint"><option value="">Choose one</option><option>Same as the name above</option><option data-opens="b01-legal-name-is-box">It is different</option><option>I need help choosing a name</option><option>Does not apply</option></select>
+                  </div>
+                  <div class="field follow" id="b01-legal-name-is-box">
+                    <label for="b01-legal-name-is">Your legal business name</label>
+                    <input type="text" id="b01-legal-name-is" name="b01-legal-name-is">
+                  </div>
+                </div>
+                <div class="question">
+                  <div class="field">
+                    <label for="b02-customer-name">2. What name should customers see?</label>
+                    <select id="b02-customer-name" name="b02-customer-name"><option value="">Choose one</option><option>Same as my legal name</option><option data-opens="b02-customer-name-is-box">A different name</option><option>I need help choosing a name</option></select>
+                  </div>
+                  <div class="field follow" id="b02-customer-name-is-box">
+                    <label for="b02-customer-name-is">The name customers should see</label>
+                    <input type="text" id="b02-customer-name-is" name="b02-customer-name-is">
+                  </div>
+                </div>
+                <div class="question">
+                  <div class="field">
+                    <label for="b03-phone">3. Do you have a business phone number?</label>
+                    <select id="b03-phone" name="b03-phone"><option value="">Choose one</option><option data-opens="b03-phone-number-box b03-phone-may-be-public-box">Yes</option><option>No, and I need one</option><option>No</option></select>
+                  </div>
+                  <div class="field follow" id="b03-phone-number-box">
+                    <label for="b03-phone-number">Your business phone number</label>
+                    <span class="hint" id="b03-phone-number-hint">With the area code. Add the country code if it is outside the US.</span>
+                    <input type="tel" id="b03-phone-number" name="b03-phone-number" aria-describedby="b03-phone-number-hint" autocomplete="tel">
+                  </div>
+                  <div class="field follow" id="b03-phone-may-be-public-box">
+                    <label class="choice"><input type="checkbox" name="b03-phone-may-be-public" value="yes"> You may show this number to the public</label>
+                  </div>
+                </div>
+                <div class="question">
+                  <div class="field">
+                    <label for="b04-email">4. Do you have a business email address?</label>
+                    <select id="b04-email" name="b04-email"><option value="">Choose one</option><option data-opens="b04-email-may-be-public-box">Yes, the same as my email above</option><option data-opens="b04-email-address-box b04-email-may-be-public-box">Yes, a different one</option><option>No, and I need one</option><option>No</option></select>
+                  </div>
+                  <div class="field follow" id="b04-email-address-box">
+                    <label for="b04-email-address">Your business email</label>
+                    <input type="text" id="b04-email-address" name="b04-email-address" inputmode="email">
+                  </div>
+                  <div class="field follow" id="b04-email-may-be-public-box">
+                    <label class="choice"><input type="checkbox" name="b04-email-may-be-public" value="yes"> You may show this email to the public</label>
+                  </div>
+                </div>
+                <div class="question">
+                  <fieldset>
+                    <legend>5. How does your business operate?<span class="hint">Tick all that fit.</span></legend>
+                    <div class="choices">
+                      <label class="choice"><input type="checkbox" name="b05-customers-come-to-me" value="yes" data-opens="b05-business-address-box"> Customers come to my place</label>
+                      <label class="choice"><input type="checkbox" name="b05-i-go-to-customers" value="yes" data-opens="b05-area-served-box"> I go to my customers</label>
+                      <label class="choice"><input type="checkbox" name="b05-online-only" value="yes"> Online only</label>
+                      <label class="choice"><input type="checkbox" name="b05-several-locations" value="yes" data-opens="b05-business-address-box"> More than one location</label>
+                      <label class="choice"><input type="checkbox" name="b05-does-not-apply" value="yes"> Does not apply</label>
+                    </div>
+                  </fieldset>
+                  <div class="field follow" id="b05-business-address-box">
+                    <label for="b05-business-address">Your business address</label>
+                    <span class="hint" id="b05-business-address-hint">Street, town, state and ZIP code. If you have more than one, list each.</span>
+                    <textarea id="b05-business-address" name="b05-business-address" rows="3" aria-describedby="b05-business-address-hint" autocomplete="off"></textarea>
+                  </div>
+                  <div class="field follow" id="b05-area-served-box">
+                    <label for="b05-area-served">The area you serve</label>
+                    <span class="hint" id="b05-area-served-hint">Towns or counties.</span>
+                    <input type="text" id="b05-area-served" name="b05-area-served" aria-describedby="b05-area-served-hint">
+                  </div>
+                </div>
+                <div class="question">
+                  <div class="field">
+                    <label for="b06-mail">6. Where should business mail go?</label>
+                    <select id="b06-mail" name="b06-mail"><option value="">Choose one</option><option>To my business address</option><option data-opens="b06-mail-address-box">To a different address</option><option>I do not know yet</option><option>Does not apply</option></select>
+                  </div>
+                  <div class="field follow" id="b06-mail-address-box">
+                    <label for="b06-mail-address">Your mailing address</label>
+                    <span class="hint" id="b06-mail-address-hint">Street or PO box, town, state and ZIP code.</span>
+                    <textarea id="b06-mail-address" name="b06-mail-address" rows="3" aria-describedby="b06-mail-address-hint" autocomplete="off"></textarea>
+                  </div>
+                </div>
+                <div class="question">
+                  <div class="field">
+                    <label for="b07-registered-address">7. Is your registered business address different?</label>
+                    <span class="hint" id="b07-registered-address-hint">The address the state has on file.</span>
+                    <select id="b07-registered-address" name="b07-registered-address" aria-describedby="b07-registered-address-hint"><option value="">Choose one</option><option>No, it is my business address</option><option>No, it is my mailing address</option><option data-opens="b07-registered-address-is-box">Yes, it is different</option><option>I do not know</option><option>Does not apply</option></select>
+                  </div>
+                  <div class="field follow" id="b07-registered-address-is-box">
+                    <label for="b07-registered-address-is">Your registered address</label>
+                    <span class="hint" id="b07-registered-address-is-hint">Street, town, state and ZIP code.</span>
+                    <textarea id="b07-registered-address-is" name="b07-registered-address-is" rows="3" aria-describedby="b07-registered-address-is-hint" autocomplete="off"></textarea>
+                  </div>
+                </div>
+                <div class="question">
+                  <div class="field">
+                    <label for="b08-public-location">8. What location should visitors see?</label>
+                    <select id="b08-public-location" name="b08-public-location"><option value="">Choose one</option><option data-opens="b08-location-may-be-public-box">My business address</option><option data-opens="b08-location-may-be-public-box">My mailing address</option><option data-opens="b08-location-may-be-public-box">Only the area I serve</option><option data-opens="b08-public-location-is-box b08-location-may-be-public-box">A different address</option><option>No location at all</option></select>
+                  </div>
+                  <div class="field follow" id="b08-public-location-is-box">
+                    <label for="b08-public-location-is">The address visitors should see</label>
+                    <textarea id="b08-public-location-is" name="b08-public-location-is" rows="3" autocomplete="off"></textarea>
+                  </div>
+                  <div class="field follow" id="b08-location-may-be-public-box">
+                    <label class="choice"><input type="checkbox" name="b08-location-may-be-public" value="yes"> You may show this location to the public</label>
+                  </div>
+                </div>
+                <p><button class="btn btn-line" type="button" data-next hidden>Next: Your brand</button></p>
+                </div>
+              </details>
+              <details class="group" name="project-groups">
+                <summary>Your brand <span class="count">Questions 9 to 16<span></span></span></summary>
+                <div class="inside">
+                <div class="question">
+                  <div class="field">
+                    <label for="b09-logo">9. Do you have a logo?</label>
+                    <select id="b09-logo" name="b09-logo"><option value="">Choose one</option><option data-opens="b09-logo-link-box b09-logo-file-box">Yes</option><option data-opens="b09-logo-link-box b09-logo-file-box">Yes, but it needs work</option><option>No, I need one designed</option><option>I only want my name in plain letters</option><option>Does not apply</option></select>
+                  </div>
+                  <div class="field follow" id="b09-logo-link-box">
+                    <label for="b09-logo-link">A link to your logo</label>
+                    <span class="hint" id="b09-logo-link-hint">If it is online.</span>
+                    <input type="text" id="b09-logo-link" name="b09-logo-link" aria-describedby="b09-logo-link-hint" inputmode="url">
+                  </div>
+                  <div class="field follow" id="b09-logo-file-box">
+                    <label for="b09-logo-file">Or add your logo here</label>
+                    <span class="hint" id="b09-logo-file-hint">One PNG, JPG, WebP, SVG or PDF. A bigger file can come later. Files are lost if you leave this page.</span>
+                    <noscript><span class="hint">Up to 1 MB, and 2.5 MB for all your files together.</span></noscript>
+                    <input type="file" id="b09-logo-file" name="b09-logo-file" accept=".png,.jpg,.jpeg,.webp,.svg,.pdf" aria-describedby="b09-logo-file-hint" data-problem="">
+                  </div>
+                </div>
+                <div class="question">
+                  <div class="field">
+                    <label for="b10-colors">10. Do you have brand colors?</label>
+                    <select id="b10-colors" name="b10-colors"><option value="">Choose one</option><option data-opens="b10-colors-are-box">Yes</option><option>Take them from my logo</option><option>No, I need help choosing them</option><option>I am not sure</option><option>Does not apply</option></select>
+                  </div>
+                  <div class="field follow" id="b10-colors-are-box">
+                    <label for="b10-colors-are">Your colors</label>
+                    <span class="hint" id="b10-colors-are-hint">Plain names, color codes, or a link to a guide.</span>
+                    <input type="text" id="b10-colors-are" name="b10-colors-are" aria-describedby="b10-colors-are-hint">
+                  </div>
+                </div>
+                <div class="question">
+                  <div class="field">
+                    <label for="b11-fonts">11. Do you have preferred fonts?</label>
+                    <span class="hint" id="b11-fonts-hint">A font is a style of lettering.</span>
+                    <select id="b11-fonts" name="b11-fonts" aria-describedby="b11-fonts-hint"><option value="">Choose one</option><option data-opens="b11-fonts-are-box">Yes</option><option>No, I would like a suggestion</option><option>No preference</option></select>
+                  </div>
+                  <div class="field follow" id="b11-fonts-are-box">
+                    <label for="b11-fonts-are">Your fonts</label>
+                    <span class="hint" id="b11-fonts-are-hint">Their names, or a link to a guide.</span>
+                    <input type="text" id="b11-fonts-are" name="b11-fonts-are" aria-describedby="b11-fonts-are-hint">
+                  </div>
+                </div>
+                <div class="question">
+                  <div class="field">
+                    <label for="b12-web-address">12. Do you own a domain name?</label>
+                    <span class="hint" id="b12-web-address-hint">That is your own web address, like yourbusiness.com.</span>
+                    <select id="b12-web-address" name="b12-web-address" aria-describedby="b12-web-address-hint"><option value="">Choose one</option><option data-opens="b12-web-address-is-box">Yes</option><option>No, I need help getting one</option><option>I have not decided</option><option>Does not apply</option></select>
+                  </div>
+                  <div class="field follow" id="b12-web-address-is-box">
+                    <label for="b12-web-address-is">Your web address</label>
+                    <span class="hint" id="b12-web-address-is-hint">Only the address. Please send no sign-in details for it.</span>
+                    <input type="text" id="b12-web-address-is" name="b12-web-address-is" aria-describedby="b12-web-address-is-hint" inputmode="url">
+                  </div>
+                </div>
+                <div class="question">
+                  <div class="field">
+                    <label for="b13-brand-guide">13. Do you have brand guidelines?</label>
+                    <span class="hint" id="b13-brand-guide-hint">A page that says how to use your logo, colors and words.</span>
+                    <select id="b13-brand-guide" name="b13-brand-guide" aria-describedby="b13-brand-guide-hint"><option value="">Choose one</option><option data-opens="b13-brand-guide-link-box b13-brand-guide-file-box">Yes</option><option>No, and I need some</option><option>No</option><option>Does not apply</option></select>
+                  </div>
+                  <div class="field follow" id="b13-brand-guide-link-box">
+                    <label for="b13-brand-guide-link">A link to them</label>
+                    <span class="hint" id="b13-brand-guide-link-hint">If they are online.</span>
+                    <input type="text" id="b13-brand-guide-link" name="b13-brand-guide-link" aria-describedby="b13-brand-guide-link-hint" inputmode="url">
+                  </div>
+                  <div class="field follow" id="b13-brand-guide-file-box">
+                    <label for="b13-brand-guide-file">Or add your brand guide here</label>
+                    <span class="hint" id="b13-brand-guide-file-hint">One PDF, up to 1 MB. A bigger one can come later. Files are lost if you leave this page.</span>
+                    <noscript><span class="hint">Up to 1 MB, and 2.5 MB for all your files together.</span></noscript>
+                    <input type="file" id="b13-brand-guide-file" name="b13-brand-guide-file" accept=".pdf" aria-describedby="b13-brand-guide-file-hint" data-problem="">
+                  </div>
+                </div>
+                <div class="question">
+                  <fieldset>
+                    <legend>14. How would you describe your business?</legend>
+                    <div class="field">
+                      <label for="b14-description">Your description or tagline</label>
+                      <span class="hint" id="b14-description-hint">A few sentences are plenty.</span>
+                      <textarea id="b14-description" name="b14-description" rows="3" aria-describedby="b14-description-hint"></textarea>
+                    </div>
+                    <div class="choices">
+                      <label class="choice"><input type="checkbox" name="b14-need-help-writing" value="yes"> I need help writing it</label>
+                      <label class="choice"><input type="checkbox" name="b14-no-tagline" value="yes"> I have no tagline</label>
+                      <label class="choice"><input type="checkbox" name="b14-does-not-apply" value="yes"> Does not apply</label>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="question">
+                  <fieldset>
+                    <legend>15. Which social accounts should I use?<span class="hint">Tick all that you have, or want.</span></legend>
+                    <div class="choices">
+                      <label class="choice"><input type="checkbox" name="b15-facebook" value="yes" data-opens="b15-social-links-box"> Facebook</label>
+                      <label class="choice"><input type="checkbox" name="b15-instagram" value="yes" data-opens="b15-social-links-box"> Instagram</label>
+                      <label class="choice"><input type="checkbox" name="b15-youtube" value="yes" data-opens="b15-social-links-box"> YouTube</label>
+                      <label class="choice"><input type="checkbox" name="b15-tiktok" value="yes" data-opens="b15-social-links-box"> TikTok</label>
+                      <label class="choice"><input type="checkbox" name="b15-linkedin" value="yes" data-opens="b15-social-links-box"> LinkedIn</label>
+                      <label class="choice"><input type="checkbox" name="b15-google-business" value="yes" data-opens="b15-social-links-box"> Google Business Profile</label>
+                      <label class="choice"><input type="checkbox" name="b15-another-one" value="yes" data-opens="b15-social-links-box"> Another one</label>
+                      <label class="choice"><input type="checkbox" name="b15-need-help-setting-up" value="yes"> I need help setting one up</label>
+                      <label class="choice"><input type="checkbox" name="b15-none" value="yes"> None</label>
+                    </div>
+                  </fieldset>
+                  <div class="field follow" id="b15-social-links-box">
+                    <label for="b15-social-links">Links to your accounts</label>
+                    <span class="hint" id="b15-social-links-hint">One on each line. Please send no passwords.</span>
+                    <textarea id="b15-social-links" name="b15-social-links" rows="3" aria-describedby="b15-social-links-hint"></textarea>
+                  </div>
+                </div>
+                <div class="question">
+                  <div class="field">
+                    <label for="b16-photos">16. Do you have photos or graphics?</label>
+                    <select id="b16-photos" name="b16-photos"><option value="">Choose one</option><option data-opens="b16-photos-link-box b16-photo-files-box b16-photos-are-mine-to-use-box">Yes</option><option>No, I need some made</option><option>No</option><option>I am not sure</option></select>
+                  </div>
+                  <div class="field follow" id="b16-photos-link-box">
+                    <label for="b16-photos-link">A link to them</label>
+                    <span class="hint" id="b16-photos-link-hint">If they are online.</span>
+                    <input type="text" id="b16-photos-link" name="b16-photos-link" aria-describedby="b16-photos-link-hint" inputmode="url">
+                  </div>
+                  <fieldset class="follow" id="b16-photo-files-box">
+                    <legend>Or add up to four here<span class="hint">One JPG, PNG or WebP in each. More of them, or bigger ones, can come later. Files are lost if you leave this page.</span></legend>
+                    <noscript><span class="hint">Up to 1 MB each, and 2.5 MB for all your files together.</span></noscript>
+                    <div class="field">
+                      <label for="b16-photo-1">Photo 1</label>
+                      <input type="file" id="b16-photo-1" name="b16-photo-1" accept="image/jpeg,image/png,image/webp" data-problem="">
+                    </div>
+                    <div class="field">
+                      <label for="b16-photo-2">Photo 2</label>
+                      <input type="file" id="b16-photo-2" name="b16-photo-2" accept="image/jpeg,image/png,image/webp" data-problem="">
+                    </div>
+                    <div class="field">
+                      <label for="b16-photo-3">Photo 3</label>
+                      <input type="file" id="b16-photo-3" name="b16-photo-3" accept="image/jpeg,image/png,image/webp" data-problem="">
+                    </div>
+                    <div class="field">
+                      <label for="b16-photo-4">Photo 4</label>
+                      <input type="file" id="b16-photo-4" name="b16-photo-4" accept="image/jpeg,image/png,image/webp" data-problem="">
+                    </div>
+                  </fieldset>
+                  <div class="field follow" id="b16-photos-are-mine-to-use-box">
+                    <label class="choice"><input type="checkbox" name="b16-photos-are-mine-to-use" value="yes"> I own them, or have permission to use them</label>
+                  </div>
+                </div>
+                <p><button class="btn btn-line" type="button" data-next hidden>Next: Goals and people</button></p>
+                </div>
+              </details>
+              <details class="group" name="project-groups">
+                <summary>Goals and people <span class="count">Questions 17 to 22<span></span></span></summary>
+                <div class="inside">
+                <div class="question">
+                  <fieldset>
+                    <legend>17. What do you want this project to accomplish?<span class="hint">Tick all that fit.</span></legend>
+                    <div class="choices">
+                      <label class="choice"><input type="checkbox" name="c01-tell-people" value="yes"> Tell people about my business</label>
+                      <label class="choice"><input type="checkbox" name="c01-sell" value="yes"> Sell</label>
+                      <label class="choice"><input type="checkbox" name="c01-take-bookings" value="yes"> Take bookings</label>
+                      <label class="choice"><input type="checkbox" name="c01-bring-people-together" value="yes"> Bring people together</label>
+                      <label class="choice"><input type="checkbox" name="c01-run-the-office" value="yes"> Run the work inside my business</label>
+                      <label class="choice"><input type="checkbox" name="c01-something-else" value="yes"> Something else</label>
+                      <label class="choice"><input type="checkbox" name="c01-not-sure" value="yes"> I am not sure</label>
+                    </div>
+                    <div class="field">
+                      <label for="c01-good-result">What would a good result look like?</label>
+                      <span class="hint" id="c01-good-result-hint">For example: I stop doing invoices at night.</span>
+                      <textarea id="c01-good-result" name="c01-good-result" rows="3" aria-describedby="c01-good-result-hint"></textarea>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="question">
+                  <fieldset>
+                    <legend>18. What should people be able to do?<span class="hint">Say what you must have, and what can come later.</span></legend>
+                    <div class="pick"><label for="c02-contact-me">Contact me</label><select id="c02-contact-me" name="c02-contact-me"><option value="">Choose one</option><option>Must have</option><option>Later</option><option>No</option></select></div>
+                    <div class="pick"><label for="c02-have-an-account">Have an account</label><select id="c02-have-an-account" name="c02-have-an-account"><option value="">Choose one</option><option>Must have</option><option>Later</option><option>No</option></select></div>
+                    <div class="pick"><label for="c02-pay">Pay</label><select id="c02-pay" name="c02-pay"><option value="">Choose one</option><option>Must have</option><option>Later</option><option>No</option></select></div>
+                    <div class="pick"><label for="c02-book">Book</label><select id="c02-book" name="c02-book"><option value="">Choose one</option><option>Must have</option><option>Later</option><option>No</option></select></div>
+                    <div class="pick"><label for="c02-read-or-watch">Read or watch things</label><select id="c02-read-or-watch" name="c02-read-or-watch"><option value="">Choose one</option><option>Must have</option><option>Later</option><option>No</option></select></div>
+                    <div class="pick"><label for="c02-search">Search</label><select id="c02-search" name="c02-search"><option value="">Choose one</option><option>Must have</option><option>Later</option><option>No</option></select></div>
+                    <div class="pick"><label for="c02-something-else">Something else</label><select id="c02-something-else" name="c02-something-else"><option value="">Choose one</option><option>Must have</option><option>Later</option><option>No</option></select></div>
+                    <div class="field">
+                      <label for="c02-what-else">What else?</label>
+                      <span class="hint" id="c02-what-else-hint">Leave it blank if the list covers it.</span>
+                      <input type="text" id="c02-what-else" name="c02-what-else" aria-describedby="c02-what-else-hint">
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="question">
+                  <div class="field">
+                    <label for="c03-have-now">19. Do you have an existing website or application?</label>
+                    <select id="c03-have-now" name="c03-have-now"><option value="">Choose one</option><option>No, this is new</option><option data-opens="c03-link-box c03-keep-or-change-box">Yes, and I want it improved</option><option data-opens="c03-link-box c03-keep-or-change-box">Yes, and I want it replaced</option><option data-opens="c03-link-box c03-keep-or-change-box">Yes, and I want to add to it</option></select>
+                  </div>
+                  <div class="field follow" id="c03-link-box">
+                    <label for="c03-link">A link to it</label>
+                    <input type="text" id="c03-link" name="c03-link" inputmode="url">
+                  </div>
+                  <div class="field follow" id="c03-keep-or-change-box">
+                    <label for="c03-keep-or-change">What should stay, and what should change?</label>
+                    <textarea id="c03-keep-or-change" name="c03-keep-or-change" rows="3"></textarea>
+                  </div>
+                </div>
+                <div class="question">
+                  <fieldset>
+                    <legend>20. Who will use the project?<span class="hint">Tick all that fit.</span></legend>
+                    <div class="choices">
+                      <label class="choice"><input type="checkbox" name="c04-customers" value="yes"> My customers</label>
+                      <label class="choice"><input type="checkbox" name="c04-office" value="yes"> Me or my office</label>
+                      <label class="choice"><input type="checkbox" name="c04-crew" value="yes"> My crew or staff</label>
+                      <label class="choice"><input type="checkbox" name="c04-members" value="yes"> Members or volunteers</label>
+                      <label class="choice"><input type="checkbox" name="c04-public" value="yes"> Anyone who visits</label>
+                      <label class="choice"><input type="checkbox" name="c04-someone-else" value="yes"> Someone else</label>
+                    </div>
+                    <div class="field">
+                      <label for="c04-main-tasks">What will each of them mostly do?</label>
+                      <span class="hint" id="c04-main-tasks-hint">For example: the crew checks the day, and the office sends invoices.</span>
+                      <textarea id="c04-main-tasks" name="c04-main-tasks" rows="3" aria-describedby="c04-main-tasks-hint"></textarea>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="question">
+                  <fieldset>
+                    <legend>21. What matters most to your users?<span class="hint">Tick the ones that matter most.</span></legend>
+                    <div class="choices">
+                      <label class="choice"><input type="checkbox" name="c05-easy-to-use" value="yes"> Easy to use</label>
+                      <label class="choice"><input type="checkbox" name="c05-fast" value="yes"> Fast</label>
+                      <label class="choice"><input type="checkbox" name="c05-accessible" value="yes"> Works for people with disabilities</label>
+                      <label class="choice"><input type="checkbox" name="c05-private" value="yes"> Keeps their details private</label>
+                      <label class="choice"><input type="checkbox" name="c05-reliable" value="yes"> Works every time</label>
+                      <label class="choice"><input type="checkbox" name="c05-something-else" value="yes"> Something else</label>
+                    </div>
+                    <div class="field">
+                      <label for="c05-other-needs">Anything else they need?</label>
+                      <textarea id="c05-other-needs" name="c05-other-needs" rows="3"></textarea>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="question">
+                  <fieldset>
+                    <legend>22. What budget and timeline should I work within?</legend>
+                    <div class="field">
+                      <label for="c06-budget">Your budget</label>
+                      <span class="hint" id="c06-budget-hint">A range is fine, or say that you want to talk about it.</span>
+                      <input type="text" id="c06-budget" name="c06-budget" aria-describedby="c06-budget-hint">
+                    </div>
+                    <div class="field">
+                      <label for="c06-pay">Which way to pay suits you?</label>
+                      <select id="c06-pay" name="c06-pay"><option value="">Choose one</option><option>Buy my app</option><option>Start with a deposit and pay as I earn</option><option>I am not sure yet</option></select>
+                    </div>
+                    <div class="field">
+                      <label for="c06-when">When would you like it?</label>
+                      <span class="hint" id="c06-when-hint">A date or a season, or say that you are flexible.</span>
+                      <input type="text" id="c06-when" name="c06-when" aria-describedby="c06-when-hint">
+                    </div>
+                    <div class="field">
+                      <label for="c06-first-day">What has to be ready on the first day?</label>
+                      <textarea id="c06-first-day" name="c06-first-day" rows="3"></textarea>
+                    </div>
+                  </fieldset>
+                </div>
+                <p><button class="btn btn-line" type="button" data-next hidden>Next: Look and features</button></p>
+                </div>
+              </details>
+              <details class="group" name="project-groups">
+                <summary>Look and features <span class="count">Questions 23 to 26<span></span></span></summary>
+                <div class="inside">
+                <div class="question">
+                  <fieldset>
+                    <legend>23. What should the experience look and feel like?<span class="hint">Tick all that fit.</span></legend>
+                    <div class="choices">
+                      <label class="choice"><input type="checkbox" name="c07-simple" value="yes"> Clean and simple</label>
+                      <label class="choice"><input type="checkbox" name="c07-friendly" value="yes"> Warm and friendly</label>
+                      <label class="choice"><input type="checkbox" name="c07-bold" value="yes"> Bold</label>
+                      <label class="choice"><input type="checkbox" name="c07-classic" value="yes"> Classic</label>
+                      <label class="choice"><input type="checkbox" name="c07-modern" value="yes"> Modern</label>
+                      <label class="choice"><input type="checkbox" name="c07-match-my-brand" value="yes"> Match my brand answers</label>
+                      <label class="choice"><input type="checkbox" name="c07-need-help" value="yes"> I need help with the design</label>
+                    </div>
+                    <div class="field">
+                      <label for="c07-likes">Websites or apps you like</label>
+                      <span class="hint" id="c07-likes-hint">Names or links, and what you like about them.</span>
+                      <textarea id="c07-likes" name="c07-likes" rows="3" aria-describedby="c07-likes-hint"></textarea>
+                    </div>
+                    <div class="field">
+                      <label for="c07-avoid">Anything to stay away from?</label>
+                      <textarea id="c07-avoid" name="c07-avoid" rows="3"></textarea>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="question">
+                  <fieldset>
+                    <legend>24. What content and pages do you need?<span class="hint">Tick all that you want.</span></legend>
+                    <div class="choices">
+                      <label class="choice"><input type="checkbox" name="c08-home" value="yes"> Home</label>
+                      <label class="choice"><input type="checkbox" name="c08-about" value="yes"> About</label>
+                      <label class="choice"><input type="checkbox" name="c08-services" value="yes"> Services</label>
+                      <label class="choice"><input type="checkbox" name="c08-prices" value="yes"> Prices</label>
+                      <label class="choice"><input type="checkbox" name="c08-photos" value="yes"> Photos of my work</label>
+                      <label class="choice"><input type="checkbox" name="c08-reviews" value="yes"> Reviews</label>
+                      <label class="choice"><input type="checkbox" name="c08-questions" value="yes"> Common questions</label>
+                      <label class="choice"><input type="checkbox" name="c08-blog" value="yes"> Blog or news</label>
+                      <label class="choice"><input type="checkbox" name="c08-contact" value="yes"> Contact</label>
+                      <label class="choice"><input type="checkbox" name="c08-something-else" value="yes"> Something else</label>
+                    </div>
+                    <div class="field">
+                      <label for="c08-other-pages">Any other pages?</label>
+                      <input type="text" id="c08-other-pages" name="c08-other-pages">
+                    </div>
+                    <div class="field">
+                      <label for="c08-words-and-pictures">Are the words and pictures ready?</label>
+                      <select id="c08-words-and-pictures" name="c08-words-and-pictures"><option value="">Choose one</option><option>Yes</option><option>Some of them</option><option>No, I need them made</option></select>
+                    </div>
+                    <div class="field">
+                      <label for="c08-languages">Which languages?</label>
+                      <span class="hint" id="c08-languages-hint">If you need more than English.</span>
+                      <input type="text" id="c08-languages" name="c08-languages" aria-describedby="c08-languages-hint">
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="question">
+                  <fieldset>
+                    <legend>25. Which external services or features do you need?<span class="hint">Tick all that fit.</span></legend>
+                    <div class="choices">
+                      <label class="choice"><input type="checkbox" name="c09-card-payments" value="yes"> Card payments</label>
+                      <label class="choice"><input type="checkbox" name="c09-email" value="yes"> Emails to customers</label>
+                      <label class="choice"><input type="checkbox" name="c09-scheduling" value="yes"> Scheduling</label>
+                      <label class="choice"><input type="checkbox" name="c09-customer-list" value="yes"> A customer list</label>
+                      <label class="choice"><input type="checkbox" name="c09-visitor-counts" value="yes"> Visitor counts</label>
+                      <label class="choice"><input type="checkbox" name="c09-si" value="yes"> Super Intelligence (Si)</label>
+                      <label class="choice"><input type="checkbox" name="c09-something-else" value="yes"> Something else</label>
+                      <label class="choice"><input type="checkbox" name="c09-need-help-choosing" value="yes"> I need help choosing</label>
+                      <label class="choice"><input type="checkbox" name="c09-none" value="yes"> None</label>
+                      <label class="choice"><input type="checkbox" name="c09-not-sure" value="yes"> I am not sure</label>
+                    </div>
+                    <div class="field">
+                      <label for="c09-use-now">Which ones do you use now, and what else do you need?</label>
+                      <span class="hint" id="c09-use-now-hint">For example Square, QuickBooks or Google Calendar. Only the names.</span>
+                      <textarea id="c09-use-now" name="c09-use-now" rows="3" aria-describedby="c09-use-now-hint"></textarea>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="question">
+                  <fieldset>
+                    <legend>26. Will users sign in or share personal information?</legend>
+                    <div class="pick"><label for="c10-sign-in">Sign in to an account</label><select id="c10-sign-in" name="c10-sign-in"><option value="">Choose one</option><option>Yes</option><option>No</option><option>I am not sure</option></select></div>
+                    <div class="pick"><label for="c10-contact-details">Share a name, phone or address</label><select id="c10-contact-details" name="c10-contact-details"><option value="">Choose one</option><option>Yes</option><option>No</option><option>I am not sure</option></select></div>
+                    <div class="pick"><label for="c10-payments">Pay by card</label><select id="c10-payments" name="c10-payments"><option value="">Choose one</option><option>Yes</option><option>No</option><option>I am not sure</option></select></div>
+                    <div class="pick"><label for="c10-sensitive">Share something sensitive, like a door code or health details</label><select id="c10-sensitive" name="c10-sensitive"><option value="">Choose one</option><option>Yes</option><option>No</option><option>I am not sure</option></select></div>
+                    <div class="field">
+                      <label for="c10-why">What would it be for?</label>
+                      <span class="hint" id="c10-why-hint">Only the reason. Please send no real customer records.</span>
+                      <textarea id="c10-why" name="c10-why" rows="3" aria-describedby="c10-why-hint"></textarea>
+                    </div>
+                  </fieldset>
+                </div>
+                <p><button class="btn btn-line" type="button" data-next hidden>Next: Approval and support</button></p>
+                </div>
+              </details>
+              <details class="group" name="project-groups">
+                <summary>Approval and support <span class="count">Questions 27 and 28<span></span></span></summary>
+                <div class="inside">
+                <div class="question">
+                  <div class="field">
+                    <label for="c11-approver">27. Who will review and approve the work?</label>
+                    <select id="c11-approver" name="c11-approver"><option value="">Choose one</option><option>I will</option><option data-opens="c11-approver-is-box">Someone else</option><option data-opens="c11-approver-is-box">More than one person</option></select>
+                  </div>
+                  <div class="field follow" id="c11-approver-is-box">
+                    <label for="c11-approver-is">Who are they?</label>
+                    <span class="hint" id="c11-approver-is-hint">Name, role and email for each. Please ask them first.</span>
+                    <textarea id="c11-approver-is" name="c11-approver-is" rows="3" aria-describedby="c11-approver-is-hint" autocomplete="off"></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="c11-trying-it">How would you like to try it before launch?</label>
+                    <span class="hint" id="c11-trying-it-hint">For example: on my phone, or with my crew for a week.</span>
+                    <textarea id="c11-trying-it" name="c11-trying-it" rows="3" aria-describedby="c11-trying-it-hint"></textarea>
+                  </div>
+                </div>
+                <div class="question">
+                  <div class="field">
+                    <label for="c12-care">28. Who should maintain the project after launch?</label>
+                    <select id="c12-care" name="c12-care"><option value="">Choose one</option><option>You, as a monthly service</option><option>I am not sure</option><option>Let&rsquo;s talk about it</option></select>
+                  </div>
+                  <div class="field">
+                    <label for="c12-training">What training or help would you want?</label>
+                    <textarea id="c12-training" name="c12-training" rows="3"></textarea>
+                  </div>
+                </div>
+                </div>
+              </details>
+            <p>Before you send, check what you said I may show to the public.</p>
+            <!-- part: data-box -->
+            <!-- The words of this box and words_version change together. A new version of the words gets a new number. -->
+            <div class="data-box">
+              <label class="choice" for="ok-to-sell-or-share"><input type="checkbox" id="ok-to-sell-or-share" name="ok-to-sell-or-share" value="yes" autocomplete="off" aria-describedby="data-box-note" data-not-kept><span>OK to sell or share my name, email and business name with companies that serve businesses like mine.</span></label>
+              <p class="hint" id="data-box-note">Optional. Your message is sent either way. <a href="/privacy.html#selling" data-window="selling">Privacy</a></p>
+              <input type="hidden" name="words_version" value="2026-12-29a">
+            </div>
+            <!-- /part: data-box -->
+            <p class="actions"><button class="btn btn-primary" type="submit">Get my quote</button></p>
+          </form>
+        </div>
+        <div>
+          <h2>What happens next</h2>
+          <ol class="numbered">
+            <li><strong>Your quote, in writing</strong><span>It comes by email. It says what it would cost to set the app up for your business, and what is included.</span></li>
+            <li><strong>You decide</strong><span>I ask about anything still open. Nothing is built until you say yes.</span></li>
+          </ol>
+          <p>You can buy your app, or start with a deposit and pay as you earn.</p>
+          <p>Sending this is free. It is not an order or a contract, whatever you tick.</p>
+          <p><a href="/prices.html" data-window="all-prices">See the prices</a><br><a href="/privacy.html" data-window="privacy">Privacy</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Windows (js/site.js). Words between part marks are edited in parts/. -->
+    <div class="band more copy">
+      <div class="wrap">
+        <section class="window" id="all-prices" data-name="the prices">
+          <h2>Two ways to pay</h2>
+          <!-- part: prices-ways -->
+          <div class="split split-even">
+            <div class="panel panel-top">
+              <h2>Buy your app</h2>
+              <p>Pay for it up front. After that you pay only for hosting and care.</p>
+              <p>Your written quote says exactly what you get.</p>
+              <p><a class="link" href="/prices.html#buy" data-window="buy">How it works</a></p>
+            </div>
+            <div class="panel panel-top">
+              <h2>Accessible to all</h2>
+              <p>Put down a deposit, and it comes back to you. Then a small percentage of the sales paid through your app.</p>
+              <p>Add hosting and care, and your company has its own app, just like the big players.</p>
+              <p><a class="link" href="/prices.html#pay-as-you-earn" data-window="pay-as-you-earn">How it works</a></p>
+            </div>
+          </div>
+          <p class="under">The amounts are in your written plan, before you pay anything.</p>
+          <!-- /part: prices-ways -->
+          <h2 class="again">Hosting and care, by the month</h2>
+          <!-- part: prices-care -->
+          <p class="lead">I keep it online, updated and working.</p>
+          <ul class="care">
+            <li class="panel">
+              <h3>Care</h3>
+              <p class="price">$39 <small>a month</small></p>
+              <ul class="checks">
+                <li>Your app kept online</li>
+                <li>Security updates</li>
+                <li>Fixes when something I built stops working</li>
+                <li>Help by email</li>
+              </ul>
+            </li>
+            <li class="panel">
+              <h3>Standard</h3>
+              <p class="price">$79 <small>a month</small></p>
+              <ul class="checks">
+                <li><strong>Everything in Care</strong></li>
+                <li>Some changes each month</li>
+              </ul>
+            </li>
+            <li class="panel">
+              <h3>Priority</h3>
+              <p class="price">$199 <small>a month</small></p>
+              <ul class="checks">
+                <li><strong>Everything in Care</strong></li>
+                <li>More changes each month</li>
+                <li>Faster replies</li>
+              </ul>
+            </li>
+          </ul>
+          <!-- /part: prices-care -->
+        </section>
+        <section class="window" id="buy" data-name="buying your app">
+          <h2>Buy your app</h2>
+          <!-- part: prices-buy -->
+          <p class="lead">A written quote for an app, an app and a website, or just a website. You see the full price in writing before you agree to anything.</p>
+          <ul class="checks">
+            <li><strong>No percentage.</strong> I take nothing from your sales.</li>
+            <li><strong>Hosting:</strong> with me, by the month.</li>
+          </ul>
+          <p class="window-more">
+            <a class="btn btn-line" href="/contact.html?about=Buying%20my%20app" data-window="ask">Ask me about this</a>
+          </p>
+          <!-- /part: prices-buy -->
+        </section>
+        <section class="window" id="pay-as-you-earn" data-name="paying as you earn">
+          <h2>Accessible to all</h2>
+          <!-- part: prices-pay -->
+          <p class="lead">I take a small percentage of the sales paid through your app, and through your website if I host it too. That way, you pay as you go instead of fronting a huge price. Cash and checks are all yours.</p>
+          <ul class="checks">
+            <li><strong>To start:</strong> a deposit, and it comes back to you. Your written plan says how much and when, before you pay it.</li>
+            <li><strong>Who covers the percentage:</strong> you or your customer. Your choice.</li>
+            <li><strong>A cap:</strong> the percentage stops at your cap each month.</li>
+            <li><strong>Each month:</strong> hosting and care, from $39.</li>
+            <li><strong>Buy it out at any time:</strong> the price is pro-rated, and after that there is no percentage. <a href="/prices.html#fine-percentage" data-window="fine-percentage">Terms apply</a></li>
+          </ul>
+          <p><strong>The exact percentage, the cap and the buyout price are in your written plan, before you agree to anything.</strong></p>
+          <p class="window-more">
+            <a class="btn btn-line" href="/contact.html?about=Paying%20as%20I%20earn" data-window="ask">Ask me about this</a>
+          </p>
+          <!-- /part: prices-pay -->
+        </section>
+
+        <section class="window" id="privacy" data-name="Privacy">
+          <h2>What I collect, and what I do with it</h2>
+          <!-- part: privacy-keep -->
+          <p>I get what you type into a form and send. Netlify may add the time, your internet address and your browser.</p>
+          <p>I keep it for the use named beside each form. Ask me and I delete it.</p>
+          <!-- /part: privacy-keep -->
+          <dl class="facts">
+            <!-- part: privacy-quote -->
+            <div><dt>Get my quote</dt><dd>
+              <p>Your name, email and business name. Everything else only if you give it:</p>
+              <ul>
+                <li><strong>You:</strong> the kind of work you do, what eats your time, your phone number, your role, a name for the project, the add-on you want, and whether you sent the form before.</li>
+                <li><strong>Your business:</strong> its legal name, the name customers see, its phone number and email, how and where it works, its business, mailing and registered addresses, and which of these I may show to the public.</li>
+                <li><strong>Your brand:</strong> what you have or need of a logo, colors, fonts, a web address, a brand guide, a description, social accounts and photos, with links to them, and whether you may use the photos.</li>
+                <li><strong>Files you add:</strong> a logo, a brand guide and up to four photos.</li>
+                <li><strong>Goals and people:</strong> what the project is for, what people should be able to do in it, your website or app now, who will use the new one and what they need, your budget, how you would like to pay, and your dates.</li>
+                <li><strong>Look and features:</strong> styles, websites you like or do not like, pages, languages, the services you use or need, and what kinds of personal details it would handle.</li>
+                <li><strong>Approval and support:</strong> the names, roles and emails of other people who approve the work, how you want to try it, and what care, training or help you want after launch.</li>
+              </ul>
+              <p>I use it to answer you and to plan and price your project. I use other people&rsquo;s details only to ask them about this project. If you become a customer, the written agreement covers it. If not, ask me and I delete it.</p>
+              <p>I use your files to plan your project and show you how it could look. They are stored at Netlify, and I copy them to my own computer. I am the only one who looks at them, but a file at Netlify may open for anyone who has its exact link. So please add no private papers. I delete my copies along with the rest. A file at Netlify can stay until I clear that form&rsquo;s records.</p>
+              <p>Your browser makes photos smaller before they are sent. That also removes hidden details, such as where a photo was taken. If your browser has JavaScript turned off, photos are sent just as they are. SVG and PDF files, and small PNG or WebP logos, are always sent as they are.</p>
+              <p>Until you send it, what you type is kept in your own browser, on your own device, and I cannot see it. It is erased when you press Erase my answers, or when you send it. Files are never kept there.</p>
+            </dd></div>
+            <!-- /part: privacy-quote -->
+            <!-- part: privacy-box -->
+            <div><dt>The box about selling and sharing</dt><dd>It is on the quote form and the contact form. I get your yes if you tick it, and which words the box had that day. What it means is under <a href="/privacy.html#selling" data-window="selling">Selling and sharing</a>.</dd></div>
+            <!-- /part: privacy-box -->
+          </dl>
+          <p class="window-more"><a href="/privacy.html">Read the whole page</a></p>
+        </section>
+
+        <section class="window" id="selling">
+          <h2>Selling and sharing</h2>
+          <!-- part: privacy-selling -->
+          <p>Today I sell nothing about you, and I share nothing about you for advertising. That may change: I may sell or share information about how visitors use this website with advertising companies and data companies. That information is the pages you open and when, the website that sent you here, your internet address, and your browser and device. A data company can match a visit to what it already knows about a person or a business. Before any of this starts, this page will say so and the date at the top will change. For visits, selling or sharing will cover only what is collected from that date on, never anything collected earlier. <a href="#say-no">How to say no</a> is below.</p>
+          <p>The quote form and the contact form have a box about this. If you tick it, I may also sell or share your name, email and business name with companies that serve businesses like yours. If you leave it empty, I never do.</p>
+          <dl class="facts">
+            <div><dt>What the two words mean</dt><dd>To sell is to give information to another company, or let it collect information here, for money or anything else of value. To share is to do the same, paid or not, so the company can offer you its services, or show you advertising based on what you do on different websites.</dd></div>
+            <div><dt>What I never sell</dt><dd>
+              <p>I never sell these, and I never share them for advertising:</p>
+              <ul>
+                <li>Anything else a form on this website sends me, files and the email list included.</li>
+                <li>The records a customer&rsquo;s business keeps in theServiceApp, their own customers&rsquo; records included. Those belong to that business.</li>
+                <li>Sensitive details, such as anything about health, religion, race or exact location, and card or account numbers.</li>
+                <li>Anything I know to come from someone under 18.</li>
+              </ul>
+            </dd></div>
+            <div id="say-no"><dt>How to say no</dt><dd>
+              <p>Ticked the box and changed your mind? Tell me through the <a href="/contact.html?about=Take%20my%20yes%20back" data-window="ask">contact form</a>, with the same email address, and I take your yes back.</p>
+              <p>For visits, there is nothing to say no to today. From the day selling or sharing starts, every page will have a link for saying no. It will need no account. If your browser sends the Global Privacy Control signal, these pages will treat that as a no too.</p>
+              <p>Want to know before it starts? Tell me through the <a href="/contact.html?about=Tell%20me%20before%20selling%20starts" data-window="ask">contact form</a>, and I will write to you first.</p>
+            </dd></div>
+          </dl>
+          <!-- /part: privacy-selling -->
+        </section>
+      </div>
+    </div>
+  </main>
+  <!-- part: foot -->
+  <footer class="site-footer dark">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <p><a class="logo" href="/"><svg viewBox="3.4 1 25.2 30" aria-hidden="true" focusable="false"><path d="M14.4 1a11 11 0 0 0 0 22zM17.6 9a11 11 0 0 1 0 22z"/></svg>theServiceApp</a></p>
+          <p class="small muted">theServiceApp is an app by R3Security LLC, a Michigan company.</p>
+        </div>
+        <nav aria-label="What it does">
+          <h2>What it does</h2>
+          <ul>
+            <li><a href="/online-orders.html">Online orders</a></li>
+            <li><a href="/schedule.html">Schedule and invoices</a></li>
+            <li><a href="/work-orders.html">Work orders and crew</a></li>
+            <li><a href="/website.html">Website and hosting</a></li>
+            <li><a href="/film.html">Watch one order</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Pages">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="/prices.html">Prices</a></li>
+            <li><a href="/security.html">Security</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about.html">About me</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Get in touch">
+          <h2>Get in touch</h2>
+          <ul>
+            <li><a href="/get-started.html">Get my quote</a></li>
+            <li><a href="/updates.html">Get updates by email</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="https://tomgriffin.netlify.app" target="_blank" rel="noopener">Tom&rsquo;s portfolio</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="legal small muted">&copy; 2026 R3Security LLC. All rights reserved. &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
+    </div>
+  </footer>
+  <!-- /part: foot -->
+</body>
+</html>

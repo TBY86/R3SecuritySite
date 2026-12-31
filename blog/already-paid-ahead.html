@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The screen that says: do not charge the card, theServiceApp</title>
+  <meta name="description" content="How an office system stops a customer who paid ahead from being charged again.">
+  <!-- share -->
+  <link rel="canonical" href="https://theserviceapp.app/blog/already-paid-ahead.html">
+  <meta property="og:site_name" content="theServiceApp">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The screen that says: do not charge the card, theServiceApp">
+  <meta property="og:description" content="How an office system stops a customer who paid ahead from being charged again.">
+  <meta property="og:url" content="https://theserviceapp.app/blog/already-paid-ahead.html">
+  <meta property="og:image" content="https://theserviceapp.app/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Screens of theServiceApp: the schedule, the crew&rsquo;s day, and one work order on a phone. The names and prices are made up.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The screen that says: do not charge the card",
+    "description": "How an office system stops a customer who paid ahead from being charged again.",
+    "datePublished": "2026-12-27",
+    "mainEntityOfPage": "https://theserviceapp.app/blog/already-paid-ahead.html",
+    "image": "https://theserviceapp.app/img/share.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Tom Griffin",
+      "url": "https://theserviceapp.app/about.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://theserviceapp.app/#organization",
+      "name": "theServiceApp",
+      "url": "https://theserviceapp.app/",
+      "logo": "https://theserviceapp.app/img/logo.png"
+    }
+  }
+  </script>
+  <!-- /share -->
+  <!-- part: links -->
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/brand.css">
+  <script src="/js/site.js" defer></script>
+  <!-- /part: links -->
+</head>
+<body>
+  <!-- part: top -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="/"><svg viewBox="3.4 1 25.2 30" aria-hidden="true" focusable="false"><path d="M14.4 1a11 11 0 0 0 0 22zM17.6 9a11 11 0 0 1 0 22z"/></svg>theServiceApp</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/prices.html">Prices</a></li>
+          <li><a href="/security.html">Security</a></li>
+          <li><a href="/blog/" aria-current="true">Blog</a></li>
+          <li><a href="/about.html">About me</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a class="btn btn-primary" href="/get-started.html">Get my quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- /part: top -->
+  <main id="main">
+    <article>
+      <header class="dark band-tight">
+        <div class="wrap">
+          <p class="kicker">Billing</p>
+          <h1>The screen that says: do not charge the card</h1>
+          <p class="lead">A customer pays ahead. Weeks later the work is done and a bill comes up. What stops the office from charging them again?</p>
+          <p class="small muted">Tom Griffin, <time datetime="2026-12-27">December 27, 2026</time></p>
+        </div>
+      </header>
+
+      <div class="band">
+        <div class="wrap read post">
+          <p>Some customers pay ahead. They pay for a season of snow work before the first flake falls, and the money waits until the work is done.</p>
+          <p>Paying ahead is good for both sides, until somebody forgets. Then the work gets done, the day&rsquo;s bill comes up, and the card is charged for something that was already paid. It is an honest mistake. But it costs you a refund, and it can cost you some of that customer&rsquo;s trust.</p>
+
+          <h2>Two parts that did not talk</h2>
+          <p>I found room for that mistake in the lawn and snow office system I was building. One part of the system kept track of money paid ahead, and used it up as work was done. Another part listed each day&rsquo;s bills, ready for the card. Both did their own job well. But the second part never asked the first one whether the day was already paid.</p>
+          <p>I found it before any customer was charged twice. That is the right time to find a gap like this.</p>
+
+          <h2>First fix: say it on the screen</h2>
+          <p>I closed the gap in two steps. The first fix was to put the answer on the screen where the office decides whether to charge. Now, when the office opens a day&rsquo;s bill that was paid ahead, the screen says one of two things. These are for a made-up customer, with a bill of $343.47:</p>
+          <blockquote>This day is already paid ahead in full ($343.47). Do not charge the card.</blockquote>
+          <blockquote>$300.00 of this was already paid ahead. Only $43.47 is left to collect, so do not charge the full amount.</blockquote>
+          <p>I like how those two messages leave the office nothing to work out. The screen could have said &ldquo;Balance: $300.00&rdquo; instead, and been just as true. But then the office has to stop, do the sum and decide what it means. The messages give the amount, and then they say what to do.</p>
+
+          <h2>Second fix: do not count on the words</h2>
+          <p>Even clear words can be missed on a busy day. So two days later a second guard went in behind the screen. If any part of a day was paid ahead, the system refuses to send that day to the card, no matter who presses the button. One of the system&rsquo;s automatic tests tries to do exactly that, and it passes only when the charge is refused.</p>
+          <p>That second guard is a blunt one. When only part of the day was paid ahead, the rest cannot go on the card either, and the office has to collect it another way. For now that is a fair trade. Asking for $43.47 another way is a small bother. But charging somebody twice is a bad phone call.</p>
+
+          <h2>What it taught me</h2>
+          <p>Charging somebody twice does not take software, or a lawn business. When two parts of an office keep their own records, somebody has to carry the answer from one to the other. If the software does not do it, you do, at the end of a long day.</p>
+          <p>So before that long day comes, try one question on whatever you use now, even if it is a notebook: when a customer has paid ahead, what stops you from charging them again?</p>
+        </div>
+      </div>
+    </article>
+
+    <section class="band-tight white">
+      <div class="wrap">
+        <p class="actions"><a class="btn btn-ink" href="/blog/">More posts</a><a class="btn btn-line" href="/get-started.html" target="_blank" rel="noopener">Get my quote</a></p>
+      </div>
+    </section>
+  </main>
+  <!-- part: foot -->
+  <footer class="site-footer dark">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <p><a class="logo" href="/"><svg viewBox="3.4 1 25.2 30" aria-hidden="true" focusable="false"><path d="M14.4 1a11 11 0 0 0 0 22zM17.6 9a11 11 0 0 1 0 22z"/></svg>theServiceApp</a></p>
+          <p class="small muted">theServiceApp is an app by R3Security LLC, a Michigan company.</p>
+        </div>
+        <nav aria-label="What it does">
+          <h2>What it does</h2>
+          <ul>
+            <li><a href="/online-orders.html">Online orders</a></li>
+            <li><a href="/schedule.html">Schedule and invoices</a></li>
+            <li><a href="/work-orders.html">Work orders and crew</a></li>
+            <li><a href="/website.html">Website and hosting</a></li>
+            <li><a href="/film.html">Watch one order</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Pages">
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="/prices.html">Prices</a></li>
+            <li><a href="/security.html">Security</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/about.html">About me</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Get in touch">
+          <h2>Get in touch</h2>
+          <ul>
+            <li><a href="/get-started.html">Get my quote</a></li>
+            <li><a href="/updates.html">Get updates by email</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="https://tomgriffin.netlify.app" target="_blank" rel="noopener">Tom&rsquo;s portfolio</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="legal small muted">&copy; 2026 R3Security LLC. All rights reserved. &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
+    </div>
+  </footer>
+  <!-- /part: foot -->
+</body>
+</html>
