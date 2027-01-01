@@ -10,8 +10,8 @@ export const SELLING = false;
 export const REPORTS = {
   "cloud-secrets":  { name: "Cloud secrets",  file: "cloudSecrets.pdf",  dollars: 500, sell: true },
   "pickle-rick":    { name: "Pickle Rick",    file: "pickleRick.pdf",    dollars: 500, sell: true },
-  "shared-folder":  { name: "Shared folder",  file: "sharedFolder.pdf",  dollars: 500, sell: false },
-  "program-lookup": { name: "Program lookup", file: "programLookup.pdf", dollars: 500, sell: false },
+  "shared-folder":  { name: "Shared folder",  file: "sharedFolder.pdf",  dollars: 500, sell: true },
+  "program-lookup": { name: "Program lookup", file: "programLookup.pdf", dollars: 500, sell: true },
   "timed-jobs":     { name: "Timed jobs",     file: "timedJobs.pdf",     dollars: 500, sell: true },
   "linux-capstone": { name: "Linux capstone", file: "linuxCapstone.pdf", dollars: 500, sell: true },
 };
